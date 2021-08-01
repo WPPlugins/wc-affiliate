@@ -355,6 +355,15 @@ class AJAX extends Base {
             wp_send_json( $response );
         }
 
+
+        $this_site 	= site_url();
+        $given_url 	= esc_url( $_POST['url'] );
+        $matched 	= stripos( $given_url, $this_site );
+        if ( $matched === false ) {
+        	$response['message'] 	= __( 'It looks like the URL you provided doesn\'t belong to this site! Please try another one.', 'wc-affiliate' );
+        	wp_send_json( $response );
+        }
+
         $affiliate_link = false;
 
         // generate affiliate link
@@ -362,7 +371,7 @@ class AJAX extends Base {
         if( isset( $_POST['campaign'] ) && $_POST['campaign'] != '' ) {
         	$args['campaign'] = sanitize_text_field( $_POST['campaign'] );
         }
-        $affiliate_link = add_query_arg( $args, sanitize_text_field( $_POST['url'] ) );
+        $affiliate_link = add_query_arg( $args, $given_url );
 
         // generate shortlink
         do_action( 'wc-affiliate-after_generate_url', $_POST, $affiliate_link );

@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.0.1
+ * Version: 2.1.0
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  *

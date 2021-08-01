@@ -135,7 +135,7 @@ jQuery(function($){
 			type: 'POST',
 			dataType: 'JSON',
 			success: function(resp) {
-				// console.log(resp)
+				console.log(resp)
 				if( resp.status == 1 ) {
 					$('#wf_long_url').val(resp.affiliate_link);
 					$('.wf-long-affiliate-url').show();
@@ -147,7 +147,7 @@ jQuery(function($){
 					}
 
 				}else{
-					$('#wf-shortlink-error').text( resp.message )
+					wf_show_alert( resp.message, 'danger' )
 				}
 			},
 			error: function(err) {

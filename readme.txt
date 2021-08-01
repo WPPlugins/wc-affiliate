@@ -4,7 +4,7 @@ Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
 Tags: WooCommerce affiliate, WordPress affiliate, Referral tracking, Affiliate Referral tracker, Affiliate program, Affiliate marketing, Multilevel marketing, Multilevel commission
 Requires at least: 4.0
 Tested up to: 5.7.2
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,7 @@ Admin can set as many levels as he wants with different commission amount/percen
 👉 [Support](https://help.codexpert.io/?utm_campaign=wporg)
 👉 [Facebook](https://www.facebook.com/codexpert.io)
 👉 [Community](https://www.facebook.com/groups/2074618249320463)
+👉 [YouTube Channel](https://www.youtube.com/channel/UC6Hbsu6bIevgR3zlNmk3uDg)
 
 == Installation ==
 
@@ -138,6 +139,9 @@ Please reach out to us https://help.codexpert.io/docs/wc-affiliate/?utm_campaign
 18. Affiliate - Profile Settings
 
 == Changelog ==
+
+= v2.1.0 - 2021-08-01 =
+* [fix] Generating shortlinks of external URLs is disabled
 
 = v2.0.1 - 2021-06-27 =
 * [fix] Version bumped due a compatibility issue. No changes made in the plugin.

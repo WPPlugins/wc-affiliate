@@ -6,18 +6,18 @@
         "source": {
             "type": "git",
             "url": "https://bitbucket.org/codexpertio/codexpert-plugin.git",
-            "reference": "4a43c7f019675df7e2612fead3a0a439a4508dbe"
+            "reference": "992ef6de1bb43f3fc107268e0257caa93e2b1cf3"
         },
         "dist": {
             "type": "zip",
-            "url": "https://bitbucket.org/codexpertio/codexpert-plugin/get/4a43c7f019675df7e2612fead3a0a439a4508dbe.zip",
-            "reference": "4a43c7f019675df7e2612fead3a0a439a4508dbe",
+            "url": "https://bitbucket.org/codexpertio/codexpert-plugin/get/992ef6de1bb43f3fc107268e0257caa93e2b1cf3.zip",
+            "reference": "992ef6de1bb43f3fc107268e0257caa93e2b1cf3",
             "shasum": ""
         },
         "require": {
             "php": ">=5.3.0"
         },
-        "time": "2021-06-22T06:53:23+00:00",
+        "time": "2021-06-21T06:49:41+00:00",
         "type": "library",
         "installation-source": "source",
         "autoload": {
