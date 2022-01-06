@@ -391,6 +391,13 @@
 #wf-mass-payment:hover {
 	background-color: #a0124a;
 }
+.wca-acc-info {
+	display: none;
+	padding: 5px 0;
+}
+.wca-view-acc-info-btn {
+	color: #545b62;
+}
 .wf-transaction-summary-panel {
 	display: inline-suspend;
 	width: 100%;
@@ -914,11 +921,146 @@ select.input-hero {
 .wc-affiliate_page_wc-affiliate-settings #wpbody-content > .wrap,
 .edit-php.post-type-banner .wrap,
 .wca-wrap {
-    background: #fff;
     padding: 10px;
-    box-shadow: 5px 5px 14px 8px #e6e6e6;
     margin-top: 20px;
 }
+/*export import section start*/
+.wca-migration-tabs {
+	border-bottom: 1px solid #4c3f93;
+	padding-left: 10px;
+	display: flex;
+	margin-top: 25px;
+}
+.wca-migration-tab {
+	border: 1px solid #4c3f93;
+	padding: 12px 35px;
+	border-bottom: none;
+	margin-bottom: -1px;
+	background: #4c3f93;
+	color: #fff;
+	font-size: 16px;
+}
+.wca-migration-tab.active {
+	background: #fff;
+	color: #4c3f93;
+}
+.wc-affiliate-export-import-container {
+	border-radius: 8px;
+	overflow: hidden;
+}
+.wca-ei-section {
+	padding: 60px 25px;
+}
+.wca-ei-title {
+	margin: 0;
+	font-size: 20px;
+	margin: 11px auto;
+	border-bottom: 1px solid #ccc;
+	padding-bottom: 14px;
+}
+#wca-export-button.button {
+	border-radius: 8px;
+	background: #f48d02;
+	color: #fff;
+	padding: 5px;
+	border: 1px solid #eae5ff;
+	font-size: 16px;
+	font-weight: 400;
+	width: 181px;
+}
+.wca-expo-ellipsis {
+	/* display: inline-block; */
+	position: relative;
+	width: 80px;
+	height: 80px;
+	margin: -23px auto;
+}
+.wca-expo-ellipsis div {
+  position: absolute;
+  top: 33px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  animation-timing-function: cubic-bezier(0, 1, 1, 0);
+}
+.wca-expo-ellipsis div:nth-child(1) {
+  left: 8px;
+  animation: wca-expo-ellipsis1 0.6s infinite;
+}
+.wca-expo-ellipsis div:nth-child(2) {
+  left: 8px;
+  animation: wca-expo-ellipsis2 0.6s infinite;
+}
+.wca-expo-ellipsis div:nth-child(3) {
+  left: 32px;
+  animation: wca-expo-ellipsis2 0.6s infinite;
+}
+.wca-expo-ellipsis div:nth-child(4) {
+  left: 56px;
+  animation: wca-expo-ellipsis3 0.6s infinite;
+}
+@keyframes wca-expo-ellipsis1 {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes wca-expo-ellipsis3 {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+@keyframes wca-expo-ellipsis2 {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(24px, 0);
+  }
+}
+#wca-import-form {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	align-items: center;
+	margin-top: 25px;
+}
+#wca-import-file, #wca-import-from {
+	border: 1px solid #ccc;
+	padding: 10px;
+	width: 204px;
+	border-radius: 4px;
+	height: 50px;
+}
+#wca-import-file, #wca-import-from {
+	border: 1px solid #ccc;
+	padding: 12px;
+	width: 204px;
+	border-radius: 4px;
+	height: 50px;
+}
+#wca-import-submit {
+	border: 1px solid #ccc;
+	padding: 12px;
+	width: 175px;
+	border-radius: 4px;
+	height: 50px;
+	font-size: 17px;
+	line-height: 1;
+}
+#wca-import-submit .wca-expo-ellipsis {
+	margin: -27px auto;
+}
+#wca-import-submit .wca-expo-ellipsis div {
+	background: #2271b1;
+}
+/*export import section end*/
 @media only screen and (max-width : 1580px) {
     .wf-report {
         width: calc(33% - 20px);

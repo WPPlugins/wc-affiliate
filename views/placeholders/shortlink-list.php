@@ -30,21 +30,37 @@ foreach( $shortlinks as $shortlink ){
 		</tr>";
 }
 ?>
-<div class="cx-row">	
-	<div class="cx-col-sm-12">
-		<?php echo Helper::pro_notice(); ?>
-		<div id="wf-shortlinks-list" class="wf-shortlinks-list">
-			<table class='wf-shortlinks-table'>
-				<thead>
-					<tr>
-						<th><?php _e( 'Main url', 'wc-affiliate' ) ?></th>
-						<th><?php _e( 'Shotlink', 'wc-affiliate' ) ?></th>
-						<th><?php _e( 'Created at', 'wc-affiliate' ) ?></th>
-						<th></th>
-					</tr>
-				</thead>
-				<tbody><?php echo $table_rows; ?></tbody>
-			</table>
-		</div>
+<style type="text/css">
+	.wc-affiliate-pro-notice-title{
+		text-align: center;
+		font-family: 'DM Sans', sans-serif;
+		color: #f48d02;
+	}
+		/*background: #f48d02;*/
+	.wc-affiliate-pro-notice{
+		text-align: center;
+	}
+	
+	.wf-shortlinks-list-demo,
+	.wf-generate-shortlink-demo {
+		background: #ffd59c;
+		padding: 17px;
+		border-radius: 8px;
+	}
+</style>
+<div class="wf-shortlinks-list-demo">
+	<?php echo Helper::pro_notice(); ?>
+	<div id="wf-shortlinks-list" class="wf-shortlinks-list">
+		<table class='wf-shortlinks-table'>
+			<thead>
+				<tr>
+					<th><?php _e( 'Main url', 'wc-affiliate' ) ?></th>
+					<th><?php _e( 'Shotlink', 'wc-affiliate' ) ?></th>
+					<th><?php _e( 'Created at', 'wc-affiliate' ) ?></th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody><?php echo $table_rows; ?></tbody>
+		</table>
 	</div>
 </div>

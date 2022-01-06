@@ -77,91 +77,59 @@ unset( $_REQUEST['per_page'] );
 unset( $_REQUEST['action2'] );
 $_REQUEST['page'] = sanitize_text_field( $_REQUEST['tab'] );
 $_REQUEST['affiliate'] = get_current_user_id();
+$total = (float)$payables['approved']+(float)$payables['paid'];
+$transaction_cards = [
+	'total' 	=> [
+		'label' => __( 'Total ', 'wc-affiliate' ),
+		'value'	=> "{$currency}{$total}",
+		'color'	=> '#54a45d'
+	],
+	'paid' => [
+		'label' => __( 'Paid ', 'wc-affiliate' ),
+		'value' => "{$currency}{$payables['paid']}",
+		'color'	=> '#f48d02'
+	],
+	'unpaid' 	=> [
+		'label' => __( 'Unpaid ', 'wc-affiliate' ),
+		'value'	=> "{$currency}{$payables['approved']}",
+		'color'	=> '#2c00d5'
+	],
+];
 ?>
 
-<div class="wf-dashboard-panel-head">
-	<div class="cx-row">
-		<div class="cx-col-sm-12">
-			<div class="cx-row">
-				<div class="cx-col-sm-6">
-					<div class="wf-dashboard-panel-head-left wl-contain-export">
-						<h3><?php _e( 'Transactions', 'wc-affiliate' ) ?></h3>						
-						<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='referrals' <?php echo $exp_disabled; ?>><?php _e( 'Export Report', 'wc-affiliate' ) ?></button>
-					</div>
-				</div>
-				<div class="cx-col-sm-6">
-					<div class="wf-dashboard-request-payout-panel">
-						<?php 
-							echo "<button class='wf-request-payout wf-button'>". __( 'Request Payout', 'wc-affiliate' ) ."</button>";
-						?>
-					</div>
-				</div>
-			</div>
-			<div id="wf-transaction-notice"></div>
-		</div>
-	</div>	
-</div>
-
-<div class="wf-dashboards" id="wf-referral-earning">
-	<div class="cx-row">
-		<div class="cx-col-sm-6 cx-col-md-4">
-			<div class="wf-dashboard-content bg-purple">
-				<div class="cx-row">
-					<div class="cx-col-sm-12">
-						<div class="wf-dashboard-content-col">
-							<div class="wf-info"><?php _e( 'Total', 'wc-affiliate' ); ?></div>
-							<div class="wf-value" ><?php echo "{$currency}"; echo (float)$payables['approved']+(float)$payables['paid']; ?></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="cx-col-sm-6 cx-col-md-4">
-			<div class="wf-dashboard-content bg-yellow">
-				<div class="cx-row">
-					<div class="cx-col-sm-12">
-						<div class="wf-dashboard-content-col">
-							<div class="wf-info"><?php _e( 'Paid', 'wc-affiliate' ); ?></div>
-							<div class="wf-value" ><?php echo "{$currency}{$payables['paid']}"; ?></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="cx-col-sm-6 cx-col-md-4">
-			<div class="wf-dashboard-content bg-blue">
-				<div class="cx-row">
-					<div class="cx-col-sm-12">
-						<div class="wf-dashboard-content-col">
-							<div class="wf-info"><?php _e( 'Unpaid', 'wc-affiliate' ); ?></div>
-							<div class="wf-value" ><?php echo "{$currency}{$payables['approved']}"; ?></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="cx-col-sm-6 cx-col-md-4"></div>
+<div class="wf-dashboard-panel-head wf-dashboard-transactions-header">
+	<div class="wf-dashboard-panel-head-title">
+		<h3><?php _e( 'Transactions', 'wc-affiliate' ) ?></h3>
+		<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='transactions' <?php echo $exp_disabled; ?>><?php _e( 'Export Report', 'wc-affiliate' ) ?></button>
+		<button class='wf-request-payout button button-primary'><?php  _e( 'Request Payout', 'wc-affiliate' ); ?></button>
+	</div>
+	<div class="wf-dashboard-panel-filter">
+		<form id="wf-dashboard-transactions-filter" method="GET">
+			<input class="datepicker" type="text" name="from" value="<?php echo esc_attr( $from ) ?>">
+			<input class="datepicker" type="text" name="to" value="<?php echo esc_attr( $to ) ?>">
+			<input class="wfd-perpage" type="number" name="per_page" value="<?php echo esc_attr( $per_page ) ?>" placeholder="<?php _e( 'Per Page', 'wc-affiliate' ) ?>">
+			<input type="submit" value="<?php _e( 'Filter', 'wc-affiliate' ); ?>" class="button button-submit wf-button" >
+		</form>
 	</div>
 </div>
 
-<div class="cx-row">
-	<div class="cx-col-sm-12">
-		<div class="wf-dashboard-panel-head-right">
-			<form class="" method="GET">
-				<input type="hidden" name="tab" value="transactions">
-				<input class="datepicker" type="text" name="from" value="<?php echo esc_attr( $from ) ?>">
-				<input class="datepicker" type="text" name="to" value="<?php echo esc_attr( $to ) ?>">
-				<input class="" type="number" name="per_page" value="<?php echo esc_attr( $per_page ) ?>" placeholder="<?php _e( 'Per Page', 'wc-affiliate' ) ?>">
-				<input type="submit" value="<?php _e( 'Filter', 'wc-affiliate' ); ?>" class="button button-submit" >
-			</form>
-		</div>
-	</div>
+<div class="wf-dashboard-transaction-cards">
+	<?php 
+	foreach ( $transaction_cards as $key => $card ) {
+		echo "
+			<div class='wf-dashboard-transaction-card' style='border-top:4px solid " . esc_attr( $card['color'] ) . "'>
+				<div class='wf-dashboard-transaction-info' style='color:" . esc_attr( $card['color'] ) . "'>" . esc_html( $card['label'] ) . "</div>
+				<div class='wf-dashboard-transaction-value' id='wf-" . esc_attr( $key ) . "-count'>" . esc_html( $card['value'] ) . "</div>
+			</div>
+		";
+	} ?>	
 </div>
-<div class="wf-transactions-panel">
+
+<div class="wfd-list-table wf-transactions-panel">
 	<form method="post">
 		<?php
 
-		$table = new codexpert\plugin\Table( $config );
+		$table = new Codexpert\Plugin\Table( $config );
 		$table->prepare_items();
 		$table->display();
 		?>

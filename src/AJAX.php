@@ -3,7 +3,7 @@
  * All AJAX related functions
  */
 namespace Codexpert\WC_Affiliate;
-use codexpert\plugin\Base;
+use Codexpert\Plugin\Base;
 
 /**
  * if accessed directly, exit.
@@ -129,10 +129,13 @@ class AJAX extends Base {
 			$user_id = get_current_user_id();
 		}
 
-		update_user_meta( $user_id, '_wc_affiliate_status', 'pending' );
+		if ( !Helper::get_option( 'wc_affiliate_basic', 'enable_email_validation' ) ) {
+			update_user_meta( $user_id, '_wc_affiliate_status', 'pending' );
+		}
+		
+		update_user_meta( $user_id, '_wc_affiliate_time_applied', time() );
 		update_user_meta( $user_id, '_wc_affiliate_website_url', $website_url );
 		update_user_meta( $user_id, '_wc_affiliate_promotion_method', $promotion_method );
-		update_user_meta( $user_id, '_wc_affiliate_time_applied', time() );
 
 		$_cookie_name 	= wc_affiliate_get_cookie_name();
 
@@ -196,6 +199,7 @@ class AJAX extends Base {
 		$password2		= isset( $_POST['password2'] ) ? sanitize_text_field( $_POST['password2'] ) : '';
 		$payout_method	= isset( $_POST['payout_method'] ) ? sanitize_text_field( $_POST['payout_method'] ) : '';
 		$state			= isset( $_POST['state'] ) ? sanitize_text_field( $_POST['state'] ) : '';
+		$mannual_payment= isset( $_POST['payout_method'] ) && $_POST['payout_method'] == 'mannual' ? sanitize_textarea_field( $_POST['account_info'] ) : '';
 
 		if ( !wp_verify_nonce( $_nonce ) ) {
 			$response['message'] = __( 'Unauthorized!', 'wc-affiliate' );
@@ -234,6 +238,7 @@ class AJAX extends Base {
 		update_user_meta( $user_id, '_wc_affiliate_state', 	$state );
 		update_user_meta( $user_id, '_wc_affiliate_country', $country );
 		update_user_meta( $user_id, '_wc_affiliate_avatar', $image_url );
+		update_user_meta( $user_id, '_wc_affiliate_mannual_payment', $mannual_payment );
 
 		$response['status'] 	= 1;
 		$response['message'] 	= Helper::get_option( 'wc_affiliate_messages', 'update_user_message', __( 'Congratulation! You have successfully updated your user information.', 'wc-affiliate' ) );
@@ -673,6 +678,7 @@ class AJAX extends Base {
         wp_die();
 	}
 
+	
 	/**
 	 * Process payout and insert transaction
 	 */
@@ -845,8 +851,10 @@ class AJAX extends Base {
         	wp_send_json( $response );
 		}
 
-		update_user_meta( $user_id, '_wc_affiliate_status', $status );
-		update_user_meta( $user_id, '_wc_affiliate_time_applied', time() );
+		if ( !Helper::get_option( 'wc_affiliate_basic', 'enable_email_validation' ) ) {
+			update_user_meta( $user_id, '_wc_affiliate_status', 'pending' );
+			update_user_meta( $user_id, '_wc_affiliate_time_applied', time() );
+		}
 
 		if ( isset( $_POST['commission_amount'] ) && $_POST['commission_amount'] != '' ) {
 			update_user_meta( $user_id, 'commission_type', sanitize_text_field( $commission_type ) );
@@ -859,5 +867,352 @@ class AJAX extends Base {
 		$response['message'] 	= Helper::get_option( 'wc_affiliate_messages', 'register_new_affiliate_message', __( 'Congratulation! New affiliates has been created successfully.', 'wc-affiliate' ) );
 
         wp_send_json( $response );
+	}
+
+	/**
+	 * Resend Varify email to 
+	 * */
+	public function resend_varify_url(){
+		
+		$user = get_user_by( 'ID', get_current_user_id() );
+
+		$response['status'] 	= 0;
+		$response['message'] 	= __( 'Something Went wrong', 'wc-affiliate' );
+
+		$response = apply_filters( 'wc-affiliate-resend_varify_email', $response, $user );
+
+
+		wp_send_json( $response );
+	}
+
+	/**
+	 * export affiliate data
+	 * @author Jakaria Istauk <jakariamd35@gmail.com>
+	 */
+	public function export_all_data(){
+		global $wpdb;
+
+		$meta_table = "{$wpdb->prefix}usermeta";
+
+		if( is_multisite() ) {
+		    $blog_id 		= get_current_blog_id();
+		    $meta_table 	= "{$wpdb->base_prefix}{$blog_id}_usermeta";
+		}
+
+		$user_id = "SELECT `user_id` FROM `{$meta_table}` WHERE meta_key = '_wc_affiliate_status'";
+
+		$sql = "SELECT * FROM `{$meta_table}` WHERE user_id IN( $user_id ) AND meta_key = '_wc_affiliate_time_applied'";
+
+		$affiliates 	= $wpdb->get_results( $sql );
+
+		$db_tables = [ 'visits', 'referrals', 'transactions' ];
+		$db_data = [];
+
+		if( Helper::has_pro() ){
+			$db_tables[] = 'shortlinks';
+		}
+
+		foreach ( $db_tables as $table ) {
+			$_table = "{$wpdb->prefix}wca_{$table}";
+
+			if( is_multisite() ) {
+			    $blog_id 	= get_current_blog_id();
+			    $_table 	= "{$wpdb->base_prefix}{$blog_id}wca_{$table}";
+			}
+
+			$sql = "SELECT * FROM $_table ORDER BY `id` DESC";
+			$db_data[ $table ] 	= $wpdb->get_results( $sql );
+		}
+
+		$data_set = [];
+		foreach ( $db_data as $table => $_data_set ) {
+			if( !empty( $_data_set ) ){
+				if ( $table == 'visits' ) {
+					foreach ( $_data_set as $_data ) {
+						if ( !isset( $data_set[ $table ][ $_data->affiliate ] ) ) {
+							$data_set[ $table ][ $_data->affiliate ] = [];
+						}
+						$data_set[ $table ][ $_data->affiliate ][] = [
+							'referral' 	=> $_data->referral,
+							'page_url' 	=> $_data->page_url,
+							'referrer_url' => $_data->referrer_url,
+							'campaign' 	=> $_data->campaign,
+							'ip' 		=> $_data->ip,
+							'time' 		=> $_data->time,
+						];
+					}
+				}
+				elseif( $table == 'transactions' ){
+					foreach ( $_data_set as $_data ) {
+						if ( !isset( $data_set[ $table ][ $_data->affiliate ] ) ) {
+							$data_set[ $table ][ $_data->affiliate ] = [];
+						}
+						$data_set[ $table ][ $_data->affiliate ][] = [
+							'amount' 		=> $_data->amount,
+							'payment_method'=> $_data->payment_method,
+							'txn_id' 		=> $_data->txn_id,
+							'status' 		=> $_data->status,
+							'request_at' 	=> $_data->request_at,
+							'process_at' 	=> $_data->process_at,
+						];
+					}
+				}
+				elseif( $table == 'referrals' ){
+					foreach ( $_data_set as $_data ) {
+						if ( !isset( $data_set[ $table ][ $_data->affiliate ] ) ) {
+							$data_set[ $table ][ $_data->affiliate ] = [];
+						}
+						$data_set[ $table ][ $_data->affiliate ][] = [
+							'visit' 		=> $_data->visit,
+							'order_id' 		=> $_data->order_id,
+							'products' 		=> $_data->products,
+							'order_total' 	=> $_data->order_total,
+							'commission' 	=> $_data->commission,
+							'payment_status'=> $_data->payment_status,
+							'transaction_id'=> $_data->transaction_id,
+							'time' 			=> $_data->time,
+						];
+					}
+				}
+				elseif( $table == 'shortlinks' ){
+					foreach ( $_data_set as $_data ) {
+						if ( !isset( $data_set[ $table ][ $_data->affiliate ] ) ) {
+							$data_set[ $table ][ $_data->affiliate ] = [];
+						}
+						$data_set[ $table ][ $_data->affiliate ][] = [
+							'page_url' 	=> $_data->page_url,
+							'campaign' 	=> $_data->campaign,
+							'identifier'=> $_data->identifier,
+							'time' 		=> $_data->time,
+						];
+					}
+				}
+			}					
+		}
+
+		$export_data = [];
+		foreach ( $affiliates as $affiliate ) {
+			$user = get_user_by( 'ID', $affiliate->user_id );
+			if ( $user ) {
+				$_userdata = [
+					'user_name' => $user->user_login,
+					'applied'	=> $affiliate->meta_value,
+					'status'	=> get_user_meta( $user->ID, '_wc_affiliate_status', true ),
+					'city' 		=> get_user_meta( $user->ID, '_wc_affiliate_city', true ),
+					'state' 	=> get_user_meta( $user->ID, '_wc_affiliate_state', true ),
+					'country' 	=> get_user_meta( $user->ID, '_wc_affiliate_country', true ),
+					'avatar' 	=> get_user_meta( $user->ID, '_wc_affiliate_avatar', true ),
+					'paypal_email' 		=> get_user_meta( $user->ID, '_wc_affiliate_paypal_email', true ),
+					'payout_method' 	=> get_user_meta( $user->ID, '_wc_affiliate_payout_method', true ),
+					'mannual_payment' 	=> get_user_meta( $user->ID, '_wc_affiliate_mannual_payment', true ),
+				];
+
+				$commission_type 	= get_user_meta( $user->ID, 'commission_type', true );
+				$commission_amount 	= get_user_meta( $user->ID, 'commission_amount', true );
+
+				if( $commission_type && $commission_amount ){
+					$_userdata['commission_type'] 	= $commission_type; 
+					$_userdata['commission_amount'] = $commission_amount; 
+				}
+				
+				foreach ( $db_data as $table => $data ) {
+					if( !empty( $data ) && isset( $data_set[ $table ][ $affiliate->user_id ] ) ){
+						$_userdata[ $table ] = $data_set[ $table ][ $affiliate->user_id ];
+					}					
+				}
+				$export_data[ $user->user_email ] = $_userdata;
+			}
+		}
+
+		$settings_section = [ 'basic', 'advanced', 'payout', 'mlc', 'messages', 'email', 'xdomain', 'shortlinks' ];
+		foreach ( $settings_section as $section ) {
+			$export_data['settings'][ $section ] = get_option( "wc_affiliate_{$section}" );
+		}
+
+		wp_send_json( $export_data );
+	}
+
+	/**
+	 * Import affiliate data
+	 * @author Jakaria Istauk <jakariamd35@gmail.com>
+	 * 
+	 */
+	public function import_data(){
+		
+		$response = [ 'status' => 0, 'message' => __( 'Something Went wrong!', 'wc-affiliate' ) ];
+
+		if( !wp_verify_nonce( $_POST['_wpnonce'], 'wc-affiliate' ) ) {
+		    $response['message'] 	= __( 'Unauthorized!', 'wc-affiliate' );
+		    wp_send_json( $response );
+		}
+
+		if ( $_POST['from'] == 'wc-affiliate' || $_POST['from'] == '' ) {
+			$inserted = $this->import_data_from_wcaffiliate( $_FILES );
+			$response['status']	= 1;
+			$response['message']= sprintf( __( '%d row inserted', 'wc-affiliate' ), $inserted );
+		}
+
+		wp_send_json( $response );
+	}
+
+	public function import_data_from_wcaffiliate( $data ){
+		
+
+		$json_data 	= file_get_contents( $data['file']['tmp_name'] );
+		$affiliates = json_decode( $json_data );
+		$row_inserted = 0;
+
+		if ( isset( $affiliates->settings ) ) {
+			$settings  = $affiliates->settings;
+			unset( $affiliates->settings );
+		}
+
+		$has_pro = Helper::has_pro();
+		global $wpdb;
+		foreach ( $affiliates as $email => $affiliate ) {
+			$user = [];
+			$email = sanitize_email( $email );
+
+			if ( email_exists( $email ) ) {
+				$user = get_user_by( 'email', $email );
+			}
+			else{
+				$user_data = array(
+					'user_login' 	=> sanitize_text_field( $affiliate->user_name ),
+					'user_email' 	=> $email,
+					'display_name' 	=> sanitize_text_field( $affiliate->user_name )
+				);
+				$user_id 	= wp_insert_user( $user_data );
+				$user 		= get_user_by( 'ID', $user_id );
+			}
+
+			if( $affiliate->payout_method ) update_user_meta( $user->ID, '_wc_affiliate_payout_method', sanitize_text_field( $affiliate->payout_method ) );
+
+			if( $affiliate->paypal_email ) update_user_meta( $user->ID, '_wc_affiliate_paypal_email', sanitize_text_field( $affiliate->paypal_email ) );
+
+			if( $affiliate->mannual_payment ) update_user_meta( $user->ID, '_wc_affiliate_mannual_payment', sanitize_text_field( $affiliate->mannual_payment ) );
+
+			if( $affiliate->commission_type ) update_user_meta( $user->ID, 'commission_type', sanitize_text_field( $affiliate->commission_type ) );
+			if( $affiliate->commission_amount ) update_user_meta( $user->ID, 'commission_amount', sanitize_text_field( $affiliate->commission_amount ) );
+
+			update_user_meta( $user->ID, '_wc_affiliate_status', sanitize_text_field( $affiliate->status ) );
+			update_user_meta( $user->ID, '_wc_affiliate_time_applied', sanitize_text_field( $affiliate->applied ) );
+			update_user_meta( $user->ID, '_wc_affiliate_city', sanitize_text_field( $affiliate->city ) );
+			update_user_meta( $user->ID, '_wc_affiliate_state', sanitize_text_field( $affiliate->state ) );
+			update_user_meta( $user->ID, '_wc_affiliate_country', sanitize_text_field( $affiliate->country ) );
+			update_user_meta( $user->ID, '_wc_affiliate_avatar', sanitize_text_field( $affiliate->avatar ) );
+
+			$db_tables = [ 'visits', 'referrals', 'transactions', 'shortlinks' ];
+
+			foreach ( $db_tables as $table ) {
+				if ( isset( $affiliate->$table ) ) {
+					$data_set = $affiliate->$table;
+					if ( $table == 'visits' ) {
+						$visits_table = "{$wpdb->prefix}wca_{$table}";
+						foreach ( $data_set as $data) {
+					        $wpdb->insert( $visits_table,
+								[
+									'affiliate'		=> $user->ID,
+									'referral'		=> (int)sanitize_text_field( $data->referral ),
+									'page_url'		=> esc_url( $data->page_url ),
+									'referrer_url'	=> esc_url( $data->referrer_url ),
+									'campaign'		=> sanitize_text_field( $data->campaign ),
+									'ip'			=> sanitize_text_field( $data->ip ),
+									'time'			=> (int)sanitize_text_field( $data->time ),
+								],
+								[
+									'%d',
+									'%d',
+									'%s',
+									'%s',
+									'%s',
+									'%s',
+									'%d',
+								]
+							);
+							$row_inserted++;
+						}
+					}
+					else if ( $table == 'referrals' ) {
+						$referrals_table = "{$wpdb->prefix}wca_{$table}";
+						foreach ( $data_set as $data) {
+					        $wpdb->insert( $referrals_table,
+								[
+									'affiliate'			=> $user->ID,
+									'visit'				=> (int)sanitize_text_field( $data->visit ),
+									'order_id'			=> (int)sanitize_text_field( $data->order_id ),
+									'products'			=> sanitize_text_field( $data->products ),
+									'order_total'		=> (float)sanitize_text_field( $data->order_total ),
+									'commission'		=> (float)sanitize_text_field( $data->commission ),
+									'payment_status'	=> sanitize_text_field( $data->payment_status ),
+									'time'				=> (int)sanitize_text_field( $data->time ),
+								],
+								[
+									'%d',
+									'%d',
+									'%d',
+									'%s',
+									'%f',
+									'%f',
+									'%s',
+									'%d',
+								]
+							);
+							$row_inserted++;
+					    }
+					}
+					else if ( $table == 'shortlinks' && $has_pro ) {
+						$visits_table = "{$wpdb->prefix}wca_{$table}";
+						foreach ( $data_set as $data) {
+					        $wpdb->insert( $visits_table,
+								[
+									'affiliate'		=> $user->ID,
+									'page_url'		=> esc_url_raw( $data->page_url ),
+									'campaign'		=> sanitize_text_field( $data->campaign ),
+									'identifier'	=> sanitize_text_field( $data->identifier ),
+									'time'			=> (int)sanitize_text_field( $data->time )
+								],
+								[
+									'%d',
+									'%s',
+									'%s',
+									'%s',
+									'%d',
+								]
+							);
+							$row_inserted++;
+					    }
+					}
+					else if ( $table == 'transactions' ) {
+						$visits_table = "{$wpdb->prefix}wca_{$table}";
+						foreach ( $data_set as $data) {
+					        $wpdb->insert( $visits_table,
+								[
+									'affiliate'		=> $user->ID,
+									'amount'		=> (float)sanitize_text_field( $data->amount ),
+									'payment_method'=> sanitize_text_field( $data->payment_method ),
+									'txn_id'		=> sanitize_text_field( $data->txn_id ),
+									'status'		=> sanitize_text_field( $data->status ),
+									'request_at'	=> (int)sanitize_text_field( $data->request_at ),
+									'process_at'	=> (int)sanitize_text_field( $data->process_at ),
+								],
+								[
+									'%d',
+									'%f',
+									'%s',
+									'%s',
+									'%s',
+									'%d',
+									'%d',
+								]
+							);
+							$row_inserted++;
+					    }
+					}
+				}
+			}
+		}
+
+		return $row_inserted;
 	}
 }

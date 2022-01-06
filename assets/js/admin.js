@@ -30,8 +30,8 @@ jQuery(function($){
 				alert(resp.message)
 				location.reload()
 			}
-		})
-	})
+		});
+	});
 
 	//download csv report
 
@@ -44,6 +44,34 @@ jQuery(function($){
 	    element.click();
 	    document.body.removeChild(element);
 	}
+
+	//  export all data
+	$(document).on('click','#wca-export-button',function(e){
+		e.preventDefault();
+		var $this = $(this);
+		$('.wca-export-button-text', $this).hide();
+		$('.wca-expo-ellipsis', $this).show();
+		$.ajax({
+			url: ajaxurl,
+			data: { action: 'wf-export-all' },
+			type: 'POST',
+			dataType: 'JSON',
+			success: function(resp){
+				console.log(resp);
+				$('.wca-expo-ellipsis', $this).hide();
+				$('.wca-export-button-text', $this).show();
+				let dataStr = JSON.stringify(resp);
+			    let dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+
+			    let exportFileDefaultName = 'wc-affiliate.json';
+
+			    let linkElement = document.createElement('a');
+			    linkElement.setAttribute('href', dataUri);
+			    linkElement.setAttribute('download', exportFileDefaultName);
+			    linkElement.click();
+			}
+		});
+	});
 
 	//csv rport generate event
 	$(document).on( 'click', '#wc-affiliate-export-report-btn', function(e){
@@ -100,6 +128,65 @@ jQuery(function($){
 				console.log(ret);
 			}
 		})
+	});
+
+	$(document).on('click', '.wca-migration-tab',function(e) {
+		e.preventDefault();
+		var tab = $(this).data('tab');
+
+		$('.wca-migration-tab').removeClass('active');
+		$(this).addClass('active');
+		$('.wca-ei-section').hide();
+		$('#wca-'+tab+'-section').show()
+	})
+
+	$('#wca-import-file').on( 'change', function(e){
+		if( $(this).val() == '' ) $('#wca-import-submit').prop('disabled',true);
+		else $('#wca-import-submit').prop('disabled',false);
+	}).change();
+
+	$(document).on('click', "#wca-import-submit",function(e){
+		e.preventDefault();
+		var form 		= $('#wca-import-form');
+		var property 	= $('#wca-import-file').prop('files')[0];  ;
+       	var file_name 	= property.name;
+       	var file_extension = file_name.split('.').pop().toLowerCase();
+
+
+       	var $this = $(this);
+       	$this.prop('disabled', true);
+       	$('.wca-export-button-text', $this).hide();
+       	$('.wca-expo-ellipsis', $this).show();
+
+		if($.inArray(file_extension,['json']) == -1){
+		 	alert("Invalid file formate");
+			$this.prop('disabled', false);
+			$('.wca-export-button-text', $this).show();
+			$('.wca-expo-ellipsis', $this).hide();
+		 	return;
+		}
+
+		var form_data = new FormData();
+		form_data.append("file",property);
+		form_data.append("_wpnonce", WCAFFILIATE.nonce );
+		form_data.append("action", 'wca-import-data' );
+		form_data.append("from", $('#wca-import-from',form).val() );
+		$.ajax({
+			url:ajaxurl,
+			dataType: 'json',  // what to expect back from the PHP script, if anything
+	        cache: false,
+	        contentType: false,
+	        processData: false,
+	        data: form_data,                         
+	        type: 'post',
+			success:function(data){
+				console.log(data);
+				alert( data.message );
+				$this.prop('disabled', false);
+				$('.wca-export-button-text', $this).show();
+				$('.wca-expo-ellipsis', $this).hide();
+			}
+		});
 	});
 
 	$(document).on( 'submit', '#wf-transaction-form', function(e){
@@ -316,6 +403,12 @@ jQuery(function($){
 			}
 		}
 	});
+
+	$(document).on('click', '.wca-view-acc-info-btn', function(e){
+		e.preventDefault();
+		var parent = $(this).parent();
+		$('.wca-acc-info', parent ).slideToggle();
+	})
 	
     $('.customer_discount').on( 'change', function(e){
         if ( $(this).val() == 'custom' ) {

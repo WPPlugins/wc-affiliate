@@ -3,8 +3,8 @@
  * All settings related functions
  */
 namespace Codexpert\WC_Affiliate;
-use codexpert\plugin\Base;
-use codexpert\plugin\Table;
+use Codexpert\Plugin\Base;
+use Codexpert\Plugin\Table;
 
 /**
  * @package Plugin
@@ -64,6 +64,16 @@ class Settings extends Base {
 							'id'		=> 'affiliate-commission-divider',
 							'label'     => __( 'Affiliate Commission', 'wc-affiliate' ),
 							'type'      => 'divider',
+						],
+						'commission_base' => [
+							'id'		=> 'commission_base',
+							'label'     => __( 'Commission Base', 'wc-affiliate' ),
+							'type'      => 'select',
+							'options'	=> [
+								'product_price' 	=> __( 'Product Price', 'wc-affiliate' ),
+								'payable_amount' 	=> __( 'Payable Amount', 'wc-affiliate' ),
+							],
+							'default'   => 'payable_amount'
 						],
 						'commission'	=> [
 							'id'		=> 'commission',
@@ -182,6 +192,50 @@ class Settings extends Base {
 							'label'     => __( 'Self Referral', 'wc-affiliate' ),
 							'type'      => 'checkbox',
 							'desc' 		=> __( 'Allow affiliates to refer themselves', 'wc-affiliate' ),
+						],						
+						'enable_email_validation'	=> [
+							'id'		=> 'enable_email_validation',
+							'label'     => __( 'Email validation', 'wc-affiliate' ),
+							'type'      => 'checkbox',
+							'desc' 		=> __( 'Validate email while a new affiliate applies', 'wc-affiliate' ),
+						],
+						'email_validation_expiary'	=> [
+							'id'		=> 'email_validation_expiary',
+							'label'		=> __( 'Validation expiary', 'wc-affiliate' ),
+							'type'		=> 'group',
+							'desc'		=> __( 'After this time the validation url doesn\'t work.', 'wc-affiliate' ),
+							'items'	=> [
+								'evalidation_expiary_type' => [
+									'id'			=> 'evalidation_expiary_type',
+									'label'     	=> __( 'Time', 'wc-affiliate' ),
+									'type'      	=>  'number',
+									'required'		=> true,
+									'placeholder'	=> __( 'Input time', 'wc-affiliate' ),
+									'default'		=> 1
+								],
+								'evalidation_expiary_unit' => [
+									'id'		=> 'evalidation_expiary_unit',
+									'label'     => __( 'Time unit', 'wc-affiliate' ),
+									'type'      => 'select',
+									'options'	=> Helper::get_time_units(),								    
+									'default'	=> HOUR_IN_SECONDS,
+									'required'	=> true, 
+								],
+							],
+							'condition'		=> [
+								'key'		=> 'enable_email_validation',
+								'compare'	=> 'checked'
+							]
+						],						
+						'auto_approve_affiliate'	=> [
+							'id'		=> 'auto_approve_affiliate',
+							'label'     => __( 'Auto approve affiliate', 'wc-affiliate' ),
+							'type'      => 'checkbox',
+							'desc' 		=> __( 'Automatically approve a affiliate after email verification', 'wc-affiliate' ),							
+							'condition'		=> [
+								'key'		=> 'enable_email_validation',
+								'compare'	=> 'checked'
+							]
 						],
 						'dashboard' 	=> [
 							'id'		=> 'dashboard',
@@ -684,6 +738,15 @@ class Settings extends Base {
 					'content'	=> Helper::get_template( 'shortlink-settings', 'views/placeholders'  ),
 					'fields'    => []
 				],
+				'wc_affiliate_migration'	=> [
+					'id'        => 'wc_affiliate_migration',
+					'label'     => __( 'Migration', 'wc-affiliate' ),
+					'icon'      => 'dashicons-share-alt2',
+					'color'		=> '#4c3f93',
+					'hide_form'	=> true,
+					'content'	=> Helper::get_template( 'export-import', 'views/admin/export-import' ),
+					'fields'    => [],
+				],
 				'wc_affiliate_help' => [
 					'id'        => 'wc_affiliate_help',
 					'label'     => __( 'Help', 'wc-affiliate' ),
@@ -696,8 +759,6 @@ class Settings extends Base {
 			],
 		];
 
-		
-
-		new \codexpert\plugin\Settings( apply_filters( 'wc-affiliate-settings-fields', $settings ) );
+		new \Codexpert\Plugin\Settings( apply_filters( 'wc-affiliate-settings-fields', $settings ) );
 	}
 }

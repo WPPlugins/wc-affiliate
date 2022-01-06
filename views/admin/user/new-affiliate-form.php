@@ -7,23 +7,8 @@ if( is_multisite() ) {
     $meta_table 	= "{$wpdb->base_prefix}{$blog_id}_usermeta";
 }
 
-$args = array(
-    'meta_query' => array(
-        array(
-            // 'key' => '_wc_affiliate_status',
-            // 'compare' => '='
-        )
-    )
-);
-$users = get_users($args);
+$users = get_users();
 
-// $user_id = "SELECT `user_id` FROM `{$meta_table}` WHERE meta_key != '_wc_affiliate_status'";
-
-// $sql = "SELECT * FROM `{$meta_table}` WHERE user_id IN( $user_id )";
-
-// $affiliates = $wpdb->get_results( $sql );
-
-// wc_affiliate_pri( $users );
 $password = wp_generate_password();
 ?>
 <div class="wf-wrap">

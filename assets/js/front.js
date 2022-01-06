@@ -1,36 +1,32 @@
 jQuery(function($){
 	$('.datepicker').datepicker();
 
-	$('.wf-tab-content').hide();
 	$('.wf-fancybox').fancybox();
 	$('#login').show();
 
+	function loader( display ) {
+		if( display == 'show' ) $('#wca-loader').addClass('flex');
+		if( display == 'hide' ) $('#wca-loader').removeClass('flex');
+	}
+
 	function wf_show_alert( message, className ) {
-		$('body').addClass( 'wf-alert-container' );
-		$('.wf-alert-container').prepend( '\
-									<div id="wf-alert-overlay">\
-										<div id="wf-alert-popup" class="'+className+'">\
-											<span class="wf-alert-dismiss">&times;</span>\
-											<div class="wf-alert-content"></div>\
-										</div>\
-									</div>\
-									' );
-		$( '.wf-alert-content', '#wf-alert-popup').text(message);
-		$('#wf-alert-popup').show();
+		$('#wf-alert-popup').addClass(className);
+		$('#wf-alert-popup .wf-alert-content').text(message);
+		$('#wf-alert-overlay').show();
 	}
 	function wf_hide_alert() {
-		$('#wf-alert-popup').hide();
-		$('#wf-alert-overlay' ).remove();
-		$('body').removeClass( 'wf-alert-container' );
+		$('#wf-alert-overlay').hide();
+		$('#wf-alert-popup').removeClass();
 	}
 
 	$('.wf-tab-btn').on('click', function(e){
 		e.preventDefault();
-		var $tab = $(this).attr('data-tab');
-		$('.wf-tab-content').hide();
+		var tab = $(this).attr('data-tab');
 		$('.wf-tab-btn').removeClass('active');
 		$(this).addClass('active');
-		$('#'+$tab).show();
+		$('.wf-tab-content').removeClass('active');
+		$('#wf-'+tab+'-form').addClass('active');
+		
 	});
 
 	//affiliate application form
@@ -38,7 +34,6 @@ jQuery(function($){
 		e.preventDefault();
 		var $data = $(this).serializeArray();
 		$('.wf-error').text('');
-		
 		if ( WCAFFILIATE.enable_recaptcha ) {
 			var response = grecaptcha.getResponse();
 			if ( response.length == 0 ) {
@@ -48,12 +43,14 @@ jQuery(function($){
 			}
 		}
 
+		loader('show');
 		$.ajax({
 			url : WCAFFILIATE.ajaxurl,
 			type: 'POST',
 			data: $data,
 			dataType: 'JSON',
 			success: function(resp) {
+				loader('hide');
 				if (resp.password) {
 					$('#wf-pass-error').text(resp.password)
 				}
@@ -95,6 +92,7 @@ jQuery(function($){
 	//csv rport generate event
 	$(document).on( 'click', '#wc-affiliate-export-report-btn', function(e){
 		e.preventDefault();//wf-export-report
+		loader('show');
 		var data = $(this).data('params');
 		var headings = $(this).data('headings');		
 		var name = $(this).data('name')
@@ -105,6 +103,7 @@ jQuery(function($){
 			dataType: 'html',
 			success: function(resp){
 				// console.log(resp);
+				loader('hide');
 				var filename = "wc-affiliate-"+name+"-report.csv";
 		    	csv_download(filename, resp);
 			}
@@ -123,10 +122,10 @@ jQuery(function($){
 	}).change();
 
 	//generate affiliate url and shortlink
-	$('#wf-url-generator').submit(function(e) {
+	$('#wf-url-generator-form').submit(function(e) {
 	    e.preventDefault();
-	    $('.wf-long-affiliate-url').hide();
-	    $('.wf-short-affiliate-url').hide();
+	    loader('show');
+	    $('.wf-long-affiliate-url, .wf-short-affiliate-url').slideUp();
 		var $form = $(this);
 		var formData = $form.serialize();
 		$.ajax({
@@ -136,16 +135,17 @@ jQuery(function($){
 			dataType: 'JSON',
 			success: function(resp) {
 				console.log(resp)
+				loader('hide');
 				if( resp.status == 1 ) {
 					$('#wf_long_url').val(resp.affiliate_link);
-					$('.wf-long-affiliate-url').show();
+					$('.wf-long-affiliate-url').slideDown();
 					$('#wf-shortlinks-list').html(resp.link_table);
-					if( resp.shortlink ) {
+					if( resp.shortlink.status == 1 ) {
 						$('#wf_short_url').val(resp.shortlink);
-						$('.wf-short-affiliate-url').show()	;					
-						$('#wf-shortlink-error').html('');
+						$('.wf-short-affiliate-url').slideDown();					
+					}else{
+						wf_show_alert( resp.message, 'danger' )
 					}
-
 				}else{
 					wf_show_alert( resp.message, 'danger' )
 				}
@@ -267,12 +267,14 @@ jQuery(function($){
 		e.preventDefault()
 		var $data = $(this).serializeArray()
 		$('#wf-upass-error').text('')
+		loader('show');
 		$.ajax({
 			url : WCAFFILIATE.ajaxurl,
 			type: 'POST',
 			data: $data,
 			dataType: 'JSON',
 			success: function(resp) {
+				loader('hide');
 				if (resp.password) {
 					$('#wf-upass-error').text(resp.password)
 				}
@@ -359,5 +361,20 @@ jQuery(function($){
 		var method = $(this).val();
 		$('.wf-setting-payout-method').slideUp();
 		$('.wf-setting-panel-content-' + method).slideDown();
+	});
+
+	$(document).on('click', '#wca-resend-varify-url-btn', function(e) {
+		e.preventDefault();
+		loader('show');
+        $.ajax({
+            type: 'POST',
+            url: WCAFFILIATE.ajaxurl,
+            data: { 'action': 'wca-resend-varify-url' },
+            success: function (result) {
+            	loader('hide');
+            	alert( result.message )
+            	console.log(result)
+            },
+        });
 	});
 })

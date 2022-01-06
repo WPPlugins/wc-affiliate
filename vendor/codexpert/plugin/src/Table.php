@@ -1,5 +1,5 @@
 <?php
-namespace codexpert\plugin;
+namespace Codexpert\Plugin;
 
 /**
  * if accessed directly, exit.
@@ -166,7 +166,7 @@ class Table extends \WP_List_Table {
     public function column_cb( $item ) {
         if( !isset( $this->config['bulk_actions'] ) || count( $this->config['bulk_actions'] ) <= 0 ) return;
 
-        return sprintf( '<input type="checkbox" name="%s[]" value="%s" />', 'ids', $item['id']  );
+        return sprintf( '<input type="checkbox" name="%s[]" value="%s" />', 'ids', isset( $item['id'] ) ? $item['id'] : $item[ $this->config['orderby'] ] );
     }
 
     public function get_bulk_actions() {
@@ -201,7 +201,7 @@ class Table extends \WP_List_Table {
             $order = $_GET['order'];
         }
 
-        $result = strcmp( $a[ $orderby ], $b[ $orderby ] );
+        $result = strnatcmp( $a[ $orderby ], $b[ $orderby ] );
 
         if( $order === 'asc' ) {
             return $result;

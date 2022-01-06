@@ -3,7 +3,7 @@
  * All Shortcode related functions
  */
 namespace Codexpert\WC_Affiliate;
-use codexpert\plugin\Base;
+use Codexpert\Plugin\Base;
 
 /**
  * if accessed directly, exit.

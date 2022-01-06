@@ -1,5 +1,5 @@
 <?php
-namespace codexpert\plugin;
+namespace Codexpert\Plugin;
 
 /**
  * if accessed directly, exit.
@@ -46,23 +46,11 @@ class License {
 	}
 
 	public function hooks() {
-		register_activation_hook( $this->plugin['file'], [ $this, 'activate' ] );
-		register_deactivation_hook( $this->plugin['file'], [ $this, 'deactivate' ] );
 		add_action( 'codexpert-daily', [ $this, 'validate' ] );
 		add_action( 'admin_init', [ $this, 'init' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ], 99 );
-		add_action( 'admin_notices', [ $this, 'admin_notices' ] );
+		add_action( 'plugins_loaded', [ $this, 'gather_notices' ] );
 		add_action( 'rest_api_init', [ $this, 'register_endpoints' ] );
-	}
-
-	public function activate() {
-		if ( ! wp_next_scheduled ( 'codexpert-daily' ) ) {
-		    wp_schedule_event( time(), 'daily', 'codexpert-daily' );
-		}
-	}
-
-	public function deactivate() {
-		wp_clear_scheduled_hook( 'codexpert-daily' );
 	}
 
 	public function validate() {
@@ -79,6 +67,7 @@ class License {
 			}
 			else {
 				update_option( $this->get_license_status_name(), 'valid' );
+				update_option( $this->get_license_expiry_name(), ( $validation['data']->expires == 'lifetime' ? 4765132799 : strtotime( $validation['data']->expires ) ) );
 			}
 		}
 	}
@@ -113,25 +102,43 @@ class License {
 
 	public function enqueue_scripts() {
 		wp_enqueue_style( 'codexpert-product-license', plugins_url( 'assets/css/license.css', __FILE__ ), [], $this->plugin['Version'] );
-		// wp_enqueue_script( 'codexpert-product-license', plugins_url( 'assets/js/license.js', __FILE__ ), [ 'jquery' ], $this->plugin['Version'], true );
 	}
 
-	public function admin_notices() {
+	public function gather_notices() {
 
 		if( did_action( "_license_{$this->slug}_notice" ) ) return;
 		do_action( "_license_{$this->slug}_notice" );
 
+		global $cx_notices;
+
+		// not activated
 		if( ! $this->_is_activated() ) {
-			echo '
-			<div class="pl-notice notice notice-error">
-				<p class="pl-desc">' . sprintf( __( '<strong>Notice:</strong> Please activate your license for <strong><i>%s</i></strong>. The plugin won\'t work without activation!', 'codexpert' ), $this->name ) . '<a href="' . $this->license_page . '" class="button button-primary" style="margin-left:50px;">Click Here</a>' . '</p>
-			</div>';
+
+			$notice = '<h3>' . sprintf( __( 'Alert: Please activate your license for <strong>%s</strong>.', 'codexpert' ), $this->name ) . '</h3>';
+			$notice .= '<p>' . sprintf( __( 'In order to enjoy the features of <strong>%s</strong>, you need to activate the license first. Sorry, but the plugin won\'t work without activation!', 'codexpert' ), $this->name ) . '</p>';
+			$notice .= '<p><a href="' . $this->get_activation_url() . '" class="button button-primary">' . __( 'Activate License', 'codexpert' ) . '</a></p>';
+
+			Notice::add( $notice );
 		}
-		elseif( $this->_is_activated() && ( $this->_is_invalid() || $this->_is_expired() ) && apply_filters( 'codexpert-show_validation_notice', true, $this->plugin ) ) {
-			echo '
-			<div class="pl-notice notice notice-error">
-				<p class="pl-desc">' . sprintf( __( '<strong>Attention:</strong> Did you change your site URL? It looks like <strong>%1$s</strong> cannot connect to our server and is unable to receive updates! 😢', 'codexpert' ), $this->name ) . '<a href="' . $this->get_deactivation_url() . '" class="button button-primary" style="margin-left:50px;">Reconnect Now</a>' . '</p>
-			</div>';
+
+		// about to expire?
+		if( $this->_is_activated() && ( time() + apply_filters( 'codexpert-expiry-notice-time', MONTH_IN_SECONDS, $this ) ) > ( $expiry = get_option( $this->get_license_expiry_name() ) ) && time() < $expiry ) {
+
+			$notice = '<h3>' . sprintf( __( 'Attention: %s is expiring..', 'codexpert' ), $this->name ) . '</h3>';
+			$notice .= '<p>' . sprintf( __( 'Your license for <strong>%1$s</strong> is about to expire in <strong>%2$s</strong>. The plugin will stop working without a valid license key. Renew your license now and get a special <strong>%3$s discount</strong>. Offer ends soon!', 'codexpert' ), $this->name, human_time_diff( $expiry, time() ), '25%' ) . '</p>';
+			$notice .= '<p><a href="' . $this->get_renewal_url()  . '" class="button button-primary" target="_blank">' . __( 'Renew it now', 'codexpert' ) . '</a></p>';
+
+			Notice::add( $notice, 'error', true );
+		}
+
+		// expired to invalid license?
+		if( $this->_is_activated() && ( $this->_is_invalid() || $this->_is_expired() ) && apply_filters( 'codexpert-show_validation_notice', true, $this->plugin ) ) {
+
+			$notice = '<h3>' . sprintf( __( 'Warning: %s cannot connect to the server!', 'codexpert' ), $this->name ) . '</h3>';
+			$notice .= '<p>' . sprintf( __( 'It looks like <strong>%1$s</strong> can\'t connect to our server and is unable to receive updates! The plugin might stop working if it\'s not connected.', 'codexpert' ), $this->name ) . '</p>';
+			$notice .= '<p><a href="' . $this->get_deactivation_url() . '" class="button button-primary">' . __( 'Reconnect now', 'codexpert' ) . '</a></p>';
+
+			Notice::add( $notice, 'warning' );
 		}
 	}
 
@@ -142,18 +149,35 @@ class License {
 			$activation_url = $this->get_activation_url();
 			$activate_label	= apply_filters( "{$this->slug}_activate_label", __( 'Activate', 'codexpert' ), $this->plugin );
 
-			$html .= '<p class="pl-desc">' . sprintf( __( 'Thanks for installing <strong>%1$s</strong> 👋', 'codexpert' ), $this->name ) . '</p>';
-			$html .= '<p class="pl-desc">' . __( 'In order to make the plugin work, you need to activate the license by clicking the button below. Please reach out to us if you need any help.', 'codexpert' ) . '</p>';
-			$html .= "<a id='pl-activate' class='pl-button button button-primary' href='{$activation_url}'>" . $activate_label . "</a>";
+			$html .= '<p class="cx-desc">' . sprintf( __( 'Thanks for installing <strong>%1$s</strong> 👋', 'codexpert' ), $this->name ) . '</p>';
+			$html .= '<p class="cx-desc">' . __( 'In order to make the plugin work, you need to activate the license by clicking the button below. Please reach out to us if you need any help.', 'codexpert' ) . '</p>';
+			$html .= "<a id='cx-activate' class='cx-button button button-primary' href='{$activation_url}'>" . $activate_label . "</a>";
 		}
 
 		else {
 			$deactivation_url	= $this->get_deactivation_url();
 			$deactivate_label	= apply_filters( "{$this->slug}_deactivate_label", __( 'Deactivate', 'codexpert' ), $this->plugin );
+			$license_meta		= get_option( $this->get_license_meta_name() );
 			
-			$html .= '<p class="pl-desc">' . __( 'Congratulations! 🎉', 'codexpert' ) . '</p>';
-			$html .= '<p class="pl-desc">' . sprintf( __( 'The license for <strong>%s</strong> is activated. You can deactivate the license by clicking the button below.', 'codexpert' ), $this->name ) . '</p>';
-			$html .= "<a id='pl-deactivate' class='pl-button button button-secondary' href='{$deactivation_url}'>" . $deactivate_label . "</a>";
+			$html .= '<p class="cx-desc">' . sprintf( __( 'Congratulations! Your license for <strong>%s</strong> is activated. 🎉', 'codexpert' ), $this->name ) . '</p>';
+			
+			
+			if( isset( $license_meta->customer_name ) ) {
+				$html .= '<p class="cx-info">' . sprintf( __( 'Name: %s', 'codexpert' ), $license_meta->customer_name ) . '</p>';
+			}
+
+			if( isset( $license_meta->customer_email ) ) {
+				$html .= '<p class="cx-info">' . sprintf( __( 'Email: %s', 'codexpert' ), $license_meta->customer_email ) . '</p>';
+			}
+
+			if( isset( $license_meta->payment_id ) ) {
+				$html .= '<p class="cx-info">' . sprintf( __( 'Order ID: %s', 'codexpert' ), $license_meta->payment_id ) . '</p>';
+			}
+
+			$html .= '<p class="cx-info">' . sprintf( __( 'Expiry: %s', 'codexpert' ), $this->get_license_expiry() ) . '</p>';
+
+			$html .= '<p class="cx-info">' . __( 'You can deactivate the license by clicking the button below.', 'codexpert' ) . '</p>';
+			$html .= "<a id='cx-deactivate' class='cx-button button button-secondary' href='{$deactivation_url}'>" . $deactivate_label . "</a>";
 		}
 
 		return apply_filters( "{$this->slug}_activation_form", $html, $this->plugin );
@@ -267,6 +291,7 @@ class License {
 				update_option( $this->get_license_key_name(), $license );
 				update_option( $this->get_license_status_name(), $license_data->license );
 				update_option( $this->get_license_expiry_name(), ( $license_data->expires == 'lifetime' ? 4765132799 : strtotime( $license_data->expires ) ) );
+				update_option( $this->get_license_meta_name(), $license_data );
 
 				$_response['status']	= $license_data;
 				$_response['message']	= __( 'License activated', 'codexpert' );
@@ -280,6 +305,7 @@ class License {
 				delete_option( $this->get_license_key_name() );
 				delete_option( $this->get_license_status_name() );
 				delete_option( $this->get_license_expiry_name() );
+				delete_option( $this->get_license_meta_name() );
 
 				$_response['status']	= true;
 				$_response['message'] = __( 'License deactivated', 'codexpert' );
@@ -291,6 +317,8 @@ class License {
 			if( isset( $license_data->license ) && $license_data->license == 'valid' ) {
 				$_response['status']	= true;
 				$_response['message']	= __( 'License valid', 'codexpert' );
+				$_response['data']		= $license_data;
+				update_option( $this->get_license_meta_name(), $license_data );
 			} else {
 				$_response['status']	= false;
 				$_response['message']	= __( 'License invalid', 'codexpert' );
@@ -323,6 +351,17 @@ class License {
 		return apply_filters( 'codexpert-deactivation_url', $deactivation_url, $this->plugin );
 	}
 
+	public function get_renewal_url() {
+		$query = [
+			'edd_license_key'	=> $this->get_license_key(),
+			'download_id'		=> $this->plugin['item_id'],
+		];
+
+		$renewal_url = add_query_arg( $query, trailingslashit( $this->server ) . 'order' );
+
+		return apply_filters( 'codexpert-renewal_url', $renewal_url, $this->plugin );
+	}
+
 	public function get_activation_page() {
 		return apply_filters( 'codexpert-activation_page', "{$this->server}/connect", $this->plugin );
 	}
@@ -342,12 +381,25 @@ class License {
 		return "_license_{$this->slug}_expiry";
 	}
 
+	// option_key in the wp_options table
+	public function get_license_meta_name() {
+		return "_license_{$this->slug}_meta";
+	}
+
 	public function get_license_key() {
 		return get_option( $this->get_license_key_name() );
 	}
 
 	public function get_license_status() {
 		return get_option( $this->get_license_status_name() );
+	}
+
+	public function get_license_expiry() {
+		$expiry = get_option( $this->get_license_expiry_name() );
+		
+		if( $expiry == 4765132799 ) return 'lifetime';
+
+		return date_i18n( get_option( 'date_format' ), $expiry );
 	}
 
 	public function _is_activated() {

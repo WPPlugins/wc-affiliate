@@ -1,5 +1,5 @@
 <?php
-namespace codexpert\plugin;
+namespace Codexpert\Plugin;
 
 /**
  * if accessed directly, exit.
@@ -86,6 +86,9 @@ class Settings extends Fields {
 		unset( $_POST['_wp_http_referer'] );
 
 		update_option( $option_name, $_POST );
+		
+		do_action( 'cx-settings-saved', $option_name, $_POST );
+		
 		wp_send_json( apply_filters( 'cx-settings-response', array( 'status' => 1, 'message' => __( 'Settings Saved!' ), 'page_load' => $page_load ), $_POST ) );
 	}
 
@@ -97,7 +100,7 @@ class Settings extends Fields {
 
 		$is_savable = apply_filters( 'cx-settings-resetable', true, $option_name, $_POST );
 
-		if( !$is_savable ) wp_send_json( apply_filters( 'cx-settings-response', array( 'status' => -1, 'message' => __( 'Ignored' ) ), $_POST ) );
+		if( ! $is_savable ) wp_send_json( apply_filters( 'cx-settings-response', array( 'status' => -1, 'message' => __( 'Ignored' ) ), $_POST ) );
 
 		delete_option( $_POST['option_name'] );
 		wp_send_json( apply_filters( 'cx-settings-response', array( 'status' => 1, 'message' => __( 'Settings Reset!' ) ), $_POST ) );

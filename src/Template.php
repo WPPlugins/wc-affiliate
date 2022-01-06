@@ -3,7 +3,7 @@
  * All Template facing functions
  */
 namespace Codexpert\WC_Affiliate;
-use codexpert\plugin\Base;
+use Codexpert\Plugin\Base;
 
 /**
  * if accessed directly, exit.
@@ -50,7 +50,9 @@ class Template extends Base {
     }
 
     public function tab_content( $tab ) {
-        echo Helper::get_template( $tab, 'views/front/shortcodes/dashboard/tabs', [ 'plugin' => $this->plugin ] );
+        $tab_content = Helper::get_template( $tab, 'views/front/shortcodes/dashboard/tabs', [ 'plugin' => $this->plugin ] );
+
+        echo apply_filters( 'wc-affiliate-shortcodes_dashboard_content', $tab_content, $tab );
     }
 
     public function report() {

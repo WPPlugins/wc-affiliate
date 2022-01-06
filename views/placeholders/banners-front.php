@@ -24,15 +24,12 @@ $dummy_banners = [
 
 echo Helper::pro_notice();
 ?>
-<div class="wf-dashboard-panel-head">
-	<div class="cx-row">
-		<div class="cx-col-sm-4">
-			<div class="wf-dashboard-panel-head-left">
-				<h3><?php _e( 'Banners', 'wc-affiliate' ) ?></h3>
-			</div>
-		</div>
+<div class="wf-dashboard-panel-head wf-dashboard-urlg-header">
+	<div class="wf-dashboard-panel-head-title">
+		<h3><?php _e( 'Banners', 'wc-affiliate' ) ?></h3>
 	</div>
 </div>
+
 <div class="wf-banner-panel">	
 	<div class="wf-url-inputs">
 		<input type="text" name="wf_url" id="wf-banner-url" value="<?php echo esc_url( $affiliate_url ); ?>">

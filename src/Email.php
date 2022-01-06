@@ -3,7 +3,7 @@
  * All email facing functions
  */
 namespace Codexpert\WC_Affiliate;
-use codexpert\plugin\Base;
+use Codexpert\Plugin\Base;
 
 /**
  * if accessed directly, exit.
@@ -31,24 +31,44 @@ class Email extends Base {
 	public function send( $to, $subject, $message, $attachments = '', $headers = "Content-Type: text/html\r\n" ) {
 		
 		$wc_email = new \WC_Emails;
-		$_message = stripslashes( sanitize_text_field( $message ) );
+		$_message = stripslashes( $message );
 
 		ob_start();
 		$wc_email->email_header( $subject );
-		echo $_message;
+		echo sanitize_textarea_field( $_message );
 		$wc_email->email_footer();
 		$message = ob_get_clean();
 
-		$wc_email->send( sanitize_text_field( $to ), sanitize_text_field( $subject ), wpautop( $message ), $headers, $attachments );
+		$wc_email->send( sanitize_email( $to ), sanitize_text_field( $subject ), wpautop( $message ), $headers, $attachments );
 	}
 
 	public function affiliate_applied_affiliate( $user_id ) {
 
-		$enable 	= Helper::get_option( 'wc_affiliate_email', 'affiliate_applied_enable' );
+		$enable 				= Helper::get_option( 'wc_affiliate_email', 'affiliate_applied_enable' );
+		$enable_email_verify 	= Helper::get_option( 'wc_affiliate_basic', 'enable_email_validation' );
+		$user 					= get_userdata( $user_id );
+
+		if( $enable_email_verify ){
+			$email 		= $user->user_email;
+			$subject 	= __( 'Email Verification', 'wc-affiliate' );
+
+			$dashboard_id 	= Helper::get_option( 'wc_affiliate_basic', 'dashboard' );
+			$dashboard_url 	= get_the_permalink( $dashboard_id );
+			$validation_data = [
+				'id' 	=> $user->ID,
+				'email' => $user->data->user_email,
+				'time' 	=> time(),
+			];
+			$validation_data 	= json_encode( $validation_data );
+			$validation_data 	= Helper::ncrypt()->encrypt( $validation_data );
+			$verify_url 		= add_query_arg( 'validate', $validation_data, $dashboard_url );
+			$message 			= __( 'Verify your email: ', 'wc-affiliate' ) . $verify_url;
+
+			$this->send( $email, $subject, wpautop( $message ) );
+		}
 
 		if ( empty( $enable ) || $enable != 'on' ) return;
 		
-		$user 		= get_userdata( $user_id );
 		$email 		= $user->user_email;
 		$first_name = $user->first_name;
 		$_site_url 	= get_bloginfo('url');
@@ -214,5 +234,35 @@ class Email extends Base {
     	$rep_message = str_replace( [ '%%amount%%' ], [ $currency . $amount ], $message );
 
         $this->send( $email, $subject, $rep_message );
+	}
+
+	/**
+	 * Resend Varify email to 
+	 * */
+	public function resend_varify_url( $response, $user ){
+
+		$user 		= get_user_by( 'ID', get_current_user_id() );
+		$email 		= $user->data->user_email;
+		$subject 	= __( 'Email Verification', 'wc-affiliate' );
+
+		$dashboard_id 	= Helper::get_option( 'wc_affiliate_basic', 'dashboard' );
+		$dashboard_url 	= get_the_permalink( $dashboard_id );
+		$validation_data = [
+			'id' 	=> $user->ID,
+			'email' => $user->data->user_email,
+			'time' 	=> time(),
+		];
+		
+		$validation_data 	= json_encode( $validation_data );
+		$validation_data 	= Helper::ncrypt()->encrypt( $validation_data );
+		$verify_url 		= add_query_arg( 'validate', $validation_data, $dashboard_url );
+		$message 			= __( 'Verify your email: ', 'wc-affiliate' ) . $verify_url;
+
+		$this->send( $email, $subject, $message );
+
+		$response['status'] 	= 1;
+		$response['message'] 	= __( 'Verification mail was sent. Please Check your inbox', 'wc-affiliate' );
+
+		return $response;
 	}
 }

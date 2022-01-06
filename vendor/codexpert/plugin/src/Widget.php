@@ -1,5 +1,5 @@
 <?php
-namespace codexpert\plugin;
+namespace Codexpert\Plugin;
 
 /**
  * if accessed directly, exit.
@@ -78,7 +78,7 @@ class Widget extends Base {
 	 * @since 1.0
 	 */
 	public function dashboard_widget() {
-		wp_add_dashboard_widget( 'cx-overview', __( 'Latest From Our Blog', 'cx-plugin' ), [ $this, 'callback_dashboard_widget' ] );
+		wp_add_dashboard_widget( 'cx-overview', __( 'WordPress Related Blogs & Tutorials', 'cx-plugin' ), [ $this, 'callback_dashboard_widget' ] );
 
 		// Move our widget to top.
 		global $wp_meta_boxes;
@@ -100,11 +100,11 @@ class Widget extends Base {
 	 */
 	public function callback_dashboard_widget() {
 		$posts = get_option( 'codexpert-blog-json', [] );
+		$utm = [ 'utm_source' => 'dashboard', 'utm_medium' => 'metabox', 'utm_campaign' => 'blog-post' ];
 		
-		if( count( $posts ) > 0 ) :
+		if( is_array( $posts ) && count( $posts ) > 0 ) :
 		
 		$posts = array_slice( $posts, 0, 5 );
-		$utm = [ 'utm_source' => 'dashboard', 'utm_medium' => 'metabox', 'utm_campaign' => 'blog-post' ];
 
 		echo '<ul id="cx-posts-wrapper">';
 		

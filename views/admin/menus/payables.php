@@ -18,7 +18,9 @@ if ( count( $affiliates ) > 0 ){
 		$user 			= get_userdata( $affiliate_id );
 		$requested 		= get_user_meta( $affiliate_id, '_wc-affiliate-applied_payout', true );
 		$payout_option 	= get_user_meta( $affiliate_id, '_wc_affiliate_payout_method', true );
-		$is_applied 	= $requested ? date( $format, $requested ) : __( 'No', 'wc-affiliate' );
+		$is_applied 	= $requested ? date( $format, $requested ) : __( 'No', 'wc-affiliate' );		
+		$acc_info 		= get_user_meta( $affiliate_id, '_wc_affiliate_mannual_payment', true );
+		$payout_option  = $payout_option == 'mannual' && $acc_info ? "<div>Mannual <button class='wca-view-acc-info-btn'>" . __( 'View Details', 'wc-affiliate' ) . "</button><div class='wca-acc-info'>{$acc_info}</div></div>" : ucwords( $payout_option );
 
 		if ( $commission >= $payout_amount ) {
 			$data[] = [
@@ -27,7 +29,7 @@ if ( count( $affiliates ) > 0 ){
 				'name'			=> $user->display_name,
 				'amount'		=> $currency . $commission,
 				'applied'		=> $is_applied,
-				'payout_option'	=> ucwords( $payout_option ),
+				'payout_option'	=> $payout_option,
 				'action'		=> "<button class='wf-payout button button-primary' data-affiliate='" . esc_attr( $affiliate_id ) . "' >" . __( 'Mark Paid', 'wc-affiliate' ) . "</button>",
 			];
 		}
@@ -74,7 +76,7 @@ unset( $_REQUEST['action2'] );
 		<form method="GET">
 			<input type="hidden" name="page" value="payables">
 			<?php 
-			$table = new codexpert\plugin\Table( $config );
+			$table = new Codexpert\Plugin\Table( $config );
 			$table->views();
 			$table->prepare_items();
 			$table->display();

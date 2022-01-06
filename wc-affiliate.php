@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.1.0
+ * Version: 2.2.0
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  *
@@ -21,11 +21,11 @@
  */
 
 namespace Codexpert\WC_Affiliate;
-use codexpert\plugin\Widget;
-use codexpert\plugin\Survey;
-use codexpert\plugin\Notice;
-use codexpert\plugin\License;
-use codexpert\plugin\Deactivator;
+use Codexpert\Plugin\Widget;
+use Codexpert\Plugin\Survey;
+use Codexpert\Plugin\Notice;
+use Codexpert\Plugin\License;
+use Codexpert\Plugin\Deactivator;
 
 /**
  * if accessed directly, exit.
@@ -152,6 +152,7 @@ final class Plugin {
 			$front->action( 'wp_head', 'head' );
 			$front->action( 'wp_enqueue_scripts', 'enqueue_scripts' );
 			$front->action( 'init', 'set_token' );
+			$front->action( 'init', 'verify_email' );
 			$front->action( 'woocommerce_thankyou', 'add_credit' );
 			$front->action( 'pre_get_posts', 'alter_query_vars' );
 			$front->filter( 'wc-affiliate-front_charts', 'generate_charts_data' );
@@ -160,6 +161,7 @@ final class Plugin {
 			$front->action( 'woocommerce_cart_calculate_fees', 'apply_credit_pay' );
 			// $front->action( 'woocommerce_thankyou', 'pay_with_credit_transaction' );
 			$front->filter( 'wc-affiliate-dashboard_navigation', 'remove_banner_tab' );
+			$front->action( 'wp_footer', 'loader_html' );
 
 			/**
 			 * Shortcode hooks
@@ -208,6 +210,9 @@ final class Plugin {
 		$ajax->priv( 'wf-export-table-report', 'export_table_report' );
 		// $ajax->priv( 'wf-pay-with-credit', 'pay_with_credit' );
 		$ajax->all( 'wf-register-affiliate', 'register_new_affiliate' );
+		$ajax->priv( 'wca-resend-varify-url', 'resend_varify_url' );
+		$ajax->priv( 'wf-export-all', 'export_all_data' );
+		$ajax->priv( 'wca-import-data', 'import_data' );
 
 
 		/**
@@ -225,6 +230,7 @@ final class Plugin {
 		$email->action( 'wc-affiliate-add_credit', 'add_credit_affiliate', 10, 2 );
 		$email->action( 'wc-affiliate-add_credit', 'add_credit_admin', 10, 2 );
 		$email->action( 'wc-affiliate-marked_paid', 'payout_processed' );
+		$email->filter( 'wc-affiliate-resend_varify_email', 'resend_varify_url', 10, 2 );
 	}
 
 	/**

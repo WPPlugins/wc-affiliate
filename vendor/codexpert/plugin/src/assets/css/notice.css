@@ -1,12 +1,21 @@
-.notice.cx-notice.cx-plugin-notice {
-	border: 0px solid;
-	padding: 0;
-	line-height: 1;
+.notice.cx-notice {
+    padding: 5px 15px;
+    border-width: 0 0 0 4px;
 }
-.notice.cx-notice.cx-plugin-notice a:focus {
-	display: inherit;
-	box-shadow: 0 0 0 0;
+.cx-shadow {
+    transition: all 0.3s;
 }
-.notice.cx-notice.cx-plugin-notice img {
-	max-width: 100%;
+.cx-shadow:hover {
+    box-shadow: rgb(9 30 66 / 25%) 0px 8px 16px -4px, rgb(9 30 66 / 31%) 0px 0px 1px;
+}
+.cx-notice h3 {
+    padding: 0;
+    margin: 7px 0;
+    font-weight: normal;
+    color: #e6195a;
+    border-bottom: 1px dashed #e6195a50;
+    padding-bottom: 5px;
+}
+.cx-notice p {
+    font-size: 14px;
 }

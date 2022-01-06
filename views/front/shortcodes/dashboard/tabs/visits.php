@@ -62,32 +62,25 @@ unset( $_REQUEST['action2'] );
 $_REQUEST['page'] = sanitize_text_field( $_REQUEST['tab'] );
 $_REQUEST['affiliate'] = get_current_user_id();
 ?>
-<div class="wf-dashboard-panel-head">
-	<div class="cx-row">
-		<div class="cx-col-sm-4">
-			<div class="wf-dashboard-panel-head-left wl-contain-export">
-				<h3><?php _e( 'Visits', 'wc-affiliate' ) ?></h3>
-				<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='referrals' <?php echo $disabled; ?>><?php _e( 'Export Report', 'wc-affiliate' ) ?></button>
-			</div>
-		</div>
-		<div class="cx-col-sm-12">
-			<div class="wf-dashboard-panel-head-right">
-				<form class="" method="GET">
-					<input type="hidden" name="tab" value="visits">
-					<input class="datepicker" type="text" name="from" value="<?php echo esc_attr( $from ) ?>">
-					<input class="datepicker" type="text" name="to" value="<?php echo esc_attr( $to ) ?>">
-					<input class="" type="number" name="per_page" value="<?php echo esc_attr( $per_page ) ?>" placeholder="<?php _e( 'Per Page', 'wc-affiliate' ) ?>">
-					<input type="submit" value="<?php _e( 'Filter', 'wc-affiliate' ); ?>" class="button button-submit wf-button" >
-				</form>
-			</div>
-		</div>
+<div class="wf-dashboard-panel-head wf-dashboard-visit-header">
+	<div class="wf-dashboard-panel-head-title">
+		<h3><?php _e( 'Visits', 'wc-affiliate' ) ?></h3>
+		<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='referrals' <?php echo $disabled; ?>><?php _e( 'Export Report', 'wc-affiliate' ) ?></button>
+	</div>
+	<div class="wf-dashboard-panel-filter">
+		<form id="wf-dashboard-visit-filter" method="GET">
+			<input class="datepicker" type="text" name="from" value="<?php echo esc_attr( $from ) ?>">
+			<input class="datepicker" type="text" name="to" value="<?php echo esc_attr( $to ) ?>">
+			<input class="wfd-perpage" type="number" name="per_page" value="<?php echo esc_attr( $per_page ) ?>" placeholder="<?php _e( 'Per Page', 'wc-affiliate' ) ?>">
+			<input type="submit" value="<?php _e( 'Filter', 'wc-affiliate' ); ?>" class="button button-submit wf-button" >
+		</form>
 	</div>
 </div>
 
-<div class="wf-visits-panel">
+<div class="wfd-list-table wf-visits-panel">
 	<form method="post">
 		<?php
-		$table = new codexpert\plugin\Table( $config );
+		$table = new Codexpert\Plugin\Table( $config );
 		$table->prepare_items();
 		$table->display();
 		?>

@@ -118,7 +118,7 @@ unset( $_REQUEST['action2'] );
 		<form method="GET">
 			<input type="hidden" name="page" value="transactions">
 			<?php		
-			$table = new codexpert\plugin\Table( $config );
+			$table = new Codexpert\Plugin\Table( $config );
 			$table->views();
 			$table->prepare_items();
 			$table->display();

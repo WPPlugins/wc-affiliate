@@ -6,18 +6,18 @@
         "source": {
             "type": "git",
             "url": "https://bitbucket.org/codexpertio/codexpert-plugin.git",
-            "reference": "992ef6de1bb43f3fc107268e0257caa93e2b1cf3"
+            "reference": "18e2fd8fabb8bec925b0684c36b37c7c948e8a81"
         },
         "dist": {
             "type": "zip",
-            "url": "https://bitbucket.org/codexpertio/codexpert-plugin/get/992ef6de1bb43f3fc107268e0257caa93e2b1cf3.zip",
-            "reference": "992ef6de1bb43f3fc107268e0257caa93e2b1cf3",
+            "url": "https://bitbucket.org/codexpertio/codexpert-plugin/get/18e2fd8fabb8bec925b0684c36b37c7c948e8a81.zip",
+            "reference": "18e2fd8fabb8bec925b0684c36b37c7c948e8a81",
             "shasum": ""
         },
         "require": {
             "php": ">=5.3.0"
         },
-        "time": "2021-06-21T06:49:41+00:00",
+        "time": "2022-01-05T10:47:38+00:00",
         "type": "library",
         "installation-source": "source",
         "autoload": {
@@ -42,6 +42,53 @@
         "keywords": [
             "codexpert",
             "plugin"
+        ]
+    },
+    {
+        "name": "mukto90/ncrypt",
+        "version": "dev-master",
+        "version_normalized": "9999999-dev",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/mukto90/ncrypt.git",
+            "reference": "c66236716492796fcc7c28e07a5e7752daeb9225"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/mukto90/ncrypt/zipball/c66236716492796fcc7c28e07a5e7752daeb9225",
+            "reference": "c66236716492796fcc7c28e07a5e7752daeb9225",
+            "shasum": ""
+        },
+        "require": {
+            "php": ">=5.3.0"
+        },
+        "time": "2018-05-15T06:37:54+00:00",
+        "type": "library",
+        "installation-source": "dist",
+        "autoload": {
+            "classmap": [
+                "src/"
+            ]
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "GPL-3.0-or-later"
+        ],
+        "authors": [
+            {
+                "name": "Nazmul Ahsan",
+                "email": "n.mukto@gmail.com",
+                "homepage": "https://nazmulahsan.me",
+                "role": "Developer"
+            }
+        ],
+        "description": "A simple PHP class to encrypt a string and decrypt an encrypted string",
+        "homepage": "https://github.com/mukto90/ncrypt",
+        "keywords": [
+            "2 way encryption and decryption",
+            "decryption",
+            "encryption",
+            "encryption and decryption"
         ]
     }
 ]

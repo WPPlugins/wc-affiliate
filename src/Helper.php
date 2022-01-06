@@ -3,7 +3,8 @@
  * All helpers functions
  */
 namespace Codexpert\WC_Affiliate;
-use codexpert\plugin\Base;
+use Codexpert\Plugin\Base;
+use mukto90\Ncrypt;
 
 /**
  * if accessed directly, exit.
@@ -313,18 +314,12 @@ class Helper extends Base {
 
 		$order_subtotal 	= $order->get_subtotal();
 
-		$_cookie_name 	= wc_affiliate_get_cookie_name();
-		$_cookie_visit 	= wc_affiliate_get_visit_cookie_name();
+		$users = self::get_affiliate_for_credit( $order );
 
-		// has the key?
-		if( !isset( $_COOKIE[ $_cookie_name ] ) || ( $affiliate = sanitize_text_field( $_COOKIE[ $_cookie_name ] ) ) == '' ) return;
-		if( !isset( $_COOKIE[ $_cookie_visit ] ) || ( $visit = sanitize_text_field( $_COOKIE[ $_cookie_visit ] ) ) == '' ) return;
+		if( !$users ) return;
 
-		// invalid ref value?
-		if( ( $user = get_user_by( wc_affiliate_token_type(), $affiliate ) ) == false ) return;
-
-		$enable_mlc 				= self::get_option( 'wc_affiliate_mlc', 'enable_mlc' );
-		$commission_level 			= self::get_option( 'wc_affiliate_mlc', 'commission_level' );
+		$enable_mlc 		= self::get_option( 'wc_affiliate_mlc', 'enable_mlc' );
+		$commission_level 	= self::get_option( 'wc_affiliate_mlc', 'commission_level' );
 
 		$commission_type = $commission_amount = '';
 
@@ -340,60 +335,105 @@ class Helper extends Base {
 		/**
 		 * Get user's values and see if the user has custom commission assigned
 		 */
-		$user_id = $user->ID;
-		$user_commission_type 	= get_user_meta( $user_id, 'commission_type', true );
-		$user_commission_amount = get_user_meta( $user_id, 'commission_amount', true );
+		foreach( $users as $user ){
+			$user_id = $user->ID;
+			$user_commission_type 	= get_user_meta( $user_id, 'commission_type', true );
+			$user_commission_amount = get_user_meta( $user_id, 'commission_amount', true );
 
-		if ( $user_commission_type != 'default' && $user_commission_amount != '' ) {
-			$commission_type   = $user_commission_type;
-			$commission_amount = $user_commission_amount;
-		}
-
-		$total_commission = 0;
-
-		foreach ( $order->get_items() as $key => $item ) {
-			$product_id 		= $item->get_product_id();
-			$item_price			= $item->get_subtotal();
-			$variation_id 		= isset( $item['variation_id'] ) ? $item['variation_id'] : false;
-
-			if ( $variation_id ) {
-				$product_id = $variation_id;
+			if ( $user_commission_type != 'default' && $user_commission_amount != '' ) {
+				$commission_type   = $user_commission_type;
+				$commission_amount = $user_commission_amount;
 			}
 
-			$commission = $commission_type == 'fixed' ? $commission_amount : ( (float)$item_price * (float)$commission_amount * 0.01 );
-			$product = wc_get_product( $product_id );
-			$product_affiliate_commission = $product->get_meta( 'affiliate_commission', true );
+			$total_commission = 0;
 
-			// if commission is disabled at product level, don't calculate
-			if( $product_affiliate_commission == 'disabled' ) {
-				$commission = 0;
+			$base_type = Helper::get_option( 'wc_affiliate_basic', 'commission_base' );
+
+			if ( $base_type == 'payable_amount' ) {
+				$order_total= $order->get_total();
+				$discount 	= $order->get_total_discount();
+				$shipping 	= $order->get_shipping_total();
+
+				$commissionable = $order_total - $shipping;
+				$commission 	= $commission_type == 'fixed' ? $commission_amount : ( (float)$commissionable * (float)$commission_amount * 0.01 );
+				
+				$total_commission += (float)$commission;
+			}
+			else if( $base_type == 'product_price' ){
+				foreach ( $order->get_items() as $key => $item ) {
+					$product_id 		= $item->get_product_id();
+					$item_price			= $item->get_subtotal();
+					$variation_id 		= isset( $item['variation_id'] ) ? $item['variation_id'] : false;
+
+					if ( $variation_id ) {
+						$product_id = $variation_id;
+					}
+
+					$commission = $commission_type == 'fixed' ? $commission_amount : ( (float)$item_price * (float)$commission_amount * 0.01 );
+					$product = wc_get_product( $product_id );
+					$product_affiliate_commission = $product->get_meta( 'affiliate_commission', true );
+
+					// if commission is disabled at product level, don't calculate
+					if( $product_affiliate_commission == 'disabled' ) {
+						$commission = 0;
+					}
+
+					// if commission of the product is set to site default
+					elseif( $product_affiliate_commission == 'default' ) {
+						$commission = $commission_type == 'fixed' ? $commission_amount : ( (float)$item_price * (float)$commission_amount * 0.01 );
+					}
+
+					// if the product has a custom commission set
+					elseif( $product_affiliate_commission == 'custom' ) {
+						$commission_type = $product->get_meta( 'commission_type', true );
+						$_commission_amount = $product->get_meta( 'commission_amount', true );
+						$commission_amount = $_commission_amount != '' ? $_commission_amount : $commission_amount;
+						$commission = $commission_type == 'fixed' ? $commission_amount : ( $item_price * $commission_amount * 0.01 );
+					}
+
+					$total_commission += (float)$commission;
+				}
 			}
 
-			// if commission of the product is set to site default
-			elseif( $product_affiliate_commission == 'default' ) {
-				$commission = $commission_type == 'fixed' ? $commission_amount : ( (float)$item_price * (float)$commission_amount * 0.01 );
+			$referrers[ $user_id ] 	= $total_commission;
+
+
+			if ( !empty( $enable_mlc ) && $enable_mlc == 'on' ) {
+				$multilevel_commissions = self::get_multilevel_commissions( $user_id, $commission_level, $order_subtotal );
+				return $referrers += $multilevel_commissions;
 			}
-
-			// if the product has a custom commission set
-			elseif( $product_affiliate_commission == 'custom' ) {
-				$commission_type = $product->get_meta( 'commission_type', true );
-				$_commission_amount = $product->get_meta( 'commission_amount', true );
-				$commission_amount = $_commission_amount != '' ? $_commission_amount : $commission_amount;
-				$commission = $commission_type == 'fixed' ? $commission_amount : ( $item_price * $commission_amount * 0.01 );
-			}
-
-			$total_commission += (float)$commission;
-		}
-
-		$referrers[ $user_id ] 	= $total_commission;
-
-
-		if ( !empty( $enable_mlc ) && $enable_mlc == 'on' ) {
-			$multilevel_commissions = self::get_multilevel_commissions( $user_id, $commission_level, $order_subtotal );
-			return $referrers + $multilevel_commissions;
 		}
 
 		return $referrers;
+	}
+
+	/**
+	 * Return affiliate user
+	 *
+	 * @var obj $order \WC_Order object or the order_id
+	 *
+	 * @since 2.0.2
+	 * @return array
+	 */
+	public static function get_affiliate_for_credit( $order ){
+
+
+		if ( count( $order->get_coupon_codes() ) > 0 ) {
+			$users = apply_filters( 'wc-affiliates-coupon_affiliates', [], $order );
+			if ( count( $users ) > 0 ) return $users;
+		}
+
+		$_cookie_name 	= wc_affiliate_get_cookie_name();
+		$_cookie_visit 	= wc_affiliate_get_visit_cookie_name();
+
+		// has the key?
+		if( !isset( $_COOKIE[ $_cookie_name ] ) || ( $affiliate = sanitize_text_field( $_COOKIE[ $_cookie_name ] ) ) == '' ) return false;
+		if( !isset( $_COOKIE[ $_cookie_visit ] ) || ( $visit = sanitize_text_field( $_COOKIE[ $_cookie_visit ] ) ) == '' ) return false;
+
+		// invalid ref value?
+		if( ( $user = get_user_by( wc_affiliate_token_type(), $affiliate ) ) == false ) return false;
+		$users[] = $user;
+		return $users;
 	}
 
 	/**
@@ -463,6 +503,10 @@ class Helper extends Base {
 	 * @return array
 	 */
 	public static function get_tabs() {
+
+		$dashboard_id 	= self::get_option( 'wc_affiliate_basic', 'dashboard' );
+		$dashboard_url 	= get_the_permalink( $dashboard_id );
+
 		return apply_filters( 'wc-affiliate-dashboard_navigation', [
 			'summary'		=> [
 				'label'		=> __( 'Summary', 'wc-affiliate' ),
@@ -493,8 +537,9 @@ class Helper extends Base {
 				'icon'		=> '<i class="fas fa-cog"></i>',
 			],
 			'logout'		=> [
-				'label'		=> '<a href="'. wp_logout_url() .'">'. __( 'Logout', 'wc-affiliate' ) .'</a>',
+				'label'		=> __( 'Logout', 'wc-affiliate' ),
 				'icon'		=> '<i class="fas fa-sign-out-alt"></i>',
+				'url'		=> wp_logout_url( $dashboard_url ),
 			],
 		] );
 	}
@@ -768,7 +813,15 @@ class Helper extends Base {
 		
 		foreach ( $_referrals as $affiliate => $data ) {
 			$user = get_userdata( $affiliate );
-			$charts['afiliates'][] = [ $user->display_name, $_visits[ $affiliate ], $data['referral'], [ 'v' => $data['earning'], 'f' =>  "{$curreny} {$data['earning']}" ] ];
+			$charts['afiliates'][] = [ 
+				$user->display_name,
+				isset( $_visits[ $affiliate ] ) ? $_visits[ $affiliate ] : '',
+				isset( $data['referral'] ) ? $data['referral'] : '',
+				[ 
+					'v' => isset( $data['earning'] ) ? $data['earning'] : '',
+					'f' => isset( $data['earning'] ) ? "{$curreny} {$data['earning']}" : ''
+				]
+			];
 		}
 
 		/**
@@ -1214,5 +1267,35 @@ class Helper extends Base {
 		}
 
 		return $referrers;
+	}
+
+	public static function ncrypt() {
+	    $ncrypt = new \mukto90\Ncrypt;
+	    return $ncrypt;
+	}
+
+
+	/**
+	 * Check if the user's email is verified
+	 *
+	 * @author Jakaria Istauk <jakariamd35@gmail.com>
+	 * 
+	 * @since 2.0
+	 */
+	public static function is_mail_verified( $user_id = null ) {
+		if( is_null( $user_id ) ) {
+			$user_id = get_current_user_id();
+		}
+
+		$applied = get_user_meta( $user_id, '_wc_affiliate_time_applied', true );
+		$enabled = Helper::get_option( 'wc_affiliate_basic', 'enable_email_validation' );
+
+		if ( !$enabled || $enabled != 'on' || !$applied ) return true;
+		$status 			= get_user_meta( $user_id, '_wc_affiliate_status', true );
+		$promotion_method 	= get_user_meta( $user_id, '_wc_affiliate_promotion_method', true );
+
+		if( ( !$status && $promotion_method ) || ( !$status && !$promotion_method ) ) return false;
+		
+		return true;
 	}
 }

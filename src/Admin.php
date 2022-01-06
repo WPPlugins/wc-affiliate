@@ -3,9 +3,9 @@
  * All admin facing functions
  */
 namespace Codexpert\WC_Affiliate;
-use codexpert\plugin\Base;
-use codexpert\plugin\Wizard;
-use codexpert\plugin\Metabox;
+use Codexpert\Plugin\Base;
+use Codexpert\Plugin\Wizard;
+use Codexpert\Plugin\Metabox;
 
 /**
  * if accessed directly, exit.
@@ -257,17 +257,6 @@ class Admin extends Base {
 	public function add_menu() {
 		$count_icon = '';
 
-		// if( true || false == ( $_payables_count = get_transient( '_payables_count' ) ) ) {
-		// 	$_count = count( Helper::get_payable_affiliates() );
-		// 	set_transient( '_payables_count', $_count, HOUR_IN_SECONDS );
-
-		// 	$_payables_count = $_count;
-		// }
-
-		// if ( $_payables_count > 0 ) {
-			// $count_icon = " <span id='wf-payables-count-badge'>{$_payables_count}</span>";
-		// }
-
 		add_menu_page( __( 'WC Affiliate', 'wc-affiliate' ), __( 'WC Affiliate', 'wc-affiliate' ), 'manage_options', $this->slug, '', 'dashicons-chart-line', 25 );
 		add_submenu_page( $this->slug, __( 'Summary', 'wc-affiliate' ), __( 'Summary', 'wc-affiliate' ), 'manage_options', $this->slug, [ $this, 'callback_summary' ] );
 		add_submenu_page( $this->slug, __( 'Affiliates', 'wc-affiliate' ), __( 'Affiliates', 'wc-affiliate' ), 'manage_options', 'affiliates', [ $this, 'callback_affiliates' ] );
@@ -376,6 +365,8 @@ class Admin extends Base {
 	public function show_product_comission_fields() {
 		
 		$product = wc_get_product( get_the_ID() );
+
+		if( Helper::get_option( 'wc_affiliate_basic', 'commission_base' ) != 'product_price' ) return;
 
 		if ( !$product->is_type( 'simple' ) ) return;
 
@@ -815,5 +806,4 @@ class Admin extends Base {
 	}
 
 	public function add_overlay( $key, $label )	{}
-
 }

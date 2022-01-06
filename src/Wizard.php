@@ -3,8 +3,8 @@
  * All Wizard related functions
  */
 namespace Codexpert\WC_Affiliate;
-use codexpert\plugin\Base;
-use codexpert\plugin\Setup;
+use Codexpert\Plugin\Base;
+use Codexpert\Plugin\Setup;
 use Codexpert\WC_Affiliate\Helper;
 
 /**

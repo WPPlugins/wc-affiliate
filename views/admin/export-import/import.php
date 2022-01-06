@@ -1,4 +1,4 @@
--<div class="wf-import-export-tab" id="wf-tab-content-import">
+<div class="wf-import-export-tab" id="wf-tab-content-import">
 	<form action="" id="wf-import-report-form">
 		<?php wp_nonce_field( 'wc-affiliate' ); ?>
 		<input type="hidden" name="action" value="wf-import-report">

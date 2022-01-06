@@ -3,7 +3,7 @@
  * All public facing functions
  */
 namespace Codexpert\WC_Affiliate;
-use codexpert\plugin\Base;
+use Codexpert\Plugin\Base;
 
 /**
  * if accessed directly, exit.
@@ -42,16 +42,17 @@ class Front extends Base {
 		wp_enqueue_script( 'jquery-ui-datepicker' );
 		
 
+		wp_enqueue_style( $this->slug . '-google-fonts', 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap' );
 		wp_enqueue_style( 'fancybox', plugins_url( "/assets/css/jquery.fancybox.min.css", WCAFFILIATE ) );
 		wp_enqueue_script( 'fancybox', plugins_url( "/assets/js/jquery.fancybox.min.js", WCAFFILIATE ), [ 'jquery' ] );
 
 		wp_enqueue_script( 'recaptcha', 'https://www.google.com/recaptcha/api.js', [ 'jquery' ] );
+		wp_enqueue_style( 'fontawesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css', [], '5.15.3' );
 
 		global $post;
 		if( is_object( $post ) && has_shortcode( $post->post_content, 'wc-affiliate-dashboard' ) && Helper::is_active_affiliate() ) {
 			
 			wp_enqueue_script( 'fontawesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js', [], '5.15.3', true );
-			wp_enqueue_style( 'fontawesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css', [], '5.15.3' );
 
 			if( ( !isset( $_GET['tab'] ) || ( isset( $_GET['tab'] ) && sanitize_text_field( $_GET['tab'] ) == 'summary' ) ) ){
 				wp_enqueue_script( "{$this->slug}-gstatic", 'https://www.gstatic.com/charts/loader.js', [], '', true );
@@ -61,9 +62,7 @@ class Front extends Base {
 		
 		wp_enqueue_media();
 		
-		wp_enqueue_style( $this->slug . '-cx-grid', plugins_url( "/assets/css/cx-grid{$min}.css", WCAFFILIATE ), '', $this->version, 'all' );
 		wp_enqueue_style( $this->slug, plugins_url( "/assets/css/front{$min}.css", WCAFFILIATE ), '', time(), 'all' );
-		wp_enqueue_style( $this->slug . '-responsive', plugins_url( "/assets/css/responsive{$min}.css", WCAFFILIATE ), '', time(), 'all' );
 		wp_enqueue_script( $this->slug, plugins_url( "/assets/js/front{$min}.js", WCAFFILIATE ), [ 'jquery' ], $this->version, true );
 		
 		$localized = [
@@ -84,18 +83,7 @@ class Front extends Base {
 	 * Add some script to head
 	 */
 	public function head() {
-
-		// WC -> EDD license migration
-		if ( get_option( 'wc-affiliate-wc-affiliate-php' ) != '' ) {
-			
-			// set the key temporarily
-			update_option( $this->plugin['license']->get_license_key_name(), get_option( 'wc-affiliate-wc-affiliate-php' ) );
-
-			// actual activation
-			$this->plugin['license']->do( 'activate', get_option( 'wc-affiliate-wc-affiliate-php' ), 'WC Affiliate Pro' );
-
-			delete_option( 'wc-affiliate-wc-affiliate-php' );
-		}
+		
 	}
 
 	public function tab_content( $tab ) {
@@ -160,26 +148,56 @@ class Front extends Base {
 	}
 
 	/**
+	 * Very user email
+	 * 
+	 * @author Jakaria Istauk <jakariamd35@gmail.com>
+	 * 
+	 * @since 2.0.2
+	*/
+
+	public function verify_email(){
+		if ( !Helper::get_option( 'wc_affiliate_basic', 'enable_email_validation' ) ) return;
+
+		if( !isset( $_GET['validate'] ) || $_GET['validate'] == '' ) return;
+
+		$validation_data 	= Helper::ncrypt()->decrypt( $_GET['validate'] );
+		$validation_data 	= json_decode( $validation_data );
+
+		if( !$validation_data ) return;
+
+		$expiry_type 	= Helper::get_option( 'wc_affiliate_basic', 'evalidation_expiary_type', 1 );
+		$expiry_unit 	= Helper::get_option( 'wc_affiliate_basic', 'evalidation_expiary_unit', HOUR_IN_SECONDS );
+		$expiry_time	= $expiry_unit * $expiry_unit;
+		$time_dif 		= time() - $validation_data->time;
+
+		if( $time_dif > $expiry_time ) return;
+		$auto_approved 	= Helper::get_option( 'wc_affiliate_basic', 'auto_approve_affiliate' );
+		$status 		= $auto_approved ? 'active' : 'pending';
+
+		update_user_meta( $validation_data->id, '_wc_affiliate_status', $status );
+	}
+
+	/**
 	 * Set referrals
 	 */
 	public function add_credit( $order_id ) {
-		
 		if( get_post_meta( $order_id, '_wc_affiliate_credited', true ) != '' ) return;
 
 		global $wpdb;
+		$order 	= new \WC_Order( $order_id );
+
+		$users = Helper::get_affiliate_for_credit( $order );
+
+		if( !$users ) return;
+
+		$user_ids = [];
+		foreach( $users as $_user ){
+			$user_ids[] = $_user->ID;
+		}
 
 		$_cookie_name 	= wc_affiliate_get_cookie_name();
 		$_cookie_visit 	= wc_affiliate_get_visit_cookie_name();
-
-
-		// has the key?
-		if( !isset( $_COOKIE[ $_cookie_name ] ) || ( $affiliate = sanitize_text_field( $_COOKIE[ $_cookie_name ] ) ) == '' ) return;
-		if( !isset( $_COOKIE[ $_cookie_visit ] ) || ( $visit = sanitize_text_field( $_COOKIE[ $_cookie_visit ] ) ) == '' ) return;
-
-		// invalid ref value?
-		if( ( $user = get_user_by( wc_affiliate_token_type(), $affiliate ) ) == false ) return;
-
-		$order 			= new \WC_Order( $order_id );
+		$visit 			= isset( $_COOKIE[ $_cookie_visit ] ) ? sanitize_text_field( $_COOKIE[ $_cookie_visit ] ) : 0;
 
 		$order->get_status();
 
@@ -226,7 +244,7 @@ class Front extends Base {
 
 			$admin_url 		= admin_url( 'admin.php?page=referrals' );
 			$referral_url 	= add_query_arg( 'referral', $wpdb->insert_id, $admin_url );
-			if ( $user_id == $user->ID ) {
+			if ( in_array( $user_id, $user_ids ) ) {
 
 				/**
 				 * update referral data
@@ -245,7 +263,7 @@ class Front extends Base {
 			// update the order
 			update_post_meta( $order_id, '_wc_affiliate_credited', $commission );
 
-			$affiliate 		= get_user_by( 'ID', $user_id );
+			$affiliate 	= get_user_by( 'ID', $user_id );
 			$order->add_order_note( sprintf( '%s affiliate commission assigned to <a href="%s">%s</a>!', wc_price( $commission, [ 'decimals' => 2 ] ), $referral_url, $affiliate->display_name ) );
 
 			do_action( 'wc-affiliate-add_credit', $affiliate, $order_id );
@@ -355,62 +373,14 @@ class Front extends Base {
 	    }
 	}
 
-	// public function pay_with_credit_transaction( $order_id ) {
-	// 	if ( !can_pay_with_credit() ) return;		
-	// 	if ( !isset( $_COOKIE['wf-pwc-products'] ) ) return;
-	// 	$user_id 		= get_current_user_id();
-	// 	$is_affiliate 	= get_user_meta( $user_id, '_wc_affiliate_status', true ) == 'active';
-	// 	if( !$is_affiliate ) return;
-
-	// 	$ids 	= unserialize( stripslashes( $_COOKIE['wf-pwc-products'] ) );
-	// 	$amount = WC()->session->get('wf_credit');
-	// 	if ( count( $ids ) < 1 ) return;
-
-	// 	global $wpdb;
-	// 	$transactions_table = $wpdb->prefix . 'wca_transactions';		
-	// 	$referrals_table 	= $wpdb->prefix . 'wca_referrals';		
-
-	// 	$row_id = $wpdb->insert( $transactions_table,
-	// 		[
-	// 			'affiliate'		=> $user_id,
-	// 			'amount'		=> $amount,
-	// 			'payment_method'=> __( 'Pay With Credit', 'wc-affiliate' ),
-	// 			'txn_id'		=> $order_id,
-	// 			'status'		=> 'paid',
-	// 			'request_at'	=> current_time( 'timestamp' ),
-	// 			'process_at'	=> current_time( 'timestamp' ),
-	// 		],
-	// 		[
-	// 			'%d',
-	// 			'%f',
-	// 			'%s',
-	// 			'%s',
-	// 			'%s',
-	// 			'%d',
-	// 			'%d',
-	// 		]
-	// 	);
-
-	// 	foreach ($ids as $key => $id) {
-	// 		$wpdb->update( $referrals_table, 
-	// 			[ 
-	// 				'payment_status' => 'paid',
-	// 				'transaction_id' => $row_id
-	// 			], 
-	// 			[ 'id' => $id ], 
-	// 			[ '%s', '%d' ], 
-	// 			[ '%d' ] 
-	// 		);
-	// 	}
-
-	// 	WC()->session->__unset('wf_credit');
-	// 	setcookie( 'wf-pwc-products', "remove", time() - (DAY_IN_SECONDS * 30), COOKIEPATH, COOKIE_DOMAIN );
-	// }
-
 	public function remove_banner_tab( $tabs ){
 		if ( !Helper::has_pro() && !current_user_can('manage_options') ) {
 			unset( $tabs['banners'] );
 		}
 		return $tabs;
+	}
+
+	public function loader_html(){
+		echo Helper::get_template( 'loader' );
 	}
 }

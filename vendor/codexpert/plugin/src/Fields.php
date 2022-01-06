@@ -1,5 +1,5 @@
 <?php
-namespace codexpert\plugin;
+namespace Codexpert\Plugin;
 
 /**
  * if accessed directly, exit.
@@ -96,7 +96,7 @@ abstract class Fields extends Base {
 		if( !isset( $this->sections ) || count( $this->sections ) <= 0 ) return;
 
 		$tab_position = isset( $config['tab_position'] ) ? $config['tab_position'] : 'left';
-		echo "<div class='cx-wrapper cx-tab-{$tab_position}'>";
+		echo "<div class='cx-wrapper cx-shadow cx-tab-{$tab_position}'>";
 
 		$sections = $this->sections;
 
@@ -124,15 +124,18 @@ abstract class Fields extends Base {
 
 			echo "<div id='{$section['id']}' class='cx-section' style='display:none'>";
 
-			echo "<div class='cx-subheading'>";
+			if( ! isset( $section['no_heading'] ) || $section['no_heading'] !== true ) {
+				echo "<div class='cx-subheading'>";
+				
+				do_action( 'cx-settings-before-title', $section );
 			
-			do_action( 'cx-settings-before-title', $section );
+				echo "<span style='color: {$color}'>{$icon}</span> <span class='cx-subheading-text'>{$section['label']}</span>";
 			
-			echo "<span style='color: {$color}'>{$icon}</span> <span class='cx-subheading-text'>{$section['label']}</span>";
+				do_action( 'cx-settings-after-title', $section );
+				
+				echo "</div>";
+			}
 			
-			do_action( 'cx-settings-after-title', $section );
-			
-			echo "</div>";
 			
 			if( isset( $section['desc'] ) && $section['desc'] != '' ) {
 				echo "<p class='cx-desc'>{$section['desc']}</p>";
@@ -150,7 +153,10 @@ abstract class Fields extends Base {
 			$page_load = isset( $section['page_load'] ) && $section['page_load'] ? 1 : 0;
 
 			echo "<form id='cx-form-{$section['id']}' class='cx-form'>
-					<div id='cx-message-{$section['id']}' class='cx-message'></div>
+					<div id='cx-message-{$section['id']}' class='cx-message'>
+						<img src='" . plugins_url( 'assets/img/checked.png', __FILE__ ) . "' />
+						<p></p>
+					</div>
 					<input type='hidden' name='action' value='cx-settings' />
 					<input type='hidden' name='option_name' value='{$section['id']}' />
 					<input type='hidden' name='page_load' value='{$page_load}' />
@@ -160,18 +166,24 @@ abstract class Fields extends Base {
 
 			do_action( 'cx-settings-before-fields', $section );
 
-			if( isset( $section['content'] ) && $section['content'] != '' ) echo $section['content'];
-
-			echo $this->populate_fields( $fields, $section, $scope );
+			if( isset( $section['content'] ) && $section['content'] != '' ) {
+				echo $section['content'];
+			}
+			elseif( isset( $section['template'] ) && $section['template'] != '' && file_exists( $section['template'] ) ) {
+				include $section['template'];
+			}
+			elseif( isset( $section['fields'] ) && is_array( $section['fields'] ) ) {
+				echo $this->populate_fields( $fields, $section, $scope );
+			}
 
 			do_action( 'cx-settings-after-fields', $section );
 
 			if( $scope == 'option' && $show_form ) :
-			$_is_sticky = isset( $section['sticky'] ) && !$section['sticky'] ? '' : ' cx-sticky-controls';
+			$_is_sticky = isset( $section['sticky'] ) && !$section['sticky'] ? ' cx-nonsticky-controls' : ' cx-sticky-controls';
 			echo "<div class='cx-controls-wrapper{$_is_sticky}'>";
 
-			if( $reset_button ) echo "<button type='button' class='button cx-reset-button' data-option_name='{$section['id']}' data-_nonce='{$_nonce}'>{$reset_button}</button>&nbsp;";
-			if( $submit_button ) echo "<input type='submit' class='button button-primary cx-submit' value='{$submit_button}' />";
+			if( $reset_button ) echo "<button type='button' class='button button-hero cx-reset-button' data-option_name='{$section['id']}' data-_nonce='{$_nonce}'>{$reset_button}</button>&nbsp;";
+			if( $submit_button ) echo "<input type='submit' class='button button-hero button-primary cx-submit' value='{$submit_button}' />";
 			echo '</div class="cx-controls-wrapper">
 				</form>';
 			endif; // if( $show_form ) :
@@ -187,7 +199,11 @@ abstract class Fields extends Base {
 
 		echo '</div><!--div class="cx-sidebar-wrapper"-->
 			</div><!--div class="cx-wrapper"-->
-		</div><!--div class="wrap"-->';
+		</div><!--div class="wrap"-->
+		<div id="cx-overlay" style="display: none;">
+			<img src="' . plugins_url( 'assets/img/loading.gif', __FILE__ ) . '" />
+		</div>
+		';
 
 		if( isset( $config['css'] ) && $config['css'] != '' ) {
 			echo "<style>{$config['css']}</style>";

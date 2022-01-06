@@ -6,10 +6,11 @@ $permalink 		= Helper::get_current_uri(); //get_permalink();
 <div class="wf-dashboard-navigation">
 	<ul>
 		<?php
+
 		foreach ( Helper::get_tabs() as $key => $tab ) {
 			$active = $key == $current_tab ? 'active' : '';
-			$url 	= add_query_arg( 'tab', $key, $permalink );
-			echo "<li><a class='{$active}' href='" . esc_url( $url ) . "'>{$tab['icon']} {$tab['label']}</a></li>";
+			$url 	= isset( $tab['url'] ) ? $tab['url'] : add_query_arg( 'tab', $key, $permalink );
+			echo "<li class='{$active}'><a href='" . esc_url( $url ) . "'>{$tab['icon']} {$tab['label']}</a></li>";
 		}
 		?>
 	</ul>
