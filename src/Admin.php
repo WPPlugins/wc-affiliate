@@ -421,7 +421,7 @@ class Admin extends Base {
 
 		echo "</div>";
 
-		if( Helper::get_option( 'wooffiliate_basic', 'enable_discount' ) == 'on' ):
+		if( Helper::get_option( 'wc_affiliate_basic', 'enable_discount' ) == 'on' ):
 			echo "<div class='wf-customer_discount'>";
 			woocommerce_wp_select(
 				[
@@ -490,7 +490,7 @@ class Admin extends Base {
 		$commission_amount = isset( $_POST['commission_amount'] ) ? sanitize_text_field( $_POST['commission_amount'] ) : '';
 		$product->update_meta_data( 'commission_amount', $commission_amount );
 
-		if( Helper::get_option( 'wooffiliate_basic', 'enable_discount' ) == 'on' ):
+		if( Helper::get_option( 'wc_affiliate_basic', 'enable_discount' ) == 'on' ):
 
 			$customer_discount = isset( $_POST['customer_discount'] ) ? sanitize_text_field( $_POST['customer_discount'] ) : '';
 			$product->update_meta_data( 'customer_discount', $customer_discount );
@@ -558,7 +558,7 @@ class Admin extends Base {
 		);
 		echo "</div>";
 
-		if( Helper::get_option( 'wooffiliate_basic', 'enable_discount' ) == 'on' ):
+		if( Helper::get_option( 'wc_affiliate_basic', 'enable_discount' ) == 'on' ):
 			echo "<div class='wf-customer_discount'>";
 			woocommerce_wp_select(
 				[
@@ -646,7 +646,7 @@ class Admin extends Base {
 		$commission_amount = isset( $_POST['commission_amount'][ $loop ] ) ? sanitize_text_field( $_POST['commission_amount'][ $loop ] ) : '';
 		$variation->update_meta_data( 'commission_amount', $commission_amount );
 
-		if( Helper::get_option( 'wooffiliate_basic', 'enable_discount' ) == 'on' ):
+		if( Helper::get_option( 'wc_affiliate_basic', 'enable_discount' ) == 'on' ):
 
 			$customer_discount = isset( $_POST['customer_discount'][ $loop ] ) ? sanitize_text_field( $_POST['customer_discount'][ $loop ] ) : '';
 			$variation->update_meta_data( 'customer_discount', $customer_discount );

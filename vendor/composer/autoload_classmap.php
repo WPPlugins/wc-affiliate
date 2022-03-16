@@ -8,6 +8,7 @@ $baseDir = dirname($vendorDir);
 return array(
     'Codexpert\\Plugin\\Base' => $vendorDir . '/codexpert/plugin/src/Base.php',
     'Codexpert\\Plugin\\Deactivator' => $vendorDir . '/codexpert/plugin/src/Deactivator.php',
+    'Codexpert\\Plugin\\Feature' => $vendorDir . '/codexpert/plugin/src/Feature.php',
     'Codexpert\\Plugin\\Fields' => $vendorDir . '/codexpert/plugin/src/Fields.php',
     'Codexpert\\Plugin\\License' => $vendorDir . '/codexpert/plugin/src/License.php',
     'Codexpert\\Plugin\\Metabox' => $vendorDir . '/codexpert/plugin/src/Metabox.php',

@@ -82,13 +82,7 @@ class Front extends Base {
 	/**
 	 * Add some script to head
 	 */
-	public function head() {
-		
-	}
-
-	public function tab_content( $tab ) {
-		echo Helper::get_template( $tab, 'views/shortcodes/tabs' );
-	}
+	public function head() {}
 
 	/**
 	 * Set affiliate token

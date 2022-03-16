@@ -219,7 +219,7 @@ class Helper extends Base {
 					<div class='wsp-features'>{$description}</div>
 				</div>
 				<div class='wsp-footer'>
-					<a class='wsp-button button button-primary' href='" . esc_url( $redirect_url ) . "'>" . __( 'Learn More', 'wc-affiliate' ) . "</a>
+					<a target='_blank' class='wsp-button button button-primary' href='" . esc_url( $redirect_url ) . "'>" . __( 'Learn More', 'wc-affiliate' ) . "</a>
 				</div>
 			</div>
 		</div>
