@@ -57,8 +57,8 @@ class Settings extends Base {
 					'id'        => 'wc_affiliate_basic',
 					'label'     => __( 'Basic Settings', 'wc-affiliate' ),
 					'icon'      => 'dashicons-admin-tools',
-					'color'		=> '#4c3f93',
-					'sticky'	=> true,
+					// 'color'		=> '#4c3f93',
+					'sticky'	=> false,
 					'fields'    => [
 						'affiliate-commission-divider' => [
 							'id'		=> 'affiliate-commission-divider',
@@ -103,6 +103,27 @@ class Settings extends Base {
 								],
 							]
 						],
+						'affiliate-click-divider' => [
+							'id'		=> 'affiliate-click-divider',
+							'label'     => __( 'Click bonus', 'wc-affiliate' ),
+							'type'      => 'divider',
+						],			
+						'click_bonus_enabled' => [
+							'id'		=> 'click_bonus_enabled',
+							'label'     => __( 'Enable click Bonus', 'wc-affiliate' ),
+							'type'      => 'checkbox',
+							'desc'      => __( 'Do you want to give click bonus to the affiliate when link is clicked ?', 'wc-affiliate' ),
+						],		
+						'click_bonus_amount' 	=> [
+							'id'		=> 'click_bonus_amount',
+							'label'     => __( 'Bonus Amount', 'wc-affiliate' ),
+							'type'      => 'number',
+							'default'   => '5',
+							'condition'	=> [
+								'key'		=> 'click_bonus_enabled',
+								'compare'	=> 'checked'
+							]
+						],				
 						'referral-statues' 	=> [
 							'id'		=> 'referral-statues',
 							'label'     => __( 'Referral Statuses', 'wc-affiliate' ),
@@ -257,8 +278,8 @@ class Settings extends Base {
 					'id'        => 'wc_affiliate_advanced',
 					'label'     => __( 'Advanced Settings', 'wc-affiliate' ),
 					'icon'      => 'dashicons-admin-generic',
-					'color'		=> '#c36',
-					'sticky'	=> true,
+					// 'color'		=> '#c36',
+					'sticky'	=> false,
 					'fields'    => [
 						'ref_key' 		=> [
 							'id'		=> 'ref_key',
@@ -356,8 +377,8 @@ class Settings extends Base {
 					'id'        => 'wc_affiliate_payout',
 					'label'     => __( 'Payout', 'wc-affiliate' ),
 					'icon'      => 'dashicons-money-alt',
-					'color'		=> '#617503',
-					'sticky'	=> true,
+					// 'color'		=> '#617503',
+					'sticky'	=> false,
 					'fields'    => [
 						'payout_amount' 	=> [
 							'id'		=> 'payout_amount',
@@ -383,7 +404,7 @@ class Settings extends Base {
 					'id'        => 'wc_affiliate_mlc',
 					'label'     => __( 'Multilevel Commission', 'wc-affiliate' ),
 					'icon'      => 'dashicons-external',
-					'color'		=> '#3757ccd4',
+					// 'color'		=> '#3757ccd4',
 					'hide_form'	=> true,
 					'unlock_url'=> 'https://codexpert.io/wc-affiliate/#pricing',
 					'content'	=> Helper::get_template( 'multilevel-commission', 'views/placeholders' ),
@@ -393,8 +414,8 @@ class Settings extends Base {
 					'id'        => 'wc_affiliate_messages',
 					'label'     => __( 'Messages', 'wc-affiliate' ),
 					'icon'      => 'dashicons-buddicons-pm',
-					'color'		=> '#b78c0cd4',
-					'sticky'	=> true,
+					// 'color'		=> '#b78c0cd4',
+					'sticky'	=> false,
 					'fields'    => [
 						'register_message' => [
 							'id'		=> 'register_message',
@@ -450,8 +471,8 @@ class Settings extends Base {
 					'id'        => 'wc_affiliate_email',
 					'label'     => __( 'Email', 'wc-affiliate' ),
 					'icon'      => 'dashicons-email-alt',
-					'color'		=> '#2aaa86',
-					'sticky'	=> true,
+					// 'color'		=> '#2aaa86',
+					'sticky'	=> false,
 					'fields'    => [
 						'wc_affiliate_tabs' => [
 							'id'		=> 'wc_affiliate_tabs',
@@ -722,7 +743,7 @@ class Settings extends Base {
 					'id'        => 'wc_affiliate_xdomain',
 					'label'     => __( 'xDomain Cookie', 'wc-affiliate' ),
 					'icon'      => 'dashicons-admin-site-alt3',
-					'color'		=> '#4caf50',
+					// 'color'		=> '#4caf50',
 					'hide_form'	=> true,
 					'unlock_url'=> 'https://codexpert.io/wc-affiliate/#pricing',
 					'content'	=> Helper::get_template( 'xdomain', 'views/placeholders'  ),
@@ -732,7 +753,7 @@ class Settings extends Base {
 					'id'		=> 'wc_affiliate_shortlinks',
 					'label'		=> __( 'Shortlinks', 'wc-affiliate' ),
 					'icon'		=> 'dashicons-admin-links',
-					'color'		=> '#f24d4d',
+					// 'color'		=> '#f24d4d',
 					'hide_form'	=> true,
 					'unlock_url'=> 'https://codexpert.io/wc-affiliate/#pricing',
 					'content'	=> Helper::get_template( 'shortlink-settings', 'views/placeholders'  ),
@@ -742,7 +763,7 @@ class Settings extends Base {
 					'id'        => 'wc_affiliate_migration',
 					'label'     => __( 'Migration', 'wc-affiliate' ),
 					'icon'      => 'dashicons-share-alt2',
-					'color'		=> '#4c3f93',
+					// 'color'		=> '#4c3f93',
 					'hide_form'	=> true,
 					'content'	=> Helper::get_template( 'export-import', 'views/admin/export-import' ),
 					'fields'    => [],
@@ -751,7 +772,7 @@ class Settings extends Base {
 					'id'        => 'wc_affiliate_help',
 					'label'     => __( 'Help', 'wc-affiliate' ),
 					'icon'      => 'dashicons-sos',
-					'color'		=> '#28c9ee',
+					// 'color'		=> '#28c9ee',
 					'hide_form'	=> true,
 					'content'	=> Helper::get_template( 'help-tab', 'views/admin/help-tab' ),
 					'fields'    => [],

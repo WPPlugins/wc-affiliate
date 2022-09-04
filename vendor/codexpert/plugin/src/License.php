@@ -46,11 +46,26 @@ class License {
 	}
 
 	public function hooks() {
+		register_activation_hook( __FILE__, [ $this, 'install' ] );
 		add_action( 'codexpert-daily', [ $this, 'validate' ] );
 		add_action( 'admin_init', [ $this, 'init' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ], 99 );
 		add_action( 'plugins_loaded', [ $this, 'gather_notices' ] );
 		add_action( 'rest_api_init', [ $this, 'register_endpoints' ] );
+	}
+
+	/**
+	 * Installer. Runs once when the plugin in activated.
+	 *
+	 * @since 1.0
+	 */
+	public function install() {
+		/**
+		 * Schedule an event to sync help docs
+		 */
+		if ( ! wp_next_scheduled ( 'codexpert-daily' )) {
+		    wp_schedule_event( time(), 'daily', 'codexpert-daily' );
+		}
 	}
 
 	public function validate() {
@@ -94,10 +109,13 @@ class License {
 		}
 
 		$query = isset( $_GET ) ? $_GET : [];
-		unset( $query['pb-license'] );
-		unset( $query['pb-nonce'] );
-		unset( $query['key'] );
-		wp_redirect( $this->license_page );
+		foreach ( [ 'item_id', 'item_slug', 'pb-license', 'pb-nonce', 'key' ] as $key ) {
+			if( isset( $query[ $key ] ) ) {
+				unset( $query[ $key ] );
+			}
+		}
+
+		wp_redirect( add_query_arg( $query, admin_url( 'admin.php' ) ) );
 	}
 
 	public function enqueue_scripts() {
@@ -114,19 +132,17 @@ class License {
 		// not activated
 		if( ! $this->_is_activated() ) {
 
-			$notice = '<h3>' . sprintf( __( 'Alert: Please activate your license for <strong>%s</strong>.', 'codexpert' ), $this->name ) . '</h3>';
-			$notice .= '<p>' . sprintf( __( 'In order to enjoy the features of <strong>%s</strong>, you need to activate the license first. Sorry, but the plugin won\'t work without activation!', 'codexpert' ), $this->name ) . '</p>';
-			$notice .= '<p><a href="' . $this->get_activation_url() . '" class="button button-primary">' . __( 'Activate License', 'codexpert' ) . '</a></p>';
+			$notice = '';
+			$notice .= '<p>' . sprintf( __( '<strong>ALERT:</strong> In order to enjoy the features of <strong>%1$s</strong>, you need to activate the license first. Sorry, but the plugin won\'t work without activation! Please <a href="%2$s">activate it now</a>.', 'codexpert' ), $this->name, $this->get_activation_url() ) . '</p>';
 
-			Notice::add( $notice );
+			Notice::add( $notice, 'error', true );
 		}
 
 		// about to expire?
 		if( $this->_is_activated() && ( time() + apply_filters( 'codexpert-expiry-notice-time', MONTH_IN_SECONDS, $this ) ) > ( $expiry = get_option( $this->get_license_expiry_name() ) ) && time() < $expiry ) {
 
-			$notice = '<h3>' . sprintf( __( 'Attention: %s is expiring..', 'codexpert' ), $this->name ) . '</h3>';
-			$notice .= '<p>' . sprintf( __( 'Your license for <strong>%1$s</strong> is about to expire in <strong>%2$s</strong>. The plugin will stop working without a valid license key. Renew your license now and get a special <strong>%3$s discount</strong>. Offer ends soon!', 'codexpert' ), $this->name, human_time_diff( $expiry, time() ), '25%' ) . '</p>';
-			$notice .= '<p><a href="' . $this->get_renewal_url()  . '" class="button button-primary" target="_blank">' . __( 'Renew it now', 'codexpert' ) . '</a></p>';
+			$notice = '';
+			$notice .= '<p>' . sprintf( __( '<strong>ALERT:</strong> Your license for <strong>%1$s</strong> is about to expire in <strong>%2$s</strong>. The plugin will stop working without a valid license key. <a href="%3$s">Renew your license</a> now and get a special <strong>%4$s discount</strong>!', 'codexpert' ), $this->name, human_time_diff( $expiry, time() ), $this->get_renewal_url(), '20%' ) . '</p>';
 
 			Notice::add( $notice, 'error', true );
 		}
@@ -134,11 +150,10 @@ class License {
 		// expired to invalid license?
 		if( $this->_is_activated() && ( $this->_is_invalid() || $this->_is_expired() ) && apply_filters( 'codexpert-show_validation_notice', true, $this->plugin ) ) {
 
-			$notice = '<h3>' . sprintf( __( 'Warning: %s cannot connect to the server!', 'codexpert' ), $this->name ) . '</h3>';
-			$notice .= '<p>' . sprintf( __( 'It looks like <strong>%1$s</strong> can\'t connect to our server and is unable to receive updates! The plugin might stop working if it\'s not connected.', 'codexpert' ), $this->name ) . '</p>';
-			$notice .= '<p><a href="' . $this->get_deactivation_url() . '" class="button button-primary">' . __( 'Reconnect now', 'codexpert' ) . '</a></p>';
+			$notice = '';
+			$notice .= '<p>' . sprintf( __( '<strong>WARNING:</strong> It looks like <strong>%1$s</strong> can\'t connect to our server and is unable to receive updates! The plugin might stop working if it\'s not connected. <a href="%2$s">Reconnect Now</a>.', 'codexpert' ), $this->name, $this->get_deactivation_url() ) . '</p>';
 
-			Notice::add( $notice, 'warning' );
+			Notice::add( $notice, 'warning', true );
 		}
 	}
 
@@ -215,6 +230,9 @@ class License {
 		if( did_action( "_{$this->slug}_did_license_action" ) && $this->validating !== true ) return;
 		do_action( "_{$this->slug}_did_license_action" );
 
+		// for activate and deactivate, if slug doesn't match, abort
+		if( in_array( $action, [ 'activate', 'deactivate' ] ) && ( ! isset( $_GET['item_slug'] ) || $_GET['item_slug'] != $this->slug ) ) return;
+
 		$_response = [
 			'status'	=> false,
 			'message'	=> __( 'Something is wrong', 'codexpert' ),
@@ -230,6 +248,7 @@ class License {
 		];
 
 		$response		= wp_remote_post( $this->server, [ 'timeout' => 15, 'sslverify' => false, 'body' => $api_params ] );
+		
 		$license_data	= json_decode( wp_remote_retrieve_body( $response ) );
 
 		// make sure the response came back okay
@@ -288,6 +307,11 @@ class License {
 
 			// license key is OK
 			else {
+
+				if( isset( $_GET['item_slug'] ) && '' != $_GET['item_slug'] ) {
+					$this->slug = $_GET['item_slug'];
+				}
+
 				update_option( $this->get_license_key_name(), $license );
 				update_option( $this->get_license_status_name(), $license_data->license );
 				update_option( $this->get_license_expiry_name(), ( $license_data->expires == 'lifetime' ? 4765132799 : strtotime( $license_data->expires ) ) );
@@ -301,15 +325,26 @@ class License {
 
 		// it's a deactivation request
 		elseif( $action == 'deactivate' ) {
-			if( ( isset( $license_data->license ) && $license_data->license == 'deactivated' ) || $this->_is_forced() ) { // "deactivated" or "failed"
-				delete_option( $this->get_license_key_name() );
-				delete_option( $this->get_license_status_name() );
-				delete_option( $this->get_license_expiry_name() );
-				delete_option( $this->get_license_meta_name() );
+			// if( ( isset( $license_data->license ) && $license_data->license == 'deactivated' ) || $this->_is_forced() ) { // "deactivated" or "failed"
 
-				$_response['status']	= true;
-				$_response['message'] = __( 'License deactivated', 'codexpert' );
-			}
+			// 	if( isset( $_GET['item_slug'] ) && '' != $_GET['item_slug'] ) {
+			// 		$this->slug = $_GET['item_slug'];
+			// 	}
+
+			// 	delete_option( $this->get_license_key_name() );
+			// 	delete_option( $this->get_license_status_name() );
+			// 	delete_option( $this->get_license_expiry_name() );
+			// 	delete_option( $this->get_license_meta_name() );
+
+			// 	$_response['status']	= true;
+			// 	$_response['message'] = __( 'License deactivated', 'codexpert' );
+			// }
+
+			// want to deactivate? do it first without validating the license
+			delete_option( $this->get_license_key_name() );
+			delete_option( $this->get_license_status_name() );
+			delete_option( $this->get_license_expiry_name() );
+			delete_option( $this->get_license_meta_name() );
 		}
 
 		// it's a verification request
@@ -334,6 +369,7 @@ class License {
 
 		$activation_url = add_query_arg( [
 			'item_id'	=> $this->plugin['item_id'],
+			'item_slug'	=> $this->slug,
 			'pb-nonce'	=> wp_create_nonce( 'codexpert' ),
 			'track'		=> base64_encode( $this->license_page )
 		], trailingslashit( $this->get_activation_page() ) );
@@ -343,6 +379,8 @@ class License {
 
 	public function get_deactivation_url() {
 		$query					= isset( $_GET ) ? $_GET : [];
+		$query['item_id']		= $this->plugin['item_id'];
+		$query['item_slug']		= $this->slug;
 		$query['pb-nonce']		= wp_create_nonce( 'codexpert' );
 		$query['pb-license']	= 'deactivate';
 

@@ -102,7 +102,7 @@ unset( $_REQUEST['action2'] );
 	<h2><?php _e( 'Visits', 'wc-affiliate' ) ?>
 		<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='visits' <?php echo $disabled; ?>><?php _e( 'Export Report', 'wc-affiliate' ) ?></button>
 	</h2>
-	<div class="wf-wrap">
+	<div class="wf-wrap visits">
 		<form method="GET">
 			<input type="hidden" name="page" value="visits">
 			<?php 

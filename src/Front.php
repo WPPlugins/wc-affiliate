@@ -137,6 +137,18 @@ class Front extends Base {
 
 				// store visitor #
 				setcookie( $_cookie_visit, $wpdb->insert_id, $expiry, COOKIEPATH, COOKIE_DOMAIN );
+
+				//click bonus
+				if ( !Helper::get_option( 'wc_affiliate_basic', 'click_bonus_enabled' ) ) return;
+
+				$commission 	= Helper::get_option( 'wc_affiliate_basic', 'click_bonus_amount' );
+				$affiliate_id 	= sanitize_text_field( $_GET[ $_key ] );
+				$visit 			= $wpdb->insert_id;
+
+				wc_affiliate_insert_credit( $affiliate_id, $commission, 'visit', $visit,  0, [], 0, 'pending' );
+
+
+
 			}
 		}
 	}
@@ -210,31 +222,7 @@ class Front extends Base {
 
 		foreach ( $commissions as $user_id => $commission ) {
 
-			/**
-			 * insert referrals
-			 */
-			$wpdb->insert( $wpdb->prefix . 'wca_referrals',
-				[
-					'affiliate'			=> $user_id,
-					'visit'				=> $visit,
-					'order_id'			=> $order_id,
-					'products'			=> serialize( $products ),
-					'order_total'		=> $order_total,
-					'commission'		=> $commission,
-					'payment_status'	=> $payment_status,
-					'time'				=> current_time( 'timestamp' ),
-				],
-				[
-					'%d',
-					'%d',
-					'%d',
-					'%s',
-					'%f',
-					'%f',
-					'%s',
-					'%d',
-				]
-			);
+			wc_affiliate_insert_credit( $user_id, $commission, 'sale', $visit, $order_id, $products, $order_total, $payment_status );
 
 			$admin_url 		= admin_url( 'admin.php?page=referrals' );
 			$referral_url 	= add_query_arg( 'referral', $wpdb->insert_id, $admin_url );

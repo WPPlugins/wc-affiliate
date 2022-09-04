@@ -8,26 +8,28 @@ $per_page		= isset( $_GET['per_page'] ) ? (int)sanitize_text_field( $_GET['per_p
 $permalink 		= get_permalink();
 $data 			= [];
 $referrals 		= Helper::get_referrals( $from_timestamp , $to_timestamp );
-$format 		= get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+$format 		= get_option( 'date_format' ) ;
 
 foreach ( $referrals as $referral ) {
 	$products 	= '';
 	$_products 	= unserialize( $referral->products );
 
-	foreach ( $_products as $key => $product_name ) {
-		$products .= $product_name .", ";
+	if ( $_products != '' ) {
+		foreach ( $_products as $key => $product_name ) {
+			$products .= $product_name .", ";
+		}
 	}
+	
 
 	$products = rtrim( $products, ", " );
-
     $data[] = array(
         'visit'				=> $referral->visit,
-        'order_id'			=> $referral->order_id,
+        'type'				=> $referral->type,
         'products'			=> $products,
         'order_total'		=> $referral->order_total,
         'commission'		=> $referral->commission,
         'payment_status'	=> $referral->payment_status,
-        'time'				=> date( $format, $referral->time ),
+        'time'				=> wp_date( $format, $referral->time ),
     );
 }
 
@@ -38,14 +40,14 @@ $config = [
 	'per_page'		=> $per_page != '' ? $per_page : 10,
 	'columns'		=> [
 		'visit'				=> __( 'Visit #', 'wc-affiliate' ),
-		'order_id'			=> __( 'Order #', 'wc-affiliate' ),
+		'type'				=> __( 'type', 'wc-affiliate' ),
 		'products'			=> __( 'Products', 'wc-affiliate' ),
 		'order_total'		=> __( 'Order Total', 'wc-affiliate' ),
 		'commission'		=> __( 'Commission', 'wc-affiliate' ),
 		'payment_status'	=> __( 'Payment Status', 'wc-affiliate' ),
 		'time'				=> __( 'Time', 'wc-affiliate' ),
 	],
-	'sortable'		=> [ 'visit', 'order_id', 'products', 'commission', 'payment_status', 'time' ],
+	'sortable'		=> [ 'visit', 'products', 'commission', 'payment_status', 'time' ],
 	'orderby'		=> 'time',
 	'order'			=> 'desc',
 	'data'			=> $data,

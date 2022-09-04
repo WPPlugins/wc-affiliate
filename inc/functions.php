@@ -172,3 +172,43 @@ function wc_affiliate_admin_email() {
 	return get_option( 'admin_email' );
 }
 endif;
+
+if( !function_exists( 'wc_affiliate_insert_credit' ) ) :
+/**
+ * insert credit
+ *
+ * @since 2.0.0
+ */
+function wc_affiliate_insert_credit( $affiliate_id, $commission,  $type = 'sale', $visit = 0, $order_id = 0, $products = '', $order_total = 0, $payment_status = 'pending' ) {
+    /**
+     * insert referrals
+    */
+    global $wpdb;
+    $wpdb->insert( $wpdb->prefix . 'wca_referrals',
+         [
+            'affiliate'         => $affiliate_id,
+            'type'              => $type,
+            'visit'             => $visit,
+            'order_id'          => $order_id,
+            'products'          => serialize( $products ),
+            'order_total'       => $order_total,
+            'commission'        => $commission,
+            'payment_status'    => $payment_status,
+            'transaction_id'    => 0,
+            'time'              => current_time( 'timestamp' ),
+        ],
+        [
+            '%d',
+            '%s',
+            '%d',
+            '%d',
+            '%s',
+            '%d',
+            '%f',
+            '%s',
+            '%d',
+            '%d',
+        ]
+    );
+}
+endif;

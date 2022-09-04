@@ -64,50 +64,68 @@ if ( isset( $_GET['affiliate'] ) && sanitize_text_field( $_GET['affiliate'] ) !=
 				<div class="wf-dashboards" id="wf-referral-earning">
 					<div class="cx-row">
 						<div class="cx-col-sm-6 cx-col-md-2">
-							<div class="wf-dashboard-content bg-blue">
-								<div class="wf-dashboard-content-col">
-									<div class="wf-info"><?php _e( 'Active Affiliates', 'wc-affiliate' ); ?></div>
+							<div class="wf-dashboard-content">
+								<div class="wf-dashboard-content-col active-affiliates">
+									<div class="wf-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/img/active-affiliates.png', WCAFFILIATE ) ); ?>">
+									</div>
 									<?php printf( '<div class="wf-value">%d</div>', $affiliates_count ); ?>
+									<div class="wf-info"><?php _e( 'Active Affiliates', 'wc-affiliate' ); ?></div>
 								</div>
 							</div>
 						</div>
 						<div class="cx-col-sm-6 cx-col-md-2">
-							<div class="wf-dashboard-content bg-pink">
-								<div class="wf-dashboard-content-col">
-									<div class="wf-info"><?php _e( 'Total Visits', 'wc-affiliate' ); ?></div>
+							<div class="wf-dashboard-content">
+								<div class="wf-dashboard-content-col total-visits">
+									<div class="wf-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/img/total-visits.png', WCAFFILIATE ) ); ?>">
+									</div>
 									<?php printf( '<div class="wf-value">%d</div>', $visits_count ); ?>
+									<div class="wf-info"><?php _e( 'Total Visits', 'wc-affiliate' ); ?></div>
 								</div>
 							</div>
 						</div>
 						<div class="cx-col-sm-6 cx-col-md-2">
-							<div class="wf-dashboard-content bg-green">
-								<div class="wf-dashboard-content-col">
-									<div class="wf-info"><?php _e( 'Total Referrals', 'wc-affiliate' ); ?></div>
+							<div class="wf-dashboard-content">
+								<div class="wf-dashboard-content-col total-referrals">
+									<div class="wf-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/img/total-referrals.png', WCAFFILIATE ) ); ?>">
+									</div>
 									<?php printf( '<div class="wf-value">%d</div>', $referrals_count ); ?>
+									<div class="wf-info"><?php _e( 'Total Referrals', 'wc-affiliate' ); ?></div>
 								</div>
 							</div>
 						</div>
 						<div class="cx-col-sm-6 cx-col-md-2">
-							<div class="wf-dashboard-content bg-red">
-								<div class="wf-dashboard-content-col">
-									<div class="wf-info"><?php _e( 'Total Commissions', 'wc-affiliate' ); ?></div>
+							<div class="wf-dashboard-content">
+								<div class="wf-dashboard-content-col total-commissions">
+									<div class="wf-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/img/total-commissions.png', WCAFFILIATE ) ); ?>">
+									</div>
 									<?php printf( '<div class="wf-value" >%s%.2f</div>', $currency, $total_commission ); ?>
+									<div class="wf-info"><?php _e( 'Total Commissions', 'wc-affiliate' ); ?></div>
 								</div>
 							</div>
 						</div>
 						<div class="cx-col-sm-6 cx-col-md-2">
-							<div class="wf-dashboard-content bg-yellow">
-								<div class="wf-dashboard-content-col">
-									<div class="wf-info"><?php _e( 'Paid Commissions', 'wc-affiliate' ); ?></div>
+							<div class="wf-dashboard-content">
+								<div class="wf-dashboard-content-col paid-commissions">
+									<div class="wf-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/img/paid-commissions.png', WCAFFILIATE ) ); ?>">
+									</div>
 									<?php printf( '<div class="wf-value" >%s%.2f</div>', $currency, $paid_commission ); ?>
+									<div class="wf-info"><?php _e( 'Paid Commissions', 'wc-affiliate' ); ?></div>
 								</div>
 							</div>
 						</div>
 						<div class="cx-col-sm-6 cx-col-md-2">
-							<div class="wf-dashboard-content bg-violet">
-								<div class="wf-dashboard-content-col">
-									<div class="wf-info"><?php _e( 'Unpaid Commissions', 'wc-affiliate' ); ?></div>
+							<div class="wf-dashboard-content">
+								<div class="wf-dashboard-content-col unpaid-commissions">
+									<div class="wf-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/img/unpaid-commissions.png', WCAFFILIATE ) ); ?>">
+									</div>
 									<?php printf( '<div class="wf-value" >%s%.2f</div>', $currency, $unpaid_commission ); ?>
+									<div class="wf-info"><?php _e( 'Unpaid Commissions', 'wc-affiliate' ); ?></div>
 								</div>
 							</div>
 						</div>
@@ -131,7 +149,7 @@ if ( isset( $_GET['affiliate'] ) && sanitize_text_field( $_GET['affiliate'] ) !=
 			</select>
 			<input type="text" name="from" value="<?php echo esc_html( $from ); ?>" class="input-hero datepicker" />
 			<input type="text" name="to" value="<?php echo esc_html( $to ); ?>" class="input-hero datepicker" />
-			<input type="submit" value="<?php _e( 'Filter Report', 'wc-affiliate' ) ?>" class="button button-primary button-hero" />
+			<input type="submit" value="<?php _e( 'Filter', 'wc-affiliate' ) ?>" class="button button-primary button-hero wf-button" />
 		</form>
 	</div>
 

@@ -127,6 +127,7 @@ class Admin extends Base {
 		$referrals_sql = "CREATE TABLE `{$wpdb->prefix}wca_referrals` (
 		    id int(11) NOT NULL AUTO_INCREMENT,
 		    affiliate int(11) NOT NULL,
+		    type varchar(32) NOT NULL,
 		    visit int(11) NOT NULL DEFAULT 0,
 		    order_id int(16) NOT NULL,
 		    products text NOT NULL,
@@ -724,7 +725,7 @@ class Admin extends Base {
 				<input class="" type="text" name="product" value="<?php echo esc_attr( $product ) ?>" placeholder="<?php _e( 'Product', 'wc-affiliate' ) ?>">
 			<?php endif; ?>
 			<input class="" type="number" name="per_page" value="<?php echo esc_attr( $per_page ) ?>" placeholder="<?php _e( 'Per Page', 'wc-affiliate' ) ?>">
-			<input type="submit" value="<?php _e( 'Filter', 'wc-affiliate' ); ?>" class="button button-submit" >
+			<input type="submit" value="<?php _e( 'Filter', 'wc-affiliate' ); ?>" class="button button-submit wf-button">
 		</div>
 		<?php
 	}

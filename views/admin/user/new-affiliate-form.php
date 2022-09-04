@@ -16,8 +16,8 @@ $password = wp_generate_password();
 		<?php wp_nonce_field( 'wc-affiliate' ) ?>
 		<input type="hidden" name="action" value="wf-register-affiliate">
 		<div id="wf-register-user-type">
-			<button class="wf-register-user-type-btn button button-primary" data-type="existing"><?php _e( 'Existing User', 'wc-affiliate' ) ?></button>
-			<button class="wf-register-user-type-btn button" data-type="new"><?php _e( 'New User', 'wc-affiliate' ) ?></button>
+			<button class="wf-register-user-type-btn button button-primary wf-button" data-type="existing"><?php _e( 'Existing User', 'wc-affiliate' ) ?></button>
+			<button class="wf-register-user-type-btn button wf-button new-user" data-type="new"><?php _e( 'New User', 'wc-affiliate' ) ?></button>
 		</div>
 		<table class="form-table">
 		    <tr id="_wc_affiliate_users-wrap">
@@ -88,7 +88,7 @@ $password = wp_generate_password();
 		    <tr id="commission_submit-wrap">
 		        <th></th>
 		        <td>
-		            <button type="submit" id="wf-register-user-btn" class="button button-primary"><?php _e( 'Register', 'wc-affiliate' ) ?></button>
+		            <button type="submit" id="wf-register-user-btn" class="button wf-button button-primary"><?php _e( 'Register', 'wc-affiliate' ) ?></button>
 		        </td>
 		    </tr>
 		</table>

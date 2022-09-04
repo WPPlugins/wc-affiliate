@@ -17,12 +17,12 @@ class Setup extends Base {
 
 	public function __construct( $plugin ) {
 
-		$this->plugin 	= $plugin;
-		$this->server 	= $this->plugin['server'];
-		$this->slug 	= $this->plugin['TextDomain'];
-		$this->name 	= $this->plugin['Name'];
-		$this->steps 	= $this->plugin['steps'];
-		$this->admin_url = admin_url( 'admin.php' );
+		$this->plugin 		= $plugin;
+		$this->server 		= $this->plugin['server'];
+		$this->slug 		= $this->plugin['TextDomain'];
+		$this->name 		= $this->plugin['Name'];
+		$this->steps 		= $this->plugin['steps'];
+		$this->admin_url	= admin_url( 'admin.php' );
 		$this->top_heading 	= isset( $this->plugin['hide_top_heading'] ) ? $this->plugin['hide_top_heading'] : false;
 
 		$this->action( 'admin_menu', 'add_pseudo_menu' );
@@ -32,28 +32,34 @@ class Setup extends Base {
 	}
 
 	public function enqueue_scripts() {
-		if ( !isset( $_GET['page'] ) || "{$this->slug}_setup" !== $_GET['page'] ) {
+		if ( ! isset( $_GET['page'] ) || "{$this->slug}_setup" !== $_GET['page'] ) {
 		    return;
 		}
 
-		wp_enqueue_style( 'googleapis', 'https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap' );
-        wp_enqueue_style( 'codexpert-product-wizard', plugins_url( 'assets/css/wizard.css', __FILE__ ), [], '' );
+		wp_enqueue_style( 'codexpert-product-wizard', plugins_url( 'assets/css/wizard.css', __FILE__ ), [], '' );
+    }
+
+    public function get_logo() {
+    	if( ! isset( $this->plugin['icon'] ) ) return '';
+
+    	echo "<img class='cx-wizard-icon' src='{$this->plugin['icon']}' />";
     }
 
 	/**
 	 * Add admin menus/screens.
 	 */
 	public function add_pseudo_menu() {
+		if( ! isset( $_GET['page'] ) || $_GET['page'] !== "{$this->slug}_setup" ) return;
+
 		add_dashboard_page( '', '', 'manage_options', "{$this->slug}_setup", '' );
 	}
 
 	public function render_content() {
-		if ( !isset( $_GET['page'] ) || "{$this->slug}_setup" !== $_GET['page'] ) {
+		if ( ! isset( $_GET['page'] ) || "{$this->slug}_setup" !== $_GET['page'] ) {
 		    return;
 		}
 
 		$this->header();
-		$this->pagination();
 		$this->body();
 		$this->footer();
 		exit;
@@ -73,8 +79,15 @@ class Setup extends Base {
 				<?php do_action( 'admin_print_scripts' ); ?>
 			</head>
 			<body class="cx-setup wp-core-ui cx-wizard-body-panel">
-			<div class="cx-wizard-container">
-			<h1 class="cx-wizard-heading <?php echo $hide_title ?>"><a href="<?php echo $this->get_step_url( array_keys( $this->steps )[0] ); ?>"><?php echo $this->name; ?></a></h1>
+				<div class="cx-wizard-wrap">
+					<h1 class="cx-wizard-heading <?php echo $hide_title ?>">
+						<a href="<?php echo $this->get_step_url( array_keys( $this->steps )[0] ); ?>">
+							<?php $this->get_logo(); ?>
+							<?php echo $this->name; ?>
+						</a>
+					</h1>
+					<?php $this->pagination(); ?>
+					<div class="cx-wizard-container">
 		<?php
 	}
 
@@ -105,8 +118,8 @@ class Setup extends Base {
 
 				echo "
 				  <div class='cx-wizard-stepper-item cx-step-{$count} {$classes} {$passed}'>
-				    <div class='cx-wizard-step-counter'>{$count}</div>
 				    <div class='cx-wizard-step-name'><a href='{$url}'>{$data['label']}</a></div>
+				    <div class='cx-wizard-step-counter'></div>
 				  </div>
 				";
 
@@ -148,27 +161,36 @@ class Setup extends Base {
 
 		// if a string passed
 		elseif( isset( $this->steps[ $this->current_step() ]['content'] ) ) {
-			echo $this->steps[ $this->current_step() ]['content'];
+			echo wpautop( $this->steps[ $this->current_step() ]['content'] );
 		}
 	}
 
 	public function footer() {
+		$config = $this->step_config( $this->current_step() );
 		?>
-								<div class="cx-wizard-btns">
-									<?php 
-									$prev_step 		= $this->previous_step();
-									$current_step 	= $this->current_step();
-									$next_step 		= $this->next_step();
-									$prev_step_url 	= $this->get_step_url( $prev_step );
-									$disabled		= $prev_step == $current_step ? 'disabled' : '';
-									$previous_text 	= __( 'Previous', 'cx-plugin' );
-									$button_text	= $current_step == $next_step ? __( 'Finish', 'cx-plugin' ) : __( 'Next', 'cx-plugin' );
-									echo "<a class='cx-wizard-btn prev {$disabled}' href='{$prev_step_url}'>{$previous_text}</a>";
-									echo "<button id='{$current_step}-btn' class='cx-wizard-btn next'>{$button_text}</button>";
-									?>
+									<div class="cx-wizard-btns">
+										<?php 
+										$prev_step 		= $this->previous_step();
+										$current_step 	= $this->current_step();
+										$next_step 		= $this->next_step();
+										$prev_step_url 	= isset( $config['prev_url'] ) ? $config['prev_url'] : $this->get_step_url( $prev_step );
+										$disabled		= $prev_step == $current_step ? 'disabled' : '';
+										$prev_text 		= isset( $config['prev_text'] ) ? $config['prev_text'] : __( 'Previous', 'cx-plugin' );
+										$next_text		= $current_step == $next_step ? __( 'Finish', 'cx-plugin' ) : ( isset( $config['next_text'] ) ? $config['next_text'] : __( 'Next', 'cx-plugin' ) );
+
+										echo "<a class='cx-wizard-btn btn-hero prev {$disabled}' href='{$prev_step_url}'>{$prev_text}</a>";
+
+										if( ! isset( $config['next_url'] ) ) {
+											echo "<button id='{$current_step}-btn' class='cx-wizard-btn btn-hero btn-primary next'>{$next_text}</button>";
+										}
+										else {
+											echo "<a id='{$current_step}-btn' class='cx-wizard-btn btn-hero btn-primary next' href='{$config['next_url']}'>{$next_text}</a>";
+										}
+										?>
+									</div>
 								</div>
-							</div>
-						</form>
+							</form>
+						</div>
 					</div>
 				</div>
 			</body>
@@ -178,7 +200,7 @@ class Setup extends Base {
 
 	public function save_setup() {
 		$current_step = $this->current_step();
-		if( !is_null( $current_action = $this->steps[ $current_step ]['action'] ) ) {
+		if( isset( $this->steps[ $current_step ]['action'] ) && ! is_null( $current_action = $this->steps[ $current_step ]['action'] ) ) {
 			if( method_exists( $current_action[0], $current_action[1] ) || function_exists( $current_action ) ) {
 				call_user_func( $current_action );
 				if( isset( $_GET['saved'] ) ) {
@@ -196,6 +218,10 @@ class Setup extends Base {
 		}
 
 		return array_keys( $this->steps )[0];
+	}
+
+	public function step_config( $step ) {
+		return $this->steps[ $step ];
 	}
 
 	/**

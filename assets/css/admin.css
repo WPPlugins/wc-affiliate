@@ -1,3 +1,59 @@
+/*setting tab*/
+.cx-wrapper {
+	background: #fff !important;
+	padding: 0px !important;
+}
+.cx-navs-wrapper {
+	background-color: #FCFCFF !important;
+}
+.wrap > .cx-heading {
+	box-shadow: none !important;
+}
+.cx-shadow:hover {
+	box-shadow: none !important;
+}
+.cx-subheading span {
+	color: #438FFE;
+	padding-right: 5px;
+}
+.cx-tab-left .cx-navs-wrapper {
+	margin-top: 0 !important;
+}
+.cx-wrapper.cx-tab-left {
+	/*gap: 40px;*/
+}
+.cx-nav-tab.cx-active-tab a {
+	color: #438FFE !important;
+	border-bottom: 2px solid #438FFE;
+}
+.cx-navs-wrapper ul li a {
+	padding: 20px 20px !important;
+	border-bottom: 2px solid transparent;
+}
+.cx-navs-wrapper ul li {
+	transition: .4s;
+}
+.cx-navs-wrapper ul li:hover {
+	background-color: #F8F8FF !important;
+}
+.cx-navs-wrapper ul li.cx-active-tab:hover {
+	background-color: #fff !important;
+}
+.cx-navs-wrapper ul li a span.dashicons {
+	color: #438FFE;
+	padding-right: 10px;
+}
+.cx-nav-tab.cx-active-tab {
+	background: #626262;
+	border-right: none;
+	background: #fff !important;
+	box-shadow: 2px 4px 20px 3px #00000121;
+}
+.cx-sections-wrapper {
+	/*padding: 15px 30px !important;*/
+}
+/*setting tab*/
+
  /*===================================  Admin  ================================*/
 .flex-wrap {
 	display: flex;
@@ -66,6 +122,27 @@
 	border: 1px solid #3b78d7;
 	color: #fff;
 }
+.button.wf-button {
+	background-color: #438ffe;
+	border-color: #438ffe;
+	transition: .4s;
+	color: #fff;
+}
+.button.wf-button:hover {
+	background-color: #0068ff;
+	border-color: #0068ff;
+	color: #fff;
+}
+.button-primary:focus {
+	box-shadow: none !important;
+	background: #0068ff !important;
+}
+#wf-filter-wrap form {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	justify-content: ;
+}
 .wf-reports {
 	clear: both;
 	overflow: hidden;
@@ -79,18 +156,18 @@
 	margin: 10px;
 }
 .postbox.wf-report {
-    position: relative;
-    min-width: 255px;
-    border: none;
-    /* box-shadow: 5px 3px 3px 6px rgb(0 0 0 / 10%); */
-    background: #ebf5ff;
-    border-radius: 4px;
+	position: relative;
+	min-width: 255px;
+	border: none;
+	/* box-shadow: 5px 3px 3px 6px rgb(0 0 0 / 10%); */
+	background: #fff;
+	border-radius: 7px;
 }
 .wf-reports h2.hndle {
 	font-size: 14px;
-	padding: 8px 12px;
-	margin: 0;
 	line-height: 1.4;
+	color: #160e4d;
+	padding: 0 20px;
 }
 .wf-wrap h2 {
 	display: flex;
@@ -179,11 +256,13 @@
 .wf-wrap form .subsubsub {
 	width: 100%;
  }
-.wf-admin-data-filter .chosen-container-single .chosen-single{
+.wf-admin-data-filter .chosen-container-single .chosen-single {
 	padding-top: 2px;
-	height: 30px;
-	border-color: #7e8993;
+	height: 48px;
+	border-color: transparent;
 	background: #fff;
+	line-height: 43px;
+	box-shadow: none;
 }
 .wf-admin-data-filter .chosen-container-single .chosen-single div {
 	top: 4px;
@@ -317,19 +396,47 @@
 	color: #000;
 }
 .wf-dashboard-content {
-	padding: 15px;
-	border-radius: 0px;
+	padding: 20px;
+	border-radius: 7px;
 	display: grid;
 	margin: 10px auto;
+	background: #fff;
+	text-align: center;
 }
 .wf-dashboard-content:last-child {
 	margin-right: 0;
 }
 .wf-dashboard-content-col .wf-info {
-	color: #fff;
+	color: #888;
 	text-align: center;
 	padding: 6px;
 	border-radius: 0px;
+}
+.wf-dashboard-content-col .wf-icon {
+	width: 54px;
+	height: 54px;
+	border-radius: 27px;
+	background-color: #edf4ff;
+	margin: auto;
+	display: grid;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 18px;
+}
+.wf-dashboard-content-col.total-visits .wf-icon {
+	background-color: #ffeae4;
+}
+.wf-dashboard-content-col.total-referrals .wf-icon {
+	background-color: #f4f9f4;
+}
+.wf-dashboard-content-col.total-commissions .wf-icon {
+	background-color: #ffe1e1;
+}
+.wf-dashboard-content-col.paid-commissions .wf-icon {
+	background-color: #fff0de;
+}
+.wf-dashboard-content-col.unpaid-commissions .wf-icon {
+	background-color: #e4e1ff;
 }
 .wf-dashboard-content.bg-pink .wf-dashboard-content-col .wf-info {
 	background-color: #fa4297;
@@ -350,7 +457,7 @@
 	background-color: #7061de;
 }
 .wf-dashboard-content-col .wf-value {
-	color: #fff;
+	color: #160e4d;
 	font-size: 20px;
 	font-weight: 600;
 	margin-top: 10px;
@@ -440,6 +547,70 @@ tr.wc-affiliate-user-review-actions td {
     color: #fff;
     border-color: #c71a1a;
 }
+#wf-register-affiliate-form {
+	background-color: #fff;
+	display: inline-block;
+	padding: 20px;
+	border-radius: 0px 7px 7px 7px;
+	position: relative;
+	margin-top: 50px;
+}
+.wf-register-user-type-btn.button {
+	padding: 8px 30px;
+	outline: none;
+	border-radius: 4px 0px 0px 0px;
+}
+.wf-register-user-type-btn.button.wf-button.new-user {
+	border-radius: 0px 4px 0px 0px;
+}
+.wf-register-user-type-btn.button:hover {
+	outline: none;
+}
+#wf-register-affiliate-form {}
+#wf-register-affiliate-form table {}
+#wf-register-affiliate-form table tr {}
+#wf-register-affiliate-form table tr th {}
+#wf-register-affiliate-form table tr th label {
+	color: #1d2327;
+	font-size: 14px;
+	font-weight: normal;
+}
+#wf-register-affiliate-form table tr td {
+	display: flex;
+	gap: 10px;
+	/* align-items: center; */
+}
+#wf-register-affiliate-form table tr td select,
+#wf-register-affiliate-form table tr td input {
+	height: 43px;
+	border-radius: 3px;
+	background-color: #f9f9f9;
+	border: 1px solid #ecebeb;
+}
+#wf-register-affiliate-form table tr td .chosen-container.chosen-container-single {
+	width: 100% !important;
+}
+#wf-register-affiliate-form table tr td .chosen-single {
+	height: 43px;
+	border-radius: 3px;
+	background-color: #f9f9f9;
+	border: 1px solid #ecebeb;
+	line-height: 35px;
+}
+#wf-register-user-btn {
+	padding: 4px 20px;
+}
+.wf-register-user-type-btn.button.wf-button {
+	background-color: #fff;
+	color: #438ffe;
+	border-color: transparent;
+}
+.wf-register-user-type-btn.button.wf-button.button-primary {
+	background-color: #438ffe;
+	color: #fff;
+	border-color: #438ffe;
+}
+
  /*wc-affiliate-user-review-table*/
 .payment-form-area{}
 .payment-form-area .wf-tr-form-row {
@@ -466,6 +637,21 @@ tr.wc-affiliate-user-review-actions td {
 	background-color: #f59cb9b3;
 	border-color: #f59cb9b3;
 }
+.wf-admin-data-filter {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 20px;
+}
+.wf-admin-data-filter select,
+.wf-admin-data-filter input {
+	height: 48px;
+	border-color: transparent;
+	border-radius: 5px;
+}
+.wf-admin-data-filter .button.button-submit.wf-button {
+	padding: 10px 40px;
+}
 .wf-admin-data-filter input[name='per_page'] {
 	width: 110px;
 }
@@ -473,6 +659,50 @@ tr.wc-affiliate-user-review-actions td {
 	width: 100%;
 	padding: 10px 0;
 	margin-bottom: 0;
+}
+.wf-wrap {}
+.wf-wrap table {
+	border-color: transparent;
+}
+.wf-wrap table thead {}
+.wf-wrap table thead tr {}
+.wf-wrap table thead tr th {
+	border-color: transparent;
+}
+.wf-wrap table thead tr td {
+	border-color: transparent;
+}
+.wf-wrap table tbody {}
+.wf-wrap table tbody tr {}
+.wf-wrap table tbody tr td {}
+.wf-wrap table tfoot tr {}
+.wf-wrap table tfoot tr th {
+	border-color: transparent;
+}
+.wf-wrap table tfoot tr td {
+	border-color: transparent;
+}
+.wf-wrap form select,
+.wf-wrap form input {
+	height: 48px;
+	border-color: transparent;
+	border-radius: 5px;
+}
+.wf-wrap form input[type="checkbox"] {
+	height: 17px;
+	width: 17px;
+	border: 1px solid #ccc;
+}
+.wf-wrap form input[type="submit"] {
+	border: transparent;
+	background-color: #438ffe;
+	color: #fff;
+	cursor: pointer;
+}
+.wf-wrap form input[type="submit"]:hover {
+	background-color: #3081f9;
+	color: #fff;
+	cursor: pointer;
 }
 
 /*popup alert styling start*/
@@ -627,8 +857,11 @@ ul.wf-import-export-nav-tabs li a:focus {
 /*new affiloate registration*/
 #wf-register-user-type {
 	display: flex;
-	gap: 10px;
+	/* gap: 10px; */
 	margin-bottom: 30px;
+	position: absolute;
+	top: -46px;
+	left: 0;
 }
 #wf-register-user-type .wf-register-user-input-group{}
 #wf-register-user-type .wf-register-user-input-group input[type='radio']{
@@ -651,8 +884,10 @@ ul.wf-import-export-nav-tabs li a:focus {
 .cx-field-wrap .wp-editor-wrap {
 	max-width: 600px;
 }
-.input-hero {
+#wf-filter-wrap .input-hero {
 	height: 48px;
+	border-color: transparent;
+	border-radius: 5px;
 }
 select.input-hero {
 	margin-top: -4px;
