@@ -217,6 +217,8 @@ abstract class Fields extends Base {
 
 		if( count( $fields ) > 0 ) :
 		foreach ( $fields as $field ) {
+		
+			do_action( 'cx-settings-before-row', $field, $section );
 
 			$_show_label = isset( $field['label'] ) && $field['type'] != 'tabs';
 
@@ -262,6 +264,8 @@ abstract class Fields extends Base {
 				echo "</div>
 				</div>";
 			}
+			
+			do_action( 'cx-settings-after-row', $field, $section );
 		}
 		endif; // if( count( $fields ) > 0 ) :
 	}
@@ -270,7 +274,14 @@ abstract class Fields extends Base {
 	 * Populates a single input field
 	 */
 	public function populate( $field, $section, $scope = 'option' ) {
-		if ( in_array( $field['type'], [ 'text', 'number', 'email', 'url', 'password', 'color', 'range', 'date', 'time' ] ) ) {
+
+		if( isset( $field['content'] ) && $field['content'] != '' ) {
+			echo $field['content'];
+		}
+		elseif( isset( $field['template'] ) && $field['template'] != '' && file_exists( $field['template'] ) ) {
+			include $field['template'];
+		}
+		elseif ( in_array( $field['type'], [ 'text', 'number', 'email', 'url', 'password', 'color', 'range', 'date', 'time' ] ) ) {
 			$callback_fn = 'field_text';
 		}
 		else {
@@ -472,22 +483,34 @@ abstract class Fields extends Base {
 
 		$placeholder	= isset( $field['placeholder'] ) ? $field['placeholder'] : '';
 		$required 		= isset( $field['required'] ) && $field['required'] ? " required" : "";
-		$disabled 		= isset( $field['disabled'] ) && $field['disabled'] ? " disabled" : "";
 		$multiple 		= isset( $field['multiple'] ) && $field['multiple'] ? 'multiple' : false;
 		$options 		= isset( $field['options'] ) ? $field['options'] : [];
+
+		$disabled			= '';
+		$disabled_options	= [];
+		if( isset( $field['disabled'] ) && false !== $field['disabled'] ) {
+			if( true === $field['disabled'] )	 {
+				$disabled = 'disabled';
+			}
+			elseif( is_array( $field['disabled'] ) ) {
+				$disabled_options = $field['disabled'];
+			}
+		}
 
 		$html  = '';
 		if( $multiple ) {
 			$html .= "<select name='{$name}[]' id='{$id}' class='{$class}' multiple {$required} {$disabled} data-placeholder='{$placeholder}'>";
 			foreach ( $options as $key => $title ) {
-				$html .= "<option value='{$key}' " . ( in_array( $key, (array)$value ) ? 'selected' : '' ) . ">{$title}</option>";
+				$option_disabled = in_array( $key, $disabled_options ) ? 'disabled' : '';
+				$html .= "<option {$option_disabled} value='{$key}' " . ( in_array( $key, (array)$value ) ? 'selected' : '' ) . ">{$title}</option>";
 			}
 			$html .= '</select>';
 		}
 		else {
 			$html .= "<select name='{$name}' id='{$id}' class='{$class}' {$required} {$disabled} data-placeholder='{$placeholder}'>";
 			foreach ( $options as $key => $title ) {
-				$html .= "<option value='{$key}' " . selected( $value, $key, false ) . ">{$title}</option>";
+				$option_disabled = in_array( $key, $disabled_options ) ? 'disabled' : '';
+				$html .= "<option {$option_disabled} value='{$key}' " . selected( $value, $key, false ) . ">{$title}</option>";
 			}
 			$html .= '</select>';
 		}
@@ -595,8 +618,19 @@ abstract class Fields extends Base {
 			$content .= "<div class='cx-tab-content' id='cx-tab-{$section['id']}-{$id}' style='display: {$cnt_display}'>";
 			
 			ob_start();
-			$this->populate_fields( $tab['fields'], $section, $scope );
-			$content .= ob_get_clean();
+
+			if( isset( $tab['content'] ) && $tab['content'] != '' ) {
+				$content .= $tab['content'];
+			}
+			elseif( isset( $tab['template'] ) && $tab['template'] != '' && file_exists( $tab['template'] ) ) {
+				include $tab['template'];
+				$content .= ob_get_clean();
+			}
+			else {
+				$this->populate_fields( $tab['fields'], $section, $scope );
+				$content .= ob_get_clean();
+			}
+			
 			ob_flush();
 
 			$content .= "</div>";

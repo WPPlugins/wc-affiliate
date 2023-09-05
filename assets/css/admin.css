@@ -1332,3 +1332,16 @@ select.input-hero {
     	width: 100%;
     }
 }
+
+/*promo-holiday-deals temp */
+.cx-promo-image {
+	padding: 0px!important;
+	line-height: 0px;
+	border: unset;
+}
+#promo-holiday-deals{
+	max-width: 100%;
+}
+.notice-dismiss::before{
+	color: #fff;
+}

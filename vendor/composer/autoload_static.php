@@ -4,12 +4,8 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitee44c887ae2750725d2445936c24b968
+class ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad
 {
-    public static $files = array (
-        'e1318d815b0b71cd040797fddee95c54' => __DIR__ . '/../..' . '/inc/functions.php',
-    );
-
     public static $prefixLengthsPsr4 = array (
         'C' => 
         array (
@@ -26,27 +22,28 @@ class ComposerStaticInitee44c887ae2750725d2445936c24b968
 
     public static $classMap = array (
         'Codexpert\\Plugin\\Base' => __DIR__ . '/..' . '/codexpert/plugin/src/Base.php',
-        'Codexpert\\Plugin\\Deactivator' => __DIR__ . '/..' . '/codexpert/plugin/src/Deactivator.php',
-        'Codexpert\\Plugin\\Feature' => __DIR__ . '/..' . '/codexpert/plugin/src/Feature.php',
         'Codexpert\\Plugin\\Fields' => __DIR__ . '/..' . '/codexpert/plugin/src/Fields.php',
-        'Codexpert\\Plugin\\License' => __DIR__ . '/..' . '/codexpert/plugin/src/License.php',
         'Codexpert\\Plugin\\Metabox' => __DIR__ . '/..' . '/codexpert/plugin/src/Metabox.php',
         'Codexpert\\Plugin\\Notice' => __DIR__ . '/..' . '/codexpert/plugin/src/Notice.php',
         'Codexpert\\Plugin\\Settings' => __DIR__ . '/..' . '/codexpert/plugin/src/Settings.php',
         'Codexpert\\Plugin\\Setup' => __DIR__ . '/..' . '/codexpert/plugin/src/Setup.php',
-        'Codexpert\\Plugin\\Survey' => __DIR__ . '/..' . '/codexpert/plugin/src/Survey.php',
         'Codexpert\\Plugin\\Table' => __DIR__ . '/..' . '/codexpert/plugin/src/Table.php',
-        'Codexpert\\Plugin\\Update' => __DIR__ . '/..' . '/codexpert/plugin/src/Update.php',
         'Codexpert\\Plugin\\Widget' => __DIR__ . '/..' . '/codexpert/plugin/src/Widget.php',
+        'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'Pluggable\\Marketing\\Deactivator' => __DIR__ . '/..' . '/pluggable/marketing/src/Deactivator.php',
+        'Pluggable\\Marketing\\Feature' => __DIR__ . '/..' . '/pluggable/marketing/src/Feature.php',
+        'Pluggable\\Marketing\\Survey' => __DIR__ . '/..' . '/pluggable/marketing/src/Survey.php',
+        'Pluggable\\Plugin\\License' => __DIR__ . '/..' . '/pluggable/plugin/src/License.php',
+        'Pluggable\\Plugin\\Update' => __DIR__ . '/..' . '/pluggable/plugin/src/Update.php',
         'mukto90\\Ncrypt' => __DIR__ . '/..' . '/mukto90/ncrypt/src/class.ncrypt.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitee44c887ae2750725d2445936c24b968::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitee44c887ae2750725d2445936c24b968::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitee44c887ae2750725d2445936c24b968::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad::$classMap;
 
         }, null, ClassLoader::class);
     }

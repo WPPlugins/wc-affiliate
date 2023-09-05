@@ -165,6 +165,10 @@ class Admin extends Base {
 		if( get_option( 'wc-affiliate-docs-json' ) == '' ) {
 			$this->daily();
 		}
+
+		if( ! get_option( 'wc-affiliate_survey' ) ){
+			update_option( 'wc-affiliate_survey', time() );
+		}
 	}
 
 	/**
@@ -329,7 +333,16 @@ class Admin extends Base {
     public function save_commission_fields( $user_id ) {
 
         if( isset( $_POST['_wc_affiliate_status'] ) ) {
-        	update_user_meta( $user_id, '_wc_affiliate_status', sanitize_text_field( $_POST['_wc_affiliate_status'] ) );
+
+        	if( $_POST['_wc_affiliate_status'] == 'active' ){
+        		
+        		update_user_meta( $user_id, '_wc_affiliate_status', sanitize_text_field( $_POST['_wc_affiliate_status'] ) );
+        		update_user_meta( $user_id, '_wc_affiliate_time_applied', time() );
+        	}
+        	else {
+        		update_user_meta( $user_id, '_wc_affiliate_status', sanitize_text_field( $_POST['_wc_affiliate_status'] ) );
+        	}
+        	
         }
 
         if( isset( $_POST['commission_type'] ) ) {
@@ -735,7 +748,7 @@ class Admin extends Base {
 		if ( in_array( $section['id'], [ 'wc_affiliate_mlc', 'wc_affiliate_xdomain', 'wc_affiliate_shortlinks' ] ) ) {
 			$text = __( 'Unlock Feature', 'wc-affiliate' );
 			$url = 'https://codexpert.io/wc-affiliate/';
-			echo "<a href='{$url}' style='background:{$section['color']};border-color:{$section['color']}'  class='button button-primary wf-feature-unlock-btn'><span class='dashicons dashicons-lock'></span> {$text}</a>";
+			echo "<a href='{$url}' class='button button-primary wf-feature-unlock-btn'><span class='dashicons dashicons-lock'></span> {$text}</a>";
 		}
 	}
 
@@ -795,7 +808,7 @@ class Admin extends Base {
 		$order_status 	 = $order->get_status();
 		$referral_status = Helper::get_option( 'wc_affiliate_basic', "rf-status-for-{$status_to}", 'pending' );
 
-		$wpdb->update( $wpdb->prefix . 'wc_affiliate_referrals',
+		$wpdb->update( $wpdb->prefix . 'wca_referrals',
 			[
 				'payment_status'	=> $referral_status,
 			],
@@ -807,4 +820,128 @@ class Admin extends Base {
 	}
 
 	public function add_overlay( $key, $label )	{}
+
+	public function admin_notices() {
+
+		if( ! current_user_can( 'manage_options' ) && wca_is_pro() ) return;
+
+		$notice_key = "_{$this->slug}_notices-dismissed";
+		/**
+		 * Promotional banners
+		 */
+		$banners = [
+
+			// Regular promotion. Shows on 1st to 7th of every month.
+			
+			'holiday-deals'	=> [
+				'name'	=> __( 'Wc affiliate', 'wc-affiliate' ),
+				'url'	=> 'http://codexpert.io/coupons',
+				'type'	=> 'image',
+				'image'	=>	WOOLEMENTOR_ASSETS.'/img/holiday-deals.png',
+				'from'	=> strtotime( date( '2022-12-20 23:59:59' ) ),
+				'to'	=> strtotime( date( '2023-01-07 23:59:59' ) ),
+			],
+			
+		];
+
+		if( isset( $_GET['is-dismiss'] ) && array_key_exists( $_GET['is-dismiss'], $banners ) ) {
+			$dismissed = get_option( $notice_key ) ? : [];
+			$dismissed[] = sanitize_text_field( $_GET['is-dismiss'] );
+			update_option( $notice_key, array_unique( $dismissed ) );
+		}
+
+		$dismissed = get_option( $notice_key ) ? : [];
+		$active_banners = array_values( array_diff( array_keys( $banners ), $dismissed ) );
+
+		$rand_index = rand( 0, count( $active_banners ) - 1 );
+		$rand_img = false;
+		if( isset( $active_banners[ $rand_index ] ) ) {
+			$rand_img = $active_banners[ $rand_index ];
+		}
+		if( ! wca_is_pro() && $rand_img ) {
+			$query_args = [ 'is-dismiss' => $rand_img ];
+
+			if( count( $_GET ) > 0 ) {
+				$query_args = array_map( 'sanitize_text_field', $_GET ) + $query_args;
+			}
+
+			if( isset( $banners[ $rand_img ]['from'] ) && $banners[ $rand_img ]['from'] > time() ) return;
+			if( isset( $banners[ $rand_img ]['to'] ) && $banners[ $rand_img ]['to'] < time() ) return;
+
+			?>
+			<div class="notice notice-success cx-notice cx-shadow is-dismissible cx-promo cx-promo-<?php echo $banners[ $rand_img ]['type']; ?>">
+
+				<?php if( 'image' == $banners[ $rand_img ]['type'] ) : ?>
+				<a href="<?php echo add_query_arg( [ 'utm_campaign' => $rand_img ], $banners[ $rand_img ]['url'] ); ?>" target="_blank">
+					<img id="<?php echo "promo-{$rand_img}"?>" src="<?php echo $banners[ $rand_img ]['image']; ?>">
+				</a>
+				<?php endif; ?>
+
+				<?php if( 'text' == $banners[ $rand_img ]['type'] ) : ?>
+				<a href="<?php echo add_query_arg( [ 'utm_campaign' => $rand_img ], $banners[ $rand_img ]['url'] ); ?>" target="_blank">
+					<?php echo $banners[ $rand_img ]['text']; ?>
+				</a>
+				<?php endif; ?>
+
+				<a href="<?php echo add_query_arg( $query_args, '' ); ?>" class="notice-dismiss"><span class="screen-reader-text"></span></a>
+			</div>
+			<?php
+		}
+	}
+
+	public function reorder_subscription( $subscription, $last_order ) {
+
+		$bonus = Helper::get_option( 'wc_affiliate_basic', 'recurring_order' );
+		if( $bonus == '' ) return;
+		
+		global $wpdb;
+
+		$user_id 		= get_current_user_id();
+		
+		update_user_meta( $user_id, 'subscription', $subscription, $prev_value = '' );
+		update_user_meta( $user_id, 'last_order', $last_order, $prev_value = '' );
+
+		$subscription 	= get_user_meta( $user_id, 'subscription', true );
+		$last_order 	= get_user_meta( $user_id, 'last_order', true );
+		
+		if( sizeof( $subscription ) == 0 &&  sizeof( $last_order ) == 0 )return;
+						
+		$order_id 		= $last_order->get_ID();
+		$payment_status	= 'pending';
+		$order_total 	= $last_order->get_total() ; 
+		$time 			= time(); 
+		$order 			= wc_get_order( $order_id );
+		$items 			= $order->get_items();
+		$total_commission = 0;
+		$subscription 	= wcs_get_subscriptions_for_order( $order_id, array( 'order_type' => 'any' ) );
+
+		foreach ($subscription as $key => $value) {
+			$order 		= wc_get_order( $key );
+			$parent_id 	=$order->get_parent_id();
+			$rows 		= $wpdb->get_results("SELECT * FROM wp_wca_referrals WHERE `order_id` = $parent_id");		
+
+			foreach ($rows as $key => $value) {
+				$affiliate_id =  $value->affiliate;
+			}
+		} 
+
+		foreach ( $items as $item ) {
+		    $products[ $item->get_product_id() ] = $item->get_name();
+		}
+
+		$commission_type 	= Helper::get_option( 'wc_affiliate_basic', 'commission_type', 'percent' );
+		$commission_amount 	= Helper::get_option( 'wc_affiliate_basic', 'commission_amount', 20 );
+
+		if( $commission_type =='fixed' ){
+			$total_commission = $commission_amount;
+		}
+
+		if( $commission_type =='percent' ){
+			$total_commission = (( $order_total / 100 ) * $commission_amount ); 
+			$total_commission = number_format((float)$total_commission, 2, '.', '');
+		}
+
+		wc_affiliate_insert_credit( $affiliate_id, $total_commission,  $type = 'sale', $visit = 0 , $order_id , $products , $order_total, $payment_status  );
+	}
+
 }

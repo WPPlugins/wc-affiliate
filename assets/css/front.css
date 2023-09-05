@@ -90,9 +90,18 @@
 #wf-login-form .required{
 	color: #c36;
 }
-#wf-login-form .lost_password a{
-
+#wf-login-form {
+	position: relative;
 }
+.mobile .lost_password{
+	margin-top: 60px;
+}
+.mobile .woocommerce-form-login__submit{
+ 	position: absolute;
+ 	top: 65%;
+ 	left: 10%;
+}
+
 /*Login form styling end*/
 /*Registration form styling start*/
 #wf-application-form {

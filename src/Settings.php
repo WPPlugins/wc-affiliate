@@ -123,6 +123,12 @@ class Settings extends Base {
 								'key'		=> 'click_bonus_enabled',
 								'compare'	=> 'checked'
 							]
+						],
+						'recurring_order' => [
+							'id'		=> 'recurring_order',
+							'label'     => __( 'Recurring Order', 'wc-affiliate' ),
+							'type'      => 'checkbox',
+							'desc'      => __( 'Do you want to pay bonus for recurring order', 'wc-affiliate' ),
 						],				
 						'referral-statues' 	=> [
 							'id'		=> 'referral-statues',
@@ -329,7 +335,6 @@ class Settings extends Base {
 							'id'		=> 'credit_once',
 							'label'     => __( 'Credit once', 'wc-affiliate' ),
 							'type'      => 'checkbox',							    
-							'default'	=> 'on',
 							'desc'		=> __( 'Check this if you want to give affiliate commission <strong>only once</strong> even if a referred customer places multiple orders.', 'wc-affiliate' ),
 						],				
 						'wc_affiliate_recaptcha_divider' => [
@@ -392,9 +397,9 @@ class Settings extends Base {
 							'label'     => __( 'Payout Methods', 'cx-plugin' ),
 							'type'      => 'checkbox',
 							'options'   => [
-								'mannual'  	=> __( 'Mannual', 'wc-affiliate' ),
+								'manual'  	=> __( 'Manual', 'wc-affiliate' ),
 							],
-							'default'   => [ 'mannual' ],
+							'default'   => [ 'manual' ],
 							'multiple'  => true,
 							'desc'  	=> Helper::has_pro() ? '' : sprintf( __( 'More payout methods in %s', 'wc-affiliate' ), '<a href="https://codexpert.io/wc-affiliate/" target="_blank">WC Affiliate Pro</a>' ),
 						],

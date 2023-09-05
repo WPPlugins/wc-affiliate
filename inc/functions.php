@@ -212,3 +212,18 @@ function wc_affiliate_insert_credit( $affiliate_id, $commission,  $type = 'sale'
     );
 }
 endif;
+/**
+ * Determines if the pro version is installed
+ *
+ * @since 1.0
+ */
+if( !function_exists( 'wca_is_pro' ) ) :
+function wca_is_pro() {
+    if ( is_plugin_active( 'wc-affiliate-pro/wc-affiliate-pro.php' ) ) {
+        return true;
+    }
+    else{
+        return false;
+    } 
+}
+endif;

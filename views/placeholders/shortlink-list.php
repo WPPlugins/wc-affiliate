@@ -55,7 +55,7 @@ foreach( $shortlinks as $shortlink ){
 			<thead>
 				<tr>
 					<th><?php _e( 'Main url', 'wc-affiliate' ) ?></th>
-					<th><?php _e( 'Shotlink', 'wc-affiliate' ) ?></th>
+					<th><?php _e( 'Shortlink', 'wc-affiliate' ) ?></th>
 					<th><?php _e( 'Created at', 'wc-affiliate' ) ?></th>
 					<th></th>
 				</tr>

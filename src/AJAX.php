@@ -363,11 +363,12 @@ class AJAX extends Base {
 
         $this_site 	= site_url();
         $given_url 	= esc_url( $_POST['url'] );
-        $matched 	= stripos( $given_url, $this_site );
-        if ( $matched === false ) {
-        	$response['message'] 	= __( 'It looks like the URL you provided doesn\'t belong to this site! Please try another one.', 'wc-affiliate' );
-        	wp_send_json( $response );
-        }
+        
+        // $matched 	= stripos( $given_url, $this_site );
+        // if ( $matched === false ) {
+        // 	$response['message'] 	= __( 'It looks like the URL you provided doesn\'t belong to this site! Please try another one.', 'wc-affiliate' );
+        // 	wp_send_json( $response );
+        // }
 
         $affiliate_link = false;
 
@@ -815,6 +816,7 @@ class AJAX extends Base {
         $password 			= isset( $_POST['password'] ) ? sanitize_text_field( $_POST['password'] ) : '';
         $password2 			= isset( $_POST['password2'] ) ? sanitize_text_field( $_POST['password2'] ) : '';
         $terms_agree 		= isset( $_POST['terms_agree'] ) ? sanitize_text_field( $_POST['terms_agree'] ) : '';
+        $affiliate_status	= isset( $_POST['status'] ) ? sanitize_text_field( $_POST['status'] ) : '';
 
         if( !wp_verify_nonce( $_POST['_wpnonce'], 'wc-affiliate' ) ) {
             $response['message'] 	= __( 'Unauthorized!', 'wc-affiliate' );
@@ -850,18 +852,13 @@ class AJAX extends Base {
 		else{
         	wp_send_json( $response );
 		}
-
-		if ( !Helper::get_option( 'wc_affiliate_basic', 'enable_email_validation' ) ) {
-			update_user_meta( $user_id, '_wc_affiliate_status', 'pending' );
-			update_user_meta( $user_id, '_wc_affiliate_time_applied', time() );
-		}
+			update_user_meta( $user_id, '_wc_affiliate_status', $affiliate_status );
+			update_user_meta( $user_id, '_wc_affiliate_time_applied', time() );		
 
 		if ( isset( $_POST['commission_amount'] ) && $_POST['commission_amount'] != '' ) {
 			update_user_meta( $user_id, 'commission_type', sanitize_text_field( $commission_type ) );
 			update_user_meta( $user_id, 'commission_amount', sanitize_text_field( $commission_amount ) );
 		}
-
-        do_action( 'wc-affiliate-affiliate_applied', $user_id );
 
 		$response['status'] 	= 1;
 		$response['message'] 	= Helper::get_option( 'wc_affiliate_messages', 'register_new_affiliate_message', __( 'Congratulation! New affiliates has been created successfully.', 'wc-affiliate' ) );

@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.2.2
+ * Version: 2.2.3
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  *
@@ -22,10 +22,9 @@
 
 namespace Codexpert\WC_Affiliate;
 use Codexpert\Plugin\Widget;
-use Codexpert\Plugin\Survey;
 use Codexpert\Plugin\Notice;
-use Codexpert\Plugin\License;
-use Codexpert\Plugin\Deactivator;
+use Pluggable\Marketing\Survey;
+use Pluggable\Marketing\Deactivator;
 
 /**
  * if accessed directly, exit.
@@ -54,6 +53,7 @@ final class Plugin {
 	 */
 	public function include() {
 		require_once( dirname( __FILE__ ) . '/vendor/autoload.php' );
+		require_once( dirname( __FILE__ ) . '/inc/functions.php' );
 	}
 
 	/**
@@ -63,6 +63,7 @@ final class Plugin {
 		// constants
 		define( 'WCAFFILIATE', __FILE__ );
 		define( 'WCAFFILIATE_DIR', dirname( WCAFFILIATE ) );
+		define( 'WOOLEMENTOR_ASSETS', plugins_url( 'assets', WCAFFILIATE ) );
 		define( 'WCAFFILIATE_DEBUG', apply_filters( 'wc-affiliate_debug', true ) );
 
 		// plugin data
@@ -123,6 +124,8 @@ final class Plugin {
 			$admin->action( 'admin_init', 'bulk_actions' );
 		    $admin->action( 'woocommerce_order_status_changed', 'update_referral_status', 10, 4);
 		    $admin->action( 'wc-affiliate-after_chart', 'add_overlay', 10, 2 );
+ 			$admin->action( 'admin_notices', 'admin_notices' );
+		    $admin->action( 'woocommerce_subscription_renewal_payment_complete', 'reorder_subscription', 10, 2 );
 
 			/**
 			 * Settings related hooks
@@ -136,9 +139,9 @@ final class Plugin {
 
 			// Product related classes
 			$widget			= new Widget( $this->plugin );
-			$survey			= new Survey( $this->plugin );
+			$survey			= new Survey( WCAFFILIATE );
 			$notice			= new Notice( $this->plugin );
-			$deactivator	= new Deactivator( $this->plugin );
+			$deactivator	= new Deactivator( WCAFFILIATE );
 
 		else : // !is_admin() ?
 

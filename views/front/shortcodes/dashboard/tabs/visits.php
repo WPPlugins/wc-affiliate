@@ -1,5 +1,11 @@
 <?php
 use Codexpert\WC_Affiliate\Helper;
+if ( ! function_exists( 'add_screen_option' ) ) {
+	require_once( ABSPATH . 'wp-admin/includes/screen.php' );
+}
+if ( ! function_exists( 'render_list_table_columns_preferences' ) ) {
+	require_once( ABSPATH . 'wp-admin/includes/class-wp-screen.php' );
+}
 global $wpdb;
 $from			= isset( $_GET['from'] ) && $_GET['from'] != '' ? sanitize_text_field( $_GET['from'] ) : date( 'F d, Y', current_time( 'timestamp' ) - Helper::date_range_diff() );
 $from_timestamp	= strtotime( $from );
@@ -69,6 +75,7 @@ $_REQUEST['affiliate'] = get_current_user_id();
 	</div>
 	<div class="wf-dashboard-panel-filter">
 		<form id="wf-dashboard-visit-filter" method="GET">
+			<input type="hidden" name="tab" value="visits" />
 			<input class="datepicker" type="text" name="from" value="<?php echo esc_attr( $from ) ?>">
 			<input class="datepicker" type="text" name="to" value="<?php echo esc_attr( $to ) ?>">
 			<input class="wfd-perpage" type="number" name="per_page" value="<?php echo esc_attr( $per_page ) ?>" placeholder="<?php _e( 'Per Page', 'wc-affiliate' ) ?>">

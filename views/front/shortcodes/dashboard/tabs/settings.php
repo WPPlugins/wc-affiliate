@@ -11,7 +11,7 @@ $city 			= get_user_meta( $user_id, '_wc_affiliate_city', true );
 $state 			= get_user_meta( $user_id, '_wc_affiliate_state', true );
 $_country 		= get_user_meta( $user_id, '_wc_affiliate_country', true );
 $_payout_method = get_user_meta( $user_id, '_wc_affiliate_payout_method', true );
-$payout_methods = Helper::get_option( 'wc_affiliate_payout', 'enable_payout_methods', ['mannual' ]);
+$payout_methods = Helper::get_option( 'wc_affiliate_payout', 'enable_payout_methods', ['manual' ]);
 $mannual_payment= get_user_meta( $user_id, '_wc_affiliate_mannual_payment', true );
 // wc_affiliate_pri($stripe_client_id);
 

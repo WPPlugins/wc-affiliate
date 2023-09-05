@@ -27,7 +27,7 @@ class Notice extends Base {
 		$this->slug 	= $this->plugin['TextDomain'];
 		$this->name 	= $this->plugin['Name'];
 		
-		self::hooks();
+		$this->hooks();
 	}
 
 	public function hooks(){
@@ -69,7 +69,7 @@ class Notice extends Base {
 				$button_text = array_key_exists( $plugin, $installed_plugins ) ? __( 'Activate', 'codexpert' ) : __( 'Install', 'codexpert' );
 				$action_link = array_key_exists( $plugin, $installed_plugins ) ? $action_links['activate'] : $action_links['install'];
 			
-				$notice = '<p>' . sprintf( __( '<strong>ALERT:</strong> In order to <strong>%1$s</strong> run properly, <strong>%2$s</strong> needs to be activated. <a href="%3$s">%4$s %2$s Now</a>.', 'codexpert' ), $this->name, $plugin_name, $action_link, $button_text ) . '</p>';
+				$notice = '<p>' . sprintf( __( '<strong>ALERT:</strong> In order for <strong>%1$s</strong> to run properly, <strong>%2$s</strong> needs to be activated. <a href="%3$s">%4$s %2$s Now</a>.', 'codexpert' ), $this->name, $plugin_name, $action_link, $button_text ) . '</p>';
 				
 				self::add( $notice, 'error', true );
 			}
@@ -80,7 +80,7 @@ class Notice extends Base {
 
 	public function print() {
 
-		if( did_action( 'cx-notice' ) ) return; // don't print notices more than once
+		if( did_action( 'cx-notice' ) || ! current_user_can( 'manage_options' ) ) return;
 		do_action( 'cx-notice' );
 
 		global $cx_notices;

@@ -15,12 +15,15 @@ $data		= [];
  * Prepare the data
  */
 global $wpdb;
-$meta_table = "{$wpdb->prefix}usermeta";
+$meta_table = "{$wpdb->base_prefix}usermeta";
 
-if( is_multisite() ) {
-    $blog_id 		= get_current_blog_id();
-    $meta_table 	= "{$wpdb->base_prefix}{$blog_id}_usermeta";
-}
+// V2.2.3 – 2023-01-03
+// Fix list of affiliate users for multisite 
+// Database don't get the data as expected for multisite
+// if( is_multisite() ) {
+//     $blog_id 		= get_current_blog_id();
+//     $meta_table 	= "{$wpdb->base_prefix}{$blog_id}_usermeta";
+// }
 
 
 $user_id = "SELECT `user_id` FROM `{$meta_table}` WHERE meta_key = '_wc_affiliate_status'";

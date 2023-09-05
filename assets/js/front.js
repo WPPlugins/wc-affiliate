@@ -377,4 +377,12 @@ jQuery(function($){
             },
         });
 	});
+
+	$(document).ready(function () {
+        if (window.matchMedia("(max-width: 767px)").matches) {
+            $("#content").addClass("mobile");            
+        } else {
+            $("#content").removeClass("mobile");                
+        }
+    });
 })

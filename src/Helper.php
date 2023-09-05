@@ -289,15 +289,24 @@ class Helper extends Base {
 	 * @since 1.0
 	 */
 	public static function get_user_ip() {
-		if ( !empty( $_SERVER['HTTP_CLIENT_IP'] ) ) {
-			$ip = sanitize_text_field( $_SERVER['HTTP_CLIENT_IP'] );
-		} elseif ( !empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-			$ip = sanitize_text_field( $_SERVER['HTTP_X_FORWARDED_FOR'] );
-		} else {
-			$ip = sanitize_text_field( $_SERVER['REMOTE_ADDR'] );
-		}
 
-		return apply_filters( 'wc-affiliate-user_ip', $ip );
+		$ipaddress = '';
+		    if ( isset($_SERVER['HTTP_CLIENT_IP']) )
+		        $ipaddress = sanitize_text_field( $_SERVER['HTTP_CLIENT_IP'] );
+		    else if( isset($_SERVER['HTTP_X_FORWARDED_FOR']) )
+		        $ipaddress = sanitize_text_field( $_SERVER['HTTP_X_FORWARDED_FOR'] );
+		    else if( isset($_SERVER['HTTP_X_FORWARDED']) )
+		        $ipaddress = sanitize_text_field( $_SERVER['HTTP_X_FORWARDED'] );
+		    else if( isset($_SERVER['HTTP_X_FORWARDED_FOR']) )
+		         $ipaddress = sanitize_text_field( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ;
+		    else if( isset($_SERVER['HTTP_FORWARDED']) )
+		       $ipaddress = sanitize_text_field( $_SERVER['HTTP_FORWARDED'] );
+		    else if( isset($_SERVER['REMOTE_ADDR']) )
+		        $ipaddress = sanitize_text_field( $_SERVER['REMOTE_ADDR'] );
+		    else
+		        $ipaddress = 'UNKNOWN';
+		return $ipaddress;
+
 	}
 
 	/**
