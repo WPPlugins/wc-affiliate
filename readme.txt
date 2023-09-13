@@ -176,6 +176,9 @@ Please reach out to us https://help.codexpert.io/docs/wc-affiliate/?utm_campaign
 
 == Changelog ==
 
+= v2.2.3.3 - 2023-09-13 =
+* [imp] Notice removed
+
 = v2.2.3.2 - 2023-09-05 =
 * [imp] CSS and JS minified
 
