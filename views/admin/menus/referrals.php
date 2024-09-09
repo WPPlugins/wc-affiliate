@@ -71,38 +71,47 @@ foreach ( $statuses as $key => $status ) {
 $_actions[ 'delete' ] 	= __( 'Delete', 'wc-affiliate' );
 
 foreach ( $referrals as $referral ) {
-	$products 	= '';
-	$_products 	= unserialize( $referral->products );
+    $products   = '';
+    $_products  = unserialize( $referral->products );
 
-	foreach ( $_products as $key => $product_name ) {
-	    $products .= $product_name . ", ";
-	}
+    foreach ( $_products as $key => $product_name ) {
+        $products .= $product_name . ", ";
+    }
 
-	$actions 		= $_actions;
-	unset( $actions[$referral->payment_status] );
-	$action_url = add_query_arg( 'item_id', $referral->id, $admin_url );
-	$action_btns = [];
-	foreach ( $actions as $key => $action ) {
-		$action_url 	= add_query_arg( 'action', $key, $action_url );
-		$action_btns[]  = "<a href='" . esc_url( $action_url ) . "' class='wf-referral-action-button {$key} wl-action-{$key}'>" . $action . "</a>";
-	}
+    $actions        = $_actions;
+    unset( $actions[ $referral->payment_status ] );
+    $action_url     = add_query_arg( 'item_id', $referral->id, $admin_url );
+    $action_btns    = [];
 
-	$products 	= rtrim( $products, ", " );
+    foreach ( $actions as $key => $action ) {
+        $action_url     = add_query_arg( 'action', $key, $action_url );
+        $action_btns[]  = "<a href='" . esc_url( $action_url ) . "' class='wf-referral-action-button {$key} wl-action-{$key}'>" . $action . "</a>";
+    }
 
-	$visit 		= add_query_arg( [ 'referral' => $referral->visit ], $visits_url );
+    $products       = rtrim( $products, ", " );
+
+    $affiliate_user = get_userdata( $referral->affiliate );
+
+    if ( $affiliate_user ) {
+        $affiliate_display_name = $affiliate_user->display_name;
+    } else {
+        $affiliate_display_name = 'User not found';
+    }
+
+    $visit          = add_query_arg( [ 'referral' => $referral->visit ], $visits_url );
 
     $data[] = [
-        'id'				=> $referral->id,
-        'affiliate'			=> get_userdata( $referral->affiliate )->display_name,
-        'commission'		=> $currency . $referral->commission,
-        'type'				=> $referral->type,
-        'visit'				=> '<a href="'. $visit .'">'. $referral->visit .'</a>',
-        'order_id'			=> '<a href="'. get_edit_post_link( $referral->order_id ) .'">'. $referral->order_id .'</a>',
-        'products'			=> $products,
-        'order_total'		=> $currency . $referral->order_total,
-        'payment_status'	=> $referral->payment_status,
-        'actions'			=> implode( " | ", $action_btns ),
-        'time'				=> date( $format, $referral->time ),
+        'id'                => $referral->id,
+        'affiliate'         => $affiliate_display_name,
+        'commission'        => $currency . $referral->commission,
+        'type'              => $referral->type,
+        'visit'             => '<a href="' . $visit . '">' . $referral->visit . '</a>',
+        'order_id'          => '<a href="' . get_edit_post_link( $referral->order_id ) . '">' . $referral->order_id . '</a>',
+        'products'          => $products,
+        'order_total'       => $currency . $referral->order_total,
+        'payment_status'    => $referral->payment_status,
+        'actions'           => implode( " | ", $action_btns ),
+        'time'              => date( $format, $referral->time ),
     ];
 }
 

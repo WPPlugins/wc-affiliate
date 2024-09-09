@@ -21,6 +21,12 @@ class Shortcode extends Base {
 
     public $plugin;
 
+    public $slug;
+
+    public $name;
+    
+    public $version;
+
     /**
      * Constructor function
      */

@@ -74,6 +74,7 @@ class Helper extends Base {
 			wp_cache_add( "wc_affiliate_{$_args['post_type']}", $posts, 'wc-affiliate', 3600 );
 		}
 
+		// Translators: %s is the post type (e.g., "post", "page").
 		$posts = $show_heading ? [ '' => sprintf( __( '- Choose a %s -', 'wc-affiliate' ), $_args['post_type'] ) ] + $posts : $posts;
 
 		return apply_filters( 'wc_affiliate_get_posts', $posts, $_args );
@@ -183,6 +184,7 @@ class Helper extends Base {
 	 * @since 1.0
 	 */
 	public static function pro_notice( $preview = '', $text = '', $show_note = true ) {
+		// Translators: %s is the URL to the WC Affiliate Pro upgrade page.
 		$text = $text != '' ? esc_html( $text ) : sprintf( __( 'This is a premium feature. Upgrade to <a href="%s" target="_blank">WC Affiliate Pro</a> to unlock this feature.', 'wc-affiliate' ), 'https://codexpert.io/wc-affiliate/?utm_campaign=upgrade-link' );
 		
 		$title = __( 'Admin Notice', 'wc-affiliate' );
@@ -821,17 +823,20 @@ class Helper extends Base {
 		}
 		
 		foreach ( $_referrals as $affiliate => $data ) {
-			$user = get_userdata( $affiliate );
-			$charts['afiliates'][] = [ 
-				$user->display_name,
-				isset( $_visits[ $affiliate ] ) ? $_visits[ $affiliate ] : '',
-				isset( $data['referral'] ) ? $data['referral'] : '',
-				[ 
-					'v' => isset( $data['earning'] ) ? $data['earning'] : '',
-					'f' => isset( $data['earning'] ) ? "{$curreny} {$data['earning']}" : ''
-				]
-			];
+		    $user = get_userdata( $affiliate );
+		    if ( is_a( $user, 'WP_User' ) ) {
+		        $charts['afiliates'][] = [ 
+		            $user->display_name,
+		            isset( $_visits[ $affiliate ] ) ? $_visits[ $affiliate ] : '',
+		            isset( $data['referral'] ) ? $data['referral'] : '',
+		            [ 
+		                'v' => isset( $data['earning'] ) ? $data['earning'] : '',
+		                'f' => isset( $data['earning'] ) ? "{$curreny} {$data['earning']}" : ''
+		            ]
+		        ];
+		    }
 		}
+
 
 		/**
 		 * Top landingpages table

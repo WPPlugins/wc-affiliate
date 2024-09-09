@@ -22,6 +22,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Admin extends Base {
 
 	public $plugin;
+	public $slug;
+	public $name;
+	public $version;
+	public $admin_url;
 
 	/**
 	 * Constructor function
@@ -168,6 +172,31 @@ class Admin extends Base {
 
 		if( ! get_option( 'wc-affiliate_survey' ) ){
 			update_option( 'wc-affiliate_survey', time() );
+		}
+
+		/**
+		 * Create new role 
+		 * 
+		 * Role Name : affiliate
+		 * 
+		 * Clone all capabilites of author & assign to affiliate.
+		 */
+
+		global $wp_roles;	   
+		
+		$author_role 	= $wp_roles->get_role('author');
+
+		if ( $author_role ) {
+			// Clone the 'Author' role capabilities
+			$new_role_name = 'affiliate'; 
+
+			// Check if the new role name doesn't already exist
+			if ( ! isset($wp_roles->roles[$new_role_name]) ) {
+				$capabilities = $author_role->capabilities;
+
+				// Add a new role based on the 'Author' role
+				add_role( $new_role_name, 'Affiliate', $capabilities );
+			}
 		}
 	}
 

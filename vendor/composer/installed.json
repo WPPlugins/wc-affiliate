@@ -7,18 +7,18 @@
             "source": {
                 "type": "git",
                 "url": "https://bitbucket.org/codexpertio/codexpert-plugin.git",
-                "reference": "44741326a802312d57b88b1b5d7bd04a80252ed8"
+                "reference": "fe4285503ecceb74468118ad71390aeea803e6b9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://bitbucket.org/codexpertio/codexpert-plugin/get/44741326a802312d57b88b1b5d7bd04a80252ed8.zip",
-                "reference": "44741326a802312d57b88b1b5d7bd04a80252ed8",
+                "url": "https://bitbucket.org/codexpertio/codexpert-plugin/get/fe4285503ecceb74468118ad71390aeea803e6b9.zip",
+                "reference": "fe4285503ecceb74468118ad71390aeea803e6b9",
                 "shasum": ""
             },
             "require": {
                 "php": ">=5.3.0"
             },
-            "time": "2023-08-05T11:34:07+00:00",
+            "time": "2023-10-17T05:55:37+00:00",
             "default-branch": true,
             "type": "library",
             "installation-source": "dist",
@@ -46,7 +46,7 @@
                 "plugin"
             ],
             "support": {
-                "source": "https://bitbucket.org/codexpertio/codexpert-plugin/src/44741326a802312d57b88b1b5d7bd04a80252ed8/?at=master"
+                "source": "https://bitbucket.org/codexpertio/codexpert-plugin/src/fe4285503ecceb74468118ad71390aeea803e6b9/?at=master"
             },
             "install-path": "../codexpert/plugin"
         },
@@ -110,18 +110,18 @@
             "source": {
                 "type": "git",
                 "url": "https://bitbucket.org/pluggableio/marketing.git",
-                "reference": "e4bad013de84f1ca6d99f5b0eacc8d9f8d77f89c"
+                "reference": "aea9b064c787bf4e8c0c874219e110027bfb2970"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://bitbucket.org/pluggableio/marketing/get/e4bad013de84f1ca6d99f5b0eacc8d9f8d77f89c.zip",
-                "reference": "e4bad013de84f1ca6d99f5b0eacc8d9f8d77f89c",
+                "url": "https://bitbucket.org/pluggableio/marketing/get/aea9b064c787bf4e8c0c874219e110027bfb2970.zip",
+                "reference": "aea9b064c787bf4e8c0c874219e110027bfb2970",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.2.0"
             },
-            "time": "2023-07-29T14:42:04+00:00",
+            "time": "2023-10-03T06:55:59+00:00",
             "default-branch": true,
             "type": "library",
             "installation-source": "dist",
@@ -149,7 +149,7 @@
                 "pluggable"
             ],
             "support": {
-                "source": "https://bitbucket.org/pluggableio/marketing/src/e4bad013de84f1ca6d99f5b0eacc8d9f8d77f89c/?at=master"
+                "source": "https://bitbucket.org/pluggableio/marketing/src/aea9b064c787bf4e8c0c874219e110027bfb2970/?at=master"
             },
             "install-path": "../pluggable/marketing"
         },

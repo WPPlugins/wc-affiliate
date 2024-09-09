@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.2.3.3
+ * Version: 2.3
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  *
@@ -42,6 +42,8 @@ final class Plugin {
 	
 	public static $_instance;
 
+	public $plugin;
+	
 	public function __construct() {
 		$this->include();
 		$this->define();
@@ -60,22 +62,22 @@ final class Plugin {
 	 * Define variables and constants
 	 */
 	public function define() {
-		// constants
-		define( 'WCAFFILIATE', __FILE__ );
-		define( 'WCAFFILIATE_DIR', dirname( WCAFFILIATE ) );
-		define( 'WOOLEMENTOR_ASSETS', plugins_url( 'assets', WCAFFILIATE ) );
-		define( 'WCAFFILIATE_DEBUG', apply_filters( 'wc-affiliate_debug', true ) );
+        // constants
+        define( 'WCAFFILIATE', __FILE__ );
+        define( 'WCAFFILIATE_DIR', dirname( WCAFFILIATE ) );
+        define( 'WOOLEMENTOR_ASSETS', plugins_url( 'assets', WCAFFILIATE ) );
+        define( 'WCAFFILIATE_DEBUG', apply_filters( 'wc-affiliate_debug', true ) );
 
-		// plugin data
-		$this->plugin				= get_plugin_data( WCAFFILIATE );
-		$this->plugin['basename']	= plugin_basename( WCAFFILIATE );
-		$this->plugin['file']		= WCAFFILIATE;
-		$this->plugin['server']		= apply_filters( 'wc-affiliate_server', 'https://codexpert.io/dashboard' );
-		$this->plugin['min_php']	= '5.6';
-		$this->plugin['min_wp']		= '4.0';
-		$this->plugin['doc_id']		= 11009;
-		$this->plugin['depends']	= [ 'woocommerce/woocommerce.php' => 'WooCommerce' ];
-	}
+        // plugin data
+        $this->plugin                = get_plugin_data( WCAFFILIATE );
+        $this->plugin['basename']    = plugin_basename( WCAFFILIATE );
+        $this->plugin['file']        = WCAFFILIATE;
+        $this->plugin['server']      = apply_filters( 'wc-affiliate_server', 'https://codexpert.io/dashboard' );
+        $this->plugin['min_php']     = '5.6';
+        $this->plugin['min_wp']      = '4.0';
+        $this->plugin['doc_id']      = 11009;
+        $this->plugin['depends']     = [ 'woocommerce/woocommerce.php' => 'WooCommerce' ];
+    }
 
 	/**
 	 * Hooks
@@ -234,6 +236,14 @@ final class Plugin {
 		$email->action( 'wc-affiliate-add_credit', 'add_credit_admin', 10, 2 );
 		$email->action( 'wc-affiliate-marked_paid', 'payout_processed' );
 		$email->filter( 'wc-affiliate-resend_varify_email', 'resend_varify_url', 10, 2 );
+
+		/**
+		 * Common hooks
+		 *
+		 * Executes on both the admin area and front area
+		 */
+		$common = new Common( $this->plugin );
+		$common->action('ajax_query_attachments_args', 'show_current_user_attachments');
 	}
 
 	/**

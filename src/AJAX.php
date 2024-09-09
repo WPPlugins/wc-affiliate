@@ -21,6 +21,12 @@ class AJAX extends Base {
 
 	public $plugin;
 
+	public $slug;
+
+	public $name;
+	
+	public $version;
+
 	/**
 	 * Constructor function
 	 */
@@ -89,7 +95,7 @@ class AJAX extends Base {
 			}
 		}
 
-		if( !is_user_logged_in() ) {
+		if( ! is_user_logged_in() ) {
 			if( email_exists( $email ) ) {
 				$response['email'] = __( 'Email already exists!', 'wc-affiliate' );
 				wp_send_json( $response );
@@ -116,6 +122,10 @@ class AJAX extends Base {
 
 				$user_id = wp_insert_user( $user_data );
 
+				$user = new \WP_User( $user_id );
+        		$user->remove_role('subscriber');
+        		$user->add_role('affiliate');
+
 				$credentials = array(
 					'user_login'    => $user_name,
 			        'user_password' => $password,
@@ -129,7 +139,7 @@ class AJAX extends Base {
 			$user_id = get_current_user_id();
 		}
 
-		if ( !Helper::get_option( 'wc_affiliate_basic', 'enable_email_validation' ) ) {
+		if ( ! Helper::get_option( 'wc_affiliate_basic', 'enable_email_validation' ) ) {
 			update_user_meta( $user_id, '_wc_affiliate_status', 'pending' );
 		}
 		
@@ -839,6 +849,10 @@ class AJAX extends Base {
 				);
 
 				$user_id = wp_insert_user( $user_data );
+
+				$user = new \WP_User( $user_id );
+        		$user->remove_role('subscriber');
+        		$user->add_role('affiliate');
 			}
 
 		}
@@ -1046,6 +1060,7 @@ class AJAX extends Base {
 		if ( $_POST['from'] == 'wc-affiliate' || $_POST['from'] == '' ) {
 			$inserted = $this->import_data_from_wcaffiliate( $_FILES );
 			$response['status']	= 1;
+			// Translators: %d is the number of rows inserted.
 			$response['message']= sprintf( __( '%d row inserted', 'wc-affiliate' ), $inserted );
 		}
 

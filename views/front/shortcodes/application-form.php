@@ -64,7 +64,7 @@ $enable_recaptcha 	= Helper::get_option( 'wc_affiliate_advanced', 'wc_affiliate_
 			<textarea id="promotion-method" name="promotion_method" rows="5" cols="30" required="required"></textarea>
 		</div>
 
-		<?php if( !is_user_logged_in() ): ?>
+		<?php if( ! is_user_logged_in() ): ?>
 
 		<div class="wf-application-form-panel-content" style="grid-area: password;">
 			<label for="password" class="wf-label"><?php _e( 'Password', 'wc-affiliate' ) ?><span class="wf-af-required">*</span></label>

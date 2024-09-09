@@ -69,8 +69,10 @@ unset( $_REQUEST['action2'] );
 ?>
 <div class="wrap wca-wrap">
 	<h2>
-		<?php _e( 'Payables', 'wc-affiliate' ) ?>
-		<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='payables' <?php echo $disabled; ?>><?php _e( 'Export Report', 'wc-affiliate' ) ?></button>
+		<?php esc_html_e( 'Payables', 'wc-affiliate' ); ?>
+		<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='payables' <?php echo $disabled; ?>>
+			<?php esc_html_e( 'Export Report', 'wc-affiliate' ); ?>
+		</button>
 	</h2>
 	<div class="wf-wrap">
 		<form method="GET">

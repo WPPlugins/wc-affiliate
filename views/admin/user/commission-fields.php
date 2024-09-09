@@ -8,16 +8,16 @@ $commission_type		= get_user_meta( $user->ID, 'commission_type', true );
 $commission_amount		= get_user_meta( $user->ID, 'commission_amount', true );
 ?>
 
-<h3 id="wf-title"><?php _e( 'Affiliate', 'wc-affiliate' ); ?></h3>
+<h3 id="wf-title"><?php esc_html_e( 'Affiliate', 'wc-affiliate' ); ?></h3>
 <table class="form-table">
     <tr id="_wc_affiliate_status-wrap">
-        <th><label for="_wc_affiliate_status"><?php _e( 'Affiliate Status', 'wc-affiliate' ); ?></label></th>
+        <th><label for="_wc_affiliate_status"><?php esc_html_e( 'Affiliate Status', 'wc-affiliate' ); ?></label></th>
         <td>
             <select name="_wc_affiliate_status" id="_wc_affiliate_status" class="regular-text">
-                <option value=""><?php _e( 'Affiliate Status', 'wc-affiliate' ); ?></option>
-                <option value="active" <?php selected( 'active', $_wc_affiliate_status ); ?>><?php _e( 'Active', 'wc-affiliate' ); ?></option>
-                <option value="pending" <?php selected( 'pending', $_wc_affiliate_status ); ?>><?php _e( 'Pending', 'wc-affiliate' ); ?></option>
-                <option value="rejected" <?php selected( 'rejected', $_wc_affiliate_status ); ?>><?php _e( 'Rejected', 'wc-affiliate' ); ?></option>
+                <option value=""><?php esc_html_e( 'Affiliate Status', 'wc-affiliate' ); ?></option>
+                <option value="active" <?php selected( 'active', $_wc_affiliate_status ); ?>><?php esc_html_e( 'Active', 'wc-affiliate' ); ?></option>
+                <option value="pending" <?php selected( 'pending', $_wc_affiliate_status ); ?>><?php esc_html_e( 'Pending', 'wc-affiliate' ); ?></option>
+                <option value="rejected" <?php selected( 'rejected', $_wc_affiliate_status ); ?>><?php esc_html_e( 'Rejected', 'wc-affiliate' ); ?></option>
             </select>
         </td>
     </tr>

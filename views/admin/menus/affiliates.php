@@ -63,6 +63,7 @@ foreach ( $affiliates as $affiliate ) {
 
 $_actions = [];
 foreach ( Helper::get_affiliate_statuses() as $key => $status ) {
+	// Translators: %s is the status (e.g., "Pending", "Completed").
 	$_actions[ $key ] = sprintf( __( 'Mark %s', 'wc-affiliate' ),  $status ); 
 }
 
@@ -103,7 +104,8 @@ unset( $_REQUEST['action2'] );
 	if( isset( $_GET['affiliate'] ) && ( $_user = get_userdata( (int)sanitize_text_field( $_GET['affiliate'] ) ) ) !== false ) :
 
 		echo '<h2>';
-		echo sprintf( __( 'Affiliate #%d: %s', 'wc-affiliate' ), $_user->ID, $_user->display_name );
+		// Translators: %1$d is the affiliate's user ID, %2$s is the affiliate's display name.
+		echo sprintf( __( 'Affiliate #%1$d: %2$s', 'wc-affiliate' ), $_user->ID, $_user->display_name );
 		echo ' <a href="' . esc_url( add_query_arg( 'page', 'affiliates', $admin_url ) ) . '" class="button wf-al-reports">' . __( 'All Affiliates', 'wc-affiliate' ) . '</a>';
 		echo '</h2>';
 

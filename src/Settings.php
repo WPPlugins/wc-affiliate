@@ -15,6 +15,12 @@ class Settings extends Base {
 
 	public $plugin;
 
+	public $slug;
+
+	public $name;
+	
+	public $version;
+
 	/**
 	 * Constructor function
 	 */
@@ -771,15 +777,6 @@ class Settings extends Base {
 					// 'color'		=> '#4c3f93',
 					'hide_form'	=> true,
 					'content'	=> Helper::get_template( 'export-import', 'views/admin/export-import' ),
-					'fields'    => [],
-				],
-				'wc_affiliate_help' => [
-					'id'        => 'wc_affiliate_help',
-					'label'     => __( 'Help', 'wc-affiliate' ),
-					'icon'      => 'dashicons-sos',
-					// 'color'		=> '#28c9ee',
-					'hide_form'	=> true,
-					'content'	=> Helper::get_template( 'help-tab', 'views/admin/help-tab' ),
 					'fields'    => [],
 				],
 			],

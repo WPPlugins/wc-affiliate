@@ -3,8 +3,8 @@ Contributors: codexpert, mukto90
 Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
 Tags: affiliate marketing, woocommerce affiliate, Affiliates, woocommerce, Affiliate Management
 Requires at least: 4.0
-Tested up to: 6.3
-Stable tag: 2.2.3.2
+Tested up to: 6.6
+Stable tag: 2.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -176,25 +176,32 @@ Please reach out to us https://help.codexpert.io/docs/wc-affiliate/?utm_campaign
 
 == Changelog ==
 
-= v2.2.3.3 - 2023-09-13 =
+= v2.3 — 2024-09-09 =
+* [fix] fixed critical error
+* [add] added escaping functions
+* [imp] corrected data type formats
+* [add] added comments for translators
+* [fix] tested WordPress v6.6 compatibility 
+
+= v2.2.3.3 — 2023-09-13 =
 * [imp] Notice removed
 
-= v2.2.3.2 - 2023-09-05 =
+= v2.2.3.2 — 2023-09-05 =
 * [imp] CSS and JS minified
 
-= v2.2.3 - 2023-09-05 =
+= v2.2.3 — 2023-09-05 =
 * [fix] PHP and WordPress version compatibility tested
 
-= v2.2.2 - 2023-02-27 =
+= v2.2.2 — 2023-02-27 =
 * [fix] Install time added
 
-= v2.2.2 - 2022-09-04 =
+= v2.2.2 — 2022-09-04 =
 * [fix] Bug fixes
 
-= v2.2.1 - 2022-03-16 =
+= v2.2.1 — 2022-03-16 =
 * [fix] Bug fixed regarding templates
 
-= v2.2.0 - 2022-01-06 =
+= v2.2.0 — 2022-01-06 =
 * [imp] Affiliate dashboard redesigned
 * [fix] Stripe connect issue
 * [fix] Commission calculation
@@ -202,13 +209,13 @@ Please reach out to us https://help.codexpert.io/docs/wc-affiliate/?utm_campaign
 * [add] Email Verification
 * [add] Migration tool
 
-= v2.1.0 - 2021-08-01 =
+= v2.1.0 — 2021-08-01 =
 * [fix] Generating shortlinks of external URLs is disabled
 
-= v2.0.1 - 2021-06-27 =
+= v2.0.1 — 2021-06-27 =
 * [fix] Version bumped due a compatibility issue. No changes made in the plugin.
 
-= v2.0.0 - 2021-06-22 =
+= v2.0.0 — 2021-06-22 =
 * [fix] Initial release
 
 == Upgrade Notice ==

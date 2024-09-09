@@ -10,10 +10,10 @@ $email 			= $user->user_email;
 $city 			= get_user_meta( $user_id, '_wc_affiliate_city', true );
 $state 			= get_user_meta( $user_id, '_wc_affiliate_state', true );
 $_country 		= get_user_meta( $user_id, '_wc_affiliate_country', true );
+$avatar 		= get_user_meta( $user_id, '_wc_affiliate_avatar', true );
 $_payout_method = get_user_meta( $user_id, '_wc_affiliate_payout_method', true );
 $payout_methods = Helper::get_option( 'wc_affiliate_payout', 'enable_payout_methods', ['manual' ]);
 $mannual_payment= get_user_meta( $user_id, '_wc_affiliate_mannual_payment', true );
-// wc_affiliate_pri($stripe_client_id);
 
 $countries	= class_exists( 'WC_Countries' ) ? ( new \WC_Countries )->get_countries() : [];
 ?>
@@ -23,13 +23,13 @@ $countries	= class_exists( 'WC_Countries' ) ? ( new \WC_Countries )->get_countri
 	</div>
 </div>
 
-<form action="" id="wf-user-settings">
+<form action="" id="wf-user-settings" >
 	<div class="wf-setting-panel">
 		<input type="hidden" name="action" value="wf-update-user">
 		<input type="hidden" name="_nonce" value="<?php echo wp_create_nonce(); ?>">
 		<div class="wf-setting-panel-content wca-avatar">
 			<div class="wf-setting-avatar wf-text-center" id="wf-setting-avatar-area">
-			    <input type="hidden" name="image_url" id="image_url" class="regular-text" value="">
+			    <input type="hidden" name="image_url" id="image_url" class="regular-text" value="<?php echo esc_url( $avatar ); ?>">
 			    <div id="wf-avatar">
 			    	<img src="<?php echo get_avatar_url( get_current_user_id() ); ?>" alt="">
 			    	<button type="button" name="upload-btn" id="wf-upload-btn"><i class="fas fa-pen"></i></button>

@@ -22,6 +22,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Wizard extends Base {
 
 	public $plugin;
+	public $slug;
+	public $name;
+	public $version;
+	public $admin_url;
 
 	/**
 	 * Constructor function

@@ -6,6 +6,11 @@
 		<h4><?php echo esc_html( wp_get_current_user()->display_name ); ?></h4>
 	</div>
 	<div class="wf-dashboard-profile-desc">
-		<p><?php printf( __( 'Affiliate ID #%d', 'wc-affiliate' ), get_current_user_id() ); ?></p>
+		<p>
+			<?php
+			// Translators: %d is the affiliate's user ID.
+			printf( __( 'Affiliate ID #%d', 'wc-affiliate' ), get_current_user_id() );
+			?>
+		</p>
 	</div>
 </div>
