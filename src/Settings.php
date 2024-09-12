@@ -14,11 +14,8 @@ use Codexpert\Plugin\Table;
 class Settings extends Base {
 
 	public $plugin;
-
 	public $slug;
-
 	public $name;
-	
 	public $version;
 
 	/**
@@ -299,6 +296,7 @@ class Settings extends Base {
 							'type'      => 'text',
 							'required'	=> true,								    
 							'default'	=> 'ref',
+							// Translators: %s is an example of the key to be used in the affiliate URL.
 							'desc'		=> sprintf( __( 'Key to be used in the affiliate URL. Example: %s', 'wc-affiliate' ), add_query_arg( '<strong>ref</strong>', 1, trailingslashit( get_home_url() ) ) )
 						],
 						'token_type' 	=> [
@@ -396,6 +394,7 @@ class Settings extends Base {
 							'label'     => __( 'Minimum Payout Amount', 'wc-affiliate' ),
 							'type'      => 'number',
 							'default' 	=> '50',
+							// Translators: %s is the currency.
 							'desc'		=> sprintf( __( 'How much %s should an affiliate have to be able to request for payout?', 'wc-affiliate' ), $currency )
 						],
 						'enable_payout_methods' => [
@@ -407,6 +406,7 @@ class Settings extends Base {
 							],
 							'default'   => [ 'manual' ],
 							'multiple'  => true,
+							// Translators: %s is an HTML link to the WC Affiliate Pro page.
 							'desc'  	=> Helper::has_pro() ? '' : sprintf( __( 'More payout methods in %s', 'wc-affiliate' ), '<a href="https://codexpert.io/wc-affiliate/" target="_blank">WC Affiliate Pro</a>' ),
 						],
 					]
@@ -653,7 +653,8 @@ class Settings extends Base {
 											'label'     => __( 'Message', 'wc-affiliate' ),
 											'type'      => 'wysiwyg',
 											'rows'      => 4,
-											'required'	=> true,							    
+											'required'	=> true,
+											// Translators: %s is a placeholder for the payout amount.
 											'default'	=> sprintf( __( 'We received your payout request for %s and processed the payment. You will receive it shortly.', 'wc-affiliate' ), '%%amount%%' )
 										],
 									]

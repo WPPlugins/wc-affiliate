@@ -102,6 +102,7 @@ unset( $_REQUEST['action2'] );
 		if ( $_GET['transaction'] == 'new' ) {
 			_e( 'New transaction', 'wc-affiliate' );
 		}else{
+			// Translators: %d is the transaction ID number.
 			echo sprintf( __( 'Transaction #%d:', 'wc-affiliate' ), sanitize_text_field( $_GET['transaction'] ) );
 		}
 		echo '</h2>';
