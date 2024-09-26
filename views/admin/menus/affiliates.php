@@ -115,10 +115,10 @@ unset( $_REQUEST['action2'] );
 		do_action( 'wc-affiliate-new-affiliate' );
 	else:
 		echo '<h2>';
-		_e( 'Affiliates', 'wc-affiliate' );
+		esc_html_e( 'Affiliates', 'wc-affiliate' );
 		$new_affiliate_url = add_query_arg( [ 'page' => 'affiliates', 'action' => 'add-new-affiliate' ], $admin_url );
 	?>
-	<a class="button" href="<?php echo esc_url( $new_affiliate_url ); ?>"><?php _e( 'Add New', 'wc-affiliate' ) ?></a>
+	<a class="button" href="<?php echo esc_url( $new_affiliate_url ); ?>"><?php esc_html_e( 'Add New', 'wc-affiliate' ) ?></a>
 	<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='affiliates' <?php echo $disabled; ?>><?php _e( 'Export Report', 'wc-affiliate' ) ?></button>
 	</h2>
 	<div class="wf-wrap">

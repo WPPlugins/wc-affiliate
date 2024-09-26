@@ -343,7 +343,7 @@ class Front extends Base {
 
 		?>
 			<tr>
-				<th><?php _e( 'Pay with credit', 'wc-affiliate' ) ?></th>
+				<th><?php esc_html_e( 'Pay with credit', 'wc-affiliate' ); ?></th>
 				<td>
 					<input type="checkbox" name="pay_with_credit" id="pay_with_credit" <?php echo $checked ?>>
 					<span><?php echo sprintf( __( 'You have total %s%s. You can pay %s%s from your credits', 'wc-affiliate' ), $curreny, '<strong>'.$unpaid_amount.'</strong>', $curreny, '<strong>'.$eligible['amount'].'</strong>' ) ?></span>

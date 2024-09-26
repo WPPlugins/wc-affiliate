@@ -518,7 +518,9 @@ class Settings extends Base {
 											'type'      => 'wysiwyg',
 											'rows'      => 4,
 											'required'	=> true,
-											'default'	=> sprintf( __( 'Hi %s, Your %s affiliate application was received. We\'ll review it and get back to you soon!', 'wc-affiliate' ), '%%first_name%%', get_bloginfo('url') ),
+											'default'	=> sprintf( 
+												// Translators: %s is the first name of the user, the second %s is the site URL.
+												__( 'Hi %s, Your %s affiliate application was received. We\'ll review it and get back to you soon!', 'wc-affiliate' ), '%%first_name%%', get_bloginfo('url') ),
 										],
 										'account_approved_divider' => [
 											'id'		=> 'account_approved_divider',
@@ -545,7 +547,9 @@ class Settings extends Base {
 											'type'      => 'wysiwyg',
 											'rows'      => 4,
 											'required'	=> true,							    
-											'default'	=> sprintf( __( 'Hi %s, Your affiliate application was approved. %s', 'wc-affiliate' ), '%%first_name%%', '%%message%%' )
+											'default'	=> sprintf( 
+												// Translators: %s is the first name of the user. The second %s is a message about the approval.
+												__( 'Hi %s, Your affiliate application was approved. %s', 'wc-affiliate' ), '%%first_name%%', '%%message%%' ),
 										],			
 										'account_reject_divider' => [
 											'id'		=> 'account_reject_divider',

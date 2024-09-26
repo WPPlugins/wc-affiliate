@@ -1,5 +1,7 @@
 <?php
+
 use Codexpert\WC_Affiliate\Helper;
+
 $from		= isset( $_GET['from'] ) && $_GET['from'] != '' ? sanitize_text_field( $_GET['from'] ) : date( 'F d, Y', current_time( 'timestamp' ) - Helper::date_range_diff() );
 $to			= isset( $_GET['to'] ) && $_GET['to'] != '' ? sanitize_text_field( $_GET['to'] ) : date( 'F d, Y', current_time( 'timestamp' ) );
 $affiliate 	= isset( $_GET['affiliate'] ) ? (int)sanitize_text_field( $_GET['affiliate'] ) : '';
@@ -66,6 +68,7 @@ $format = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 //wc_affiliate_get_referral_statuses
 $_actions 		= [];
 foreach ( $statuses as $key => $status ) {
+	// Translators: %s is the status name that will be marked.
 	$_actions[ $key ] = sprintf( __( 'Mark %s', 'wc-affiliate' ),  $status );
 }
 $_actions[ 'delete' ] 	= __( 'Delete', 'wc-affiliate' );
@@ -115,7 +118,6 @@ foreach ( $referrals as $referral ) {
     ];
 }
 
-
 /**
  * Config
  */
@@ -151,10 +153,14 @@ unset( $_REQUEST['action'] );
 unset( $_REQUEST['per_page'] );
 unset( $_REQUEST['action2'] );
 ?>
+
 <div class="wrap wca-wrap">
 	<h2>
-		<?php _e( 'Referrals', 'wc-affiliate' ) ?>
-		<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='referrals' <?php echo $disabled; ?>><?php _e( 'Export Report', 'wc-affiliate' ) ?></button>
+		<?php esc_html_e( 'Referrals', 'wc-affiliate' ); ?>
+		<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo esc_attr( serialize( $_REQUEST ) ); ?>' data-headings='<?php echo esc_attr( serialize( $_config ) ); ?>' data-name='referrals' <?php echo esc_attr( $disabled ); ?>>
+			<?php esc_html_e( 'Export Report', 'wc-affiliate' ); ?>
+		</button>
+
 	</h2>
 	<div class="wf-wrap">
 		<form method="GET">
