@@ -285,7 +285,7 @@ class Admin extends Base {
 			$footer_links[] = "<a href='{$link['url']}' target='{$link['target']}'>{$link['label']}{$_has_icon}</a>";
 		}
 
-		echo '<p class="community-events-footer">' . implode( ' | ', $footer_links ) . '</p>';
+		echo '<p class="community-events-footer">' . esc_html( implode( ' | ', $footer_links ) ) . '</p>';
 	}
 
 	public function add_menu() {
@@ -735,7 +735,7 @@ class Admin extends Base {
 			<?php if( $config['id'] != 'visit' ): ?>
 				<?php if( $config['id'] != 'affiliate' ): ?>
 					<select name="affiliate" class="wc-affiliate-chosen">
-						<option value=""><?php _e( 'All Affiliates', 'wc-affiliate' ) ?></option>
+						<option value=""><?php esc_html_e( 'All Affiliates', 'wc-affiliate' ); ?></option>
 						<?php 
 						$users = Helper::get_affiliate_users();
 						foreach ( $users as $user_id ) {
@@ -761,13 +761,13 @@ class Admin extends Base {
 			<input class="datepicker" type="text" name="from" value="<?php echo esc_attr( $from ) ?>">
 			<input class="datepicker" type="text" name="to" value="<?php echo esc_attr( $to ) ?>">
 			<?php if( $config['id'] == 'transaction' ): ?>		
-				<input type="text" name="txn" value="<?php echo esc_attr( $txn_id ); ?>" placeholder="<?php _e( 'Transaction ID', 'wc-affiliate' ) ?>">
+				<input type="text" name="txn" value="<?php echo esc_attr( $txn_id ); ?>" placeholder="<?php esc_attr_e( 'Transaction ID', 'wc-affiliate' ); ?>">
 			<?php endif; ?>
 			<?php if( $config['id'] == 'referral' ): ?>	
-				<input class="" type="text" name="product" value="<?php echo esc_attr( $product ) ?>" placeholder="<?php _e( 'Product', 'wc-affiliate' ) ?>">
+				<input class="" type="text" name="product" value="<?php echo esc_attr( $product ); ?>" placeholder="<?php esc_attr_e( 'Product', 'wc-affiliate' ); ?>">
 			<?php endif; ?>
-			<input class="" type="number" name="per_page" value="<?php echo esc_attr( $per_page ) ?>" placeholder="<?php _e( 'Per Page', 'wc-affiliate' ) ?>">
-			<input type="submit" value="<?php _e( 'Filter', 'wc-affiliate' ); ?>" class="button button-submit wf-button">
+			<input class="" type="number" name="per_page" value="<?php echo esc_attr( $per_page ); ?>" placeholder="<?php esc_attr_e( 'Per Page', 'wc-affiliate' ); ?>">
+			<input type="submit" value="<?php esc_attr_e( 'Filter', 'wc-affiliate' ); ?>" class="button button-submit wf-button">
 		</div>
 		<?php
 	}
