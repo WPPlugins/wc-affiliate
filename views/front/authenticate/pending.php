@@ -1,3 +1,3 @@
 <p class="wf-notice warning">
-	<?php _e( 'Your account is pending.', 'wc-affiliate' ) ?>
+	<?php esc_html_e( 'Your account is pending.', 'wc-affiliate' ); ?>
 </p>

@@ -749,10 +749,10 @@ class Admin extends Base {
 				?>
 				<select name="status">
 					<?php 
-					echo '<option value="">'. __( 'All', 'wc-affiliate' ) .'</option>';
+					echo '<option value="">'. esc_html__( 'All', 'wc-affiliate' ) .'</option>';
 					foreach ( $statuses as $status_key => $status_name ) {
 						$status = isset( $_GET['status'] ) ? sanitize_text_field( $_GET['status'] ) : '';
-						echo '<option value="'. esc_attr( $status_key ) .'" '. selected( $status_key, $status, false ).'>' . esc_attr( $status_name ) .'</option>';
+						echo '<option value="' . esc_attr( $status_key ) . '" ' . selected( $status_key, $status, false ) . '>' . esc_html( $status_name ) . '</option>';
 					}
 					?>
 				</select>
@@ -901,18 +901,21 @@ class Admin extends Base {
 			<div class="notice notice-success cx-notice cx-shadow is-dismissible cx-promo cx-promo-<?php echo $banners[ $rand_img ]['type']; ?>">
 
 				<?php if( 'image' == $banners[ $rand_img ]['type'] ) : ?>
-				<a href="<?php echo add_query_arg( [ 'utm_campaign' => $rand_img ], $banners[ $rand_img ]['url'] ); ?>" target="_blank">
+				<a href="<?php echo esc_url( add_query_arg( [ 'utm_campaign' => $rand_img ], $banners[ $rand_img ]['url'] ) ); ?>" target="_blank">
 					<img id="<?php echo "promo-{$rand_img}"?>" src="<?php echo $banners[ $rand_img ]['image']; ?>">
 				</a>
 				<?php endif; ?>
 
 				<?php if( 'text' == $banners[ $rand_img ]['type'] ) : ?>
-				<a href="<?php echo add_query_arg( [ 'utm_campaign' => $rand_img ], $banners[ $rand_img ]['url'] ); ?>" target="_blank">
+				<a href="<?php echo esc_url( add_query_arg( [ 'utm_campaign' => $rand_img ], $banners[ $rand_img ]['url'] ) ); ?>" target="_blank">
 					<?php echo $banners[ $rand_img ]['text']; ?>
 				</a>
 				<?php endif; ?>
 
-				<a href="<?php echo add_query_arg( $query_args, '' ); ?>" class="notice-dismiss"><span class="screen-reader-text"></span></a>
+				<a href="<?php echo esc_url( add_query_arg( $query_args, '' ) ); ?>" class="notice-dismiss">
+					<span class="screen-reader-text"></span>
+				</a>
+
 			</div>
 			<?php
 		}

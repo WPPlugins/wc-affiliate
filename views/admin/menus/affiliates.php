@@ -106,7 +106,7 @@ unset( $_REQUEST['action2'] );
 		echo '<h2>';
 		// Translators: %1$d is the affiliate's user ID, %2$s is the affiliate's display name.
 		echo sprintf( __( 'Affiliate #%1$d: %2$s', 'wc-affiliate' ), $_user->ID, $_user->display_name );
-		echo ' <a href="' . esc_url( add_query_arg( 'page', 'affiliates', $admin_url ) ) . '" class="button wf-al-reports">' . __( 'All Affiliates', 'wc-affiliate' ) . '</a>';
+		echo ' <a href="' . esc_url( add_query_arg( 'page', 'affiliates', $admin_url ) ) . '" class="button wf-al-reports">' . esc_html__( 'All Affiliates', 'wc-affiliate' ) . '</a>';
 		echo '</h2>';
 
 		do_action( 'wc-affiliate-review-user' );
@@ -119,7 +119,7 @@ unset( $_REQUEST['action2'] );
 		$new_affiliate_url = add_query_arg( [ 'page' => 'affiliates', 'action' => 'add-new-affiliate' ], $admin_url );
 	?>
 	<a class="button" href="<?php echo esc_url( $new_affiliate_url ); ?>"><?php esc_html_e( 'Add New', 'wc-affiliate' ) ?></a>
-	<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='affiliates' <?php echo $disabled; ?>><?php _e( 'Export Report', 'wc-affiliate' ) ?></button>
+	<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='affiliates' <?php echo esc_attr( $disabled ); ?>><?php esc_html_e( 'Export Report', 'wc-affiliate' ); ?></button>
 	</h2>
 	<div class="wf-wrap">
 		<form method="GET">

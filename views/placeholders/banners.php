@@ -25,7 +25,7 @@ $content = Helper::pro_preview_html( $title , $description , $redirect_url , $pl
 <div class="wl-banner-builder-preview">
 	<div class='wf-banner-preview-header woffiliate-section-preview'>
 		<span class="dashicons dashicons-cover-image"></span> <span class="wf-heading-text"><?php _e( 'Banners', 'wc-affiliate' ) ?></span>
-		<a href='#'  class='button button-primary wf-feature-unlock-btn'><span class='dashicons dashicons-lock'></span> <?php _e( 'Unlock Feature', 'wc-affiliate' ) ?></a>
+		<a href='https://codexpert.io/wc-affiliate/pricing/'  class='button button-primary wf-feature-unlock-btn'><span class='dashicons dashicons-lock'></span> <?php _e( 'Unlock Feature', 'wc-affiliate' ) ?></a>
 	</div>
 	<?php echo $content; ?>
 </div>

@@ -575,8 +575,9 @@ class Settings extends Base {
 											'label'     => __( 'Message', 'wc-affiliate' ),
 											'type'      => 'wysiwyg',
 											'rows'      => 4,
-											'required'	=> true,							    
-											'default'	=> sprintf( __( 'Hi %s, We\'re sorry to let you know that, your affiliate application was rejected. %s', 'wc-affiliate' ), '%%first_name%%', '%%message%%' )
+											'required'	=> true,
+											// Translators: %1$s is the recipient's first name, %2$s is the custom message.
+											'default'   => sprintf( __( 'Hi %1$s, We\'re sorry to let you know that, your affiliate application was rejected. %2$s', 'wc-affiliate' ), '%%first_name%%', '%%message%%' )							    
 										],
 										'request_payout_divider' => [
 											'id'		=> 'request_payout_divider',
