@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.3.5
+ * Version: 2.3.6
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  *
@@ -138,6 +138,7 @@ final class Plugin {
 			$settings = new Settings( $this->plugin );
 			$settings->action( 'plugins_loaded', 'init_menu' );
 			$settings->action( 'admin_bar_menu', 'add_admin_bar', 70 );
+			$settings->action( 'admin_init', 'redirect_get_pro' );
 
 			// Product related classes
 			$widget			= new Widget( $this->plugin );

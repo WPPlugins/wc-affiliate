@@ -4,7 +4,7 @@
 	padding: 0px !important;
 }
 .cx-navs-wrapper {
-	background-color: #FCFCFF !important;
+	background-color: #fcfcff !important;
 }
 .wrap > .cx-heading {
 	box-shadow: none !important;
@@ -13,7 +13,7 @@
 	box-shadow: none !important;
 }
 .cx-subheading span {
-	color: #438FFE;
+	color: #438ffe;
 	padding-right: 5px;
 }
 .cx-tab-left .cx-navs-wrapper {
@@ -23,24 +23,24 @@
 	/*gap: 40px;*/
 }
 .cx-nav-tab.cx-active-tab a {
-	color: #438FFE !important;
-	border-bottom: 2px solid #438FFE;
+	color: #438ffe !important;
+	border-bottom: 2px solid #438ffe;
 }
 .cx-navs-wrapper ul li a {
 	padding: 20px 20px !important;
 	border-bottom: 2px solid transparent;
 }
 .cx-navs-wrapper ul li {
-	transition: .4s;
+	transition: 0.4s;
 }
 .cx-navs-wrapper ul li:hover {
-	background-color: #F8F8FF !important;
+	background-color: #f8f8ff !important;
 }
 .cx-navs-wrapper ul li.cx-active-tab:hover {
 	background-color: #fff !important;
 }
 .cx-navs-wrapper ul li a span.dashicons {
-	color: #438FFE;
+	color: #438ffe;
 	padding-right: 10px;
 }
 .cx-nav-tab.cx-active-tab {
@@ -54,7 +54,7 @@
 }
 /*setting tab*/
 
- /*===================================  Admin  ================================*/
+/*===================================  Admin  ================================*/
 .flex-wrap {
 	display: flex;
 	flex-wrap: wrap;
@@ -114,7 +114,7 @@
 	padding: 10px 30px;
 	font-size: 12px;
 	border-radius: 4px;
-	transition: .4s;
+	transition: 0.4s;
 	border: 1px solid #4b91ff;
 }
 .wf-button:hover {
@@ -125,7 +125,7 @@
 .button.wf-button {
 	background-color: #438ffe;
 	border-color: #438ffe;
-	transition: .4s;
+	transition: 0.4s;
 	color: #fff;
 }
 .button.wf-button:hover {
@@ -147,7 +147,7 @@
 	clear: both;
 	overflow: hidden;
 }
-.wf-report:nth-child(3n+1) {
+.wf-report:nth-child(3n + 1) {
 	margin-left: 0;
 }
 .wf-report {
@@ -158,29 +158,34 @@
 .postbox.wf-report {
 	position: relative;
 	min-width: 255px;
+	min-height: 270px;
 	border: none;
 	/* box-shadow: 5px 3px 3px 6px rgb(0 0 0 / 10%); */
 	background: #fff;
 	border-radius: 7px;
 }
-.wf-reports h2.hndle {
+.wf-reports div.hndle {
 	font-size: 14px;
+	font-weight: 600;
 	line-height: 1.4;
 	color: #160e4d;
-	padding: 0 20px;
+	padding: 10px 20px 0px 10px;
 }
-.wf-wrap h2 {
+.wf-wrap .ui-sortable-handle {
 	display: flex;
-	justify-content: ;
+	/* justify-content: ; */
 	align-items: center;
 	margin-left: 10px;
 	margin-bottom: 5px;
 }
-.wf-wrap h2 .button.wf-al-reports {
+.wf-wrap .ui-sortable-handle .button.wf-al-reports {
 	margin-left: 10px;
 	background-color: #5447c8;
 	border-color: #5447c8;
 	color: #fff;
+}
+.row-actions .get-pro a {
+	color: #ff0000;
 }
 .woocommerce_options_panel .wf-commission,
 .woocommerce_options_panel .wf-affiliate_commission {
@@ -205,7 +210,7 @@
 	width: 100%;
 	border-bottom: 1px solid #eee;
 }
-.woocommerce_options_panel p.form-field.discount_amount_field ,
+.woocommerce_options_panel p.form-field.discount_amount_field,
 .woocommerce_options_panel p.form-field.discount_type_field {
 	width: 26%;
 	float: left;
@@ -240,14 +245,15 @@
 .wf-variation-discount-panel {
 	padding-right: 5px;
 }
-.woocommerce_variable_attributes .wf-variation-checkbox p{
+.woocommerce_variable_attributes .wf-variation-checkbox p {
 	padding-right: 15px;
 }
 .wf-wrap form .wf-admin-data-filter {
 	margin-top: -1px;
 	float: left;
 }
-.wf-admin-panel-date-filter select, .wf-admin-panel-date-filter input {
+.wf-admin-panel-date-filter select,
+.wf-admin-panel-date-filter input {
 	margin-right: 5px;
 }
 .wf-wrap form .tablenav {
@@ -255,7 +261,7 @@
 }
 .wf-wrap form .subsubsub {
 	width: 100%;
- }
+}
 .wf-admin-data-filter .chosen-container-single .chosen-single {
 	padding-top: 2px;
 	height: 48px;
@@ -267,12 +273,40 @@
 .wf-admin-data-filter .chosen-container-single .chosen-single div {
 	top: 4px;
 }
-.wc-affiliate-export-report{
+.wc-affiliate-export-report {
 	width: 100%;
 	text-align: right;
 	margin-bottom: 10px;
 }
-.wf-transaction-summary-panel .wc-affiliate-export-report button{
+.wf-summary-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+}
+.wf-summary-title {
+	font-size: 22px;
+	margin-bottom: 20px;
+}
+.wf-summary-button {
+	background-color: #005082;
+	color: #ffffff;
+	border: none;
+	font-size: 15px;
+	padding: 12px 15px;
+	font-weight: 500;
+	margin: 0 5px;
+	border-radius: 5px;
+	text-decoration: none;
+	transition: background-color 0.3s;
+}
+.wf-summary-button:hover,
+.wf-summary-button:focus {
+	background-color: #00a8cc;
+	color: #ffffff;
+	outline: none;
+}
+.wf-transaction-summary-panel .wc-affiliate-export-report button {
 	margin-top: 30px;
 }
 #wf-payables-count-badge {
@@ -292,7 +326,7 @@
 	z-index: 26;
 }
 
- /*Transactions Summary*/
+/*Transactions Summary*/
 
 #wf-dashboard-panel {
 	display: inline-suspend;
@@ -355,8 +389,10 @@
 	padding-top: 20px;
 	text-align: right;
 }
-.wf-dashboard-panel-head-right form {}
-.wf-dashboard-navigation {}
+.wf-dashboard-panel-head-right form {
+}
+.wf-dashboard-navigation {
+}
 .wf-dashboard-navigation ul {
 	padding: 0;
 }
@@ -382,13 +418,16 @@
 .wf-dashboard-profile {
 	text-align: center;
 }
-.wf-dashboard-profile {}
-.wf-dashboard-profile-image {}
+.wf-dashboard-profile {
+}
+.wf-dashboard-profile-image {
+}
 .wf-dashboard-profile-image img {
 	width: 90px;
 	border-radius: 50% !important;
 }
-.wf-dashboard-profile-name {}
+.wf-dashboard-profile-name {
+}
 .wf-dashboard-profile-name h4 {
 	margin: 0 !important;
 	font-weight: 500;
@@ -471,12 +510,14 @@
 	display: inline-suspend;
 	width: 100%;
 }
-.wf-dashboard-chart-content {}
+.wf-dashboard-chart-content {
+}
 .wf-dashboard-chart-content h4 {
 	margin-bottom: 5px !important;
 	font-size: 12px !important;
 }
-.wf-transaction-summary-panel-right {}
+.wf-transaction-summary-panel-right {
+}
 .wf-transaction-summary-panel-right h4 {
 	margin-top: 0;
 	margin-bottom: 0px;
@@ -492,7 +533,7 @@
 	color: #fff;
 	border: 1px solid #d30c5c;
 	border-radius: 4px;
-	transition: .4s;
+	transition: 0.4s;
 	cursor: pointer;
 }
 #wf-mass-payment:hover {
@@ -510,13 +551,14 @@
 	width: 100%;
 	overflow: hidden;
 }
- /*Transactions Summary*/
- /*wc-affiliate-user-review-table*/
+/*Transactions Summary*/
+/*wc-affiliate-user-review-table*/
 .wc-affiliate-user-review-table {
 	font-size: 14px;
 	width: 60%;
 }
-.wc-affiliate-user-review-table tr{}
+.wc-affiliate-user-review-table tr {
+}
 .wc-affiliate-user-review-table tr td {
 	padding: 5px 5px;
 }
@@ -533,19 +575,19 @@ tr.wc-affiliate-user-review-actions td {
 	gap: 10px;
 }
 #wf-affiliate-message {
-    width: 100%;
-    max-width: 400px;
-    height: 120px;
+	width: 100%;
+	max-width: 400px;
+	height: 120px;
 }
 .button.button-danger {
-    background-color: #e62a2a;
-    color: #fff;
-    border-color: #e62a2a;
+	background-color: #e62a2a;
+	color: #fff;
+	border-color: #e62a2a;
 }
 .button.button-danger:hover {
-    background-color: #c71a1a;
-    color: #fff;
-    border-color: #c71a1a;
+	background-color: #c71a1a;
+	color: #fff;
+	border-color: #c71a1a;
 }
 #wf-register-affiliate-form {
 	background-color: #fff;
@@ -566,10 +608,14 @@ tr.wc-affiliate-user-review-actions td {
 .wf-register-user-type-btn.button:hover {
 	outline: none;
 }
-#wf-register-affiliate-form {}
-#wf-register-affiliate-form table {}
-#wf-register-affiliate-form table tr {}
-#wf-register-affiliate-form table tr th {}
+#wf-register-affiliate-form {
+}
+#wf-register-affiliate-form table {
+}
+#wf-register-affiliate-form table tr {
+}
+#wf-register-affiliate-form table tr th {
+}
 #wf-register-affiliate-form table tr th label {
 	color: #1d2327;
 	font-size: 14px;
@@ -587,7 +633,11 @@ tr.wc-affiliate-user-review-actions td {
 	background-color: #f9f9f9;
 	border: 1px solid #ecebeb;
 }
-#wf-register-affiliate-form table tr td .chosen-container.chosen-container-single {
+#wf-register-affiliate-form
+	table
+	tr
+	td
+	.chosen-container.chosen-container-single {
 	width: 100% !important;
 }
 #wf-register-affiliate-form table tr td .chosen-single {
@@ -611,8 +661,9 @@ tr.wc-affiliate-user-review-actions td {
 	border-color: #438ffe;
 }
 
- /*wc-affiliate-user-review-table*/
-.payment-form-area{}
+/*wc-affiliate-user-review-table*/
+.payment-form-area {
+}
 .payment-form-area .wf-tr-form-row {
 	margin: 15px auto;
 	display: flex;
@@ -621,7 +672,8 @@ tr.wc-affiliate-user-review-actions td {
 	width: 125px;
 	font-size: 14px;
 }
-#wf-transaction-form .wf-tr-form-row span {}
+#wf-transaction-form .wf-tr-form-row span {
+}
 #wf-transaction-notice {
 	color: #155724;
 	background-color: #d4edda;
@@ -652,7 +704,7 @@ tr.wc-affiliate-user-review-actions td {
 .wf-admin-data-filter .button.button-submit.wf-button {
 	padding: 10px 40px;
 }
-.wf-admin-data-filter input[name='per_page'] {
+.wf-admin-data-filter input[name="per_page"] {
 	width: 110px;
 }
 .wc-affiliate-user-review-actions #wf-transaction-notice {
@@ -660,22 +712,29 @@ tr.wc-affiliate-user-review-actions td {
 	padding: 10px 0;
 	margin-bottom: 0;
 }
-.wf-wrap {}
+.wf-wrap {
+}
 .wf-wrap table {
 	border-color: transparent;
 }
-.wf-wrap table thead {}
-.wf-wrap table thead tr {}
+.wf-wrap table thead {
+}
+.wf-wrap table thead tr {
+}
 .wf-wrap table thead tr th {
 	border-color: transparent;
 }
 .wf-wrap table thead tr td {
 	border-color: transparent;
 }
-.wf-wrap table tbody {}
-.wf-wrap table tbody tr {}
-.wf-wrap table tbody tr td {}
-.wf-wrap table tfoot tr {}
+.wf-wrap table tbody {
+}
+.wf-wrap table tbody tr {
+}
+.wf-wrap table tbody tr td {
+}
+.wf-wrap table tfoot tr {
+}
 .wf-wrap table tfoot tr th {
 	border-color: transparent;
 }
@@ -706,7 +765,7 @@ tr.wc-affiliate-user-review-actions td {
 }
 
 /*popup alert styling start*/
-.wf-alert-container{
+.wf-alert-container {
 	position: relative;
 }
 #wf-alert-overlay {
@@ -732,7 +791,7 @@ tr.wc-affiliate-user-review-actions td {
 	animation-duration: 1s;
 	color: ;
 }
-#wf-alert-popup.danger{
+#wf-alert-popup.danger {
 	background: #c8004b;
 	border-color: #950038;
 }
@@ -748,7 +807,7 @@ tr.wc-affiliate-user-review-actions td {
 	margin: -8px;
 	font-size: 18px;
 }
-#wf-alert-popup.danger .wf-alert-dismiss{
+#wf-alert-popup.danger .wf-alert-dismiss {
 	background: #fff;
 	color: #c36;
 }
@@ -759,11 +818,19 @@ tr.wc-affiliate-user-review-actions td {
 	font-size: 14px;
 	font-weight: 600;
 }
-@keyframes message {  
-  0% {transform: scale(0);}
-  33% {transform: scale(1.2);}  
-  66% {transform: scale(0.9);}  
-  100% {transform: scale(1);}
+@keyframes message {
+	0% {
+		transform: scale(0);
+	}
+	33% {
+		transform: scale(1.2);
+	}
+	66% {
+		transform: scale(0.9);
+	}
+	100% {
+		transform: scale(1);
+	}
 }
 /*popup alert styling end*/
 
@@ -820,11 +887,13 @@ ul.wf-import-export-nav-tabs li a:focus {
 .wf-export-content {
 	margin: 0;
 }
-.wf-import-export-tabs-content {}
+.wf-import-export-tabs-content {
+}
 .wf-import-export-tabs-content .wf-import-export-tab {
 	display: none;
 }
-.wf-import-export-tab {}
+.wf-import-export-tab {
+}
 .wf-import-export-tab ul {
 }
 .wf-import-export-tab ul li {
@@ -838,7 +907,8 @@ ul.wf-import-export-nav-tabs li a:focus {
 .wf-import-export-tab ul li:last-child {
 	border-bottom: 0;
 }
-.wf-import-export-tab ul li span {}
+.wf-import-export-tab ul li span {
+}
 /*wf-import-export-nav-tabs*/
 .cx-chart-header {
 	background: #8c8b8c;
@@ -850,7 +920,7 @@ ul.wf-import-export-nav-tabs li a:focus {
 	/*text-decoration: underline;*/
 	cursor: pointer;
 }
-.wf-referral-action-button.delete{
+.wf-referral-action-button.delete {
 	color: #c36;
 }
 
@@ -863,22 +933,24 @@ ul.wf-import-export-nav-tabs li a:focus {
 	top: -46px;
 	left: 0;
 }
-#wf-register-user-type .wf-register-user-input-group{}
-#wf-register-user-type .wf-register-user-input-group input[type='radio']{
+#wf-register-user-type .wf-register-user-input-group {
+}
+#wf-register-user-type .wf-register-user-input-group input[type="radio"] {
 	display: none;
 }
-.wf-add-user-inputs{}
+.wf-add-user-inputs {
+}
 .wf-add-user-inputs {
 	margin: 15px 0px;
 }
-.wf-add-user-inputs label{
+.wf-add-user-inputs label {
 	display: inline-block;
 	width: 90px;
 }
 #_wc_affiliate_fname-wrap,
 #_wc_affiliate_lname-wrap,
 #_wc_affiliate_email-wrap,
-#_wc_affiliate_password-wrap{
+#_wc_affiliate_password-wrap {
 	display: none;
 }
 .cx-field-wrap .wp-editor-wrap {
@@ -893,10 +965,10 @@ select.input-hero {
 	margin-top: -4px;
 }
 /*help tab*/
-#wc-affiliate-helps{
+#wc-affiliate-helps {
 	border: 1px solid #f0f0f0;
 }
-#wc-affiliate-helps .wc-affiliate-help{
+#wc-affiliate-helps .wc-affiliate-help {
 	border-bottom: 1px solid #f0f0f0;
 	padding: 4px 8px;
 }
@@ -905,14 +977,15 @@ select.input-hero {
 	font-size: 14px;
 	cursor: pointer;
 }
-#wc-affiliate-helps .wc-affiliate-help-heading a, #wc-affiliate-helps .wc-affiliate-help-text a {
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: #2b4cc1d4;
-    background-color: transparent;
-    font-size: 18px;
-    text-decoration: none;
-    font-weight: 300;
-    padding-right: 10px;
+#wc-affiliate-helps .wc-affiliate-help-heading a,
+#wc-affiliate-helps .wc-affiliate-help-text a {
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: #2b4cc1d4;
+	background-color: transparent;
+	font-size: 18px;
+	text-decoration: none;
+	font-weight: 300;
+	padding-right: 10px;
 }
 #wc-affiliate-helps .wc-affiliate-help-heading .heading-text {
 	color: #515151;
@@ -944,7 +1017,7 @@ select.input-hero {
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 	background-color: transparent;
-	background-image: linear-gradient(60deg, #4054B2 20%, #f2295b 80%);
+	background-image: linear-gradient(60deg, #4054b2 20%, #f2295b 80%);
 	font-size: 20px;
 	text-decoration: none;
 	font-weight: 300;
@@ -955,21 +1028,21 @@ select.input-hero {
 .cx-section .wl-more {
 	font-size: 14px !important;
 }
-#wc_affiliate_help.cx-section ul{
+#wc_affiliate_help.cx-section ul {
 	width: 100%;
 	display: inline-block;
 	margin: auto;
 }
 #wc_affiliate_help.cx-section ul li.wl_help_tablink {
-	 float: left;
-	 border: none;
-	 outline: none;
-	 cursor: pointer;
-	 padding: 14px 0;
-	 font-size: 17px;
-	 width: 33%;
-	 text-align: center;
-	 border-bottom: 10px solid #ccc;
+	float: left;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	padding: 14px 0;
+	font-size: 17px;
+	width: 33%;
+	text-align: center;
+	border-bottom: 10px solid #ccc;
 }
 #wc_affiliate_help.cx-section ul li.wl_help_tablink.active {
 	border-bottom: 10px solid #c36;
@@ -980,24 +1053,24 @@ select.input-hero {
 #wc_affiliate_help.cx-section ul li#wl_support.wl_help_tablink.active {
 	border-bottom: 10px solid #009900;
 }
-#wc_affiliate_help.cx-section .tabcontent{
+#wc_affiliate_help.cx-section .tabcontent {
 	display: none;
 }
-#wc_affiliate_help.cx-section #wl_vidtt_content.tabcontent{
+#wc_affiliate_help.cx-section #wl_vidtt_content.tabcontent {
 	text-align: center;
 }
-#wc_affiliate_help.cx-section .tabcontent.active{
+#wc_affiliate_help.cx-section .tabcontent.active {
 	display: block;
 }
 #wc_affiliate_help.cx-section #wl_support_content.tabcontent p {
-	font-size: 16px
+	font-size: 16px;
 }
 #wc_affiliate_help.cx-section #wl_support_content.tabcontent #support_btn_div {
 	text-align: center;
 }
 #wc_affiliate_help.cx-section #wl_support_content.tabcontent #support_btn {
 	background-color: transparent;
-	background-image: linear-gradient(to right, #3B2C73, #E9345F);
+	background-image: linear-gradient(to right, #3b2c73, #e9345f);
 	padding: 15px 40px;
 	border: none;
 	margin-right: 4px;
@@ -1011,28 +1084,30 @@ select.input-hero {
 
 /*help tab design start*/
 .wc_affiliate_tab_btns .wc_affiliate_help_tablinks {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr;
+	display: grid !important;
+	grid-template-columns: 1fr 1fr;
 }
 .wc_affiliate_tab_btns .wc_affiliate_help_tablinks .wc_affiliate_help_tablink {
-    text-align: center;
-    font-size: 16px;
-    font-weight: 400;
-    border-bottom: 10px solid #ccc !important;
-    padding-bottom: 15px;
-    cursor: pointer;
+	text-align: center;
+	font-size: 16px;
+	font-weight: 400;
+	border-bottom: 10px solid #ccc !important;
+	padding-bottom: 15px;
+	cursor: pointer;
 }
-.wc_affiliate_tab_btns .wc_affiliate_help_tablinks .wc_affiliate_help_tablink.active {
-    border-color: #c36 !important;
+.wc_affiliate_tab_btns
+	.wc_affiliate_help_tablinks
+	.wc_affiliate_help_tablink.active {
+	border-color: #c36 !important;
 }
 .wc_affiliate_tabcontent {
-    display: none;
+	display: none;
 }
 .wc_affiliate_tabcontent.active {
-    display: block;
+	display: block;
 }
 #wc_affiliate_vidtt_content iframe {
-    margin: auto;
+	margin: auto;
 }
 .woocommerce_options_panel .wf-commission-checkbox label {
 	width: 170px;
@@ -1043,7 +1118,7 @@ select.input-hero {
 }
 #wc_affiliate_support_content #support_btn {
 	background-color: transparent;
-	background-image: linear-gradient(to right, #3B2C73, #E9345F);
+	background-image: linear-gradient(to right, #3b2c73, #e9345f);
 	padding: 8px 40px;
 	border: none;
 	margin-right: 4px;
@@ -1057,7 +1132,7 @@ select.input-hero {
 	text-align: center;
 }
 .wf-pro-overlay {
-	background: url('../img/locked.jpg');
+	background: url("../img/locked.jpg");
 	position: absolute;
 	top: 0;
 	width: 100%;
@@ -1073,7 +1148,7 @@ select.input-hero {
 	position: relative;
 	padding: 20px;
 }
-.wl-banner-builder-preview{
+.wl-banner-builder-preview {
 	margin-top: 20px;
 }
 .wl-banner-builder-preview .woffiliate-section-preview {
@@ -1084,13 +1159,13 @@ select.input-hero {
 .woffiliate-section-preview .wsp-right {
 	width: 48%;
 }
-.woffiliate-section-preview .wsp-left .wsp-preview-img{
+.woffiliate-section-preview .wsp-left .wsp-preview-img {
 	width: 100%;
 }
-.wf-feature-unlock-btn{
+.wf-feature-unlock-btn {
 	float: right;
 }
-.wf-feature-unlock-btn span.dashicons{
+.wf-feature-unlock-btn span.dashicons {
 	line-height: 26px;
 }
 .woffiliate-section-preview .wsp-lock-icon {
@@ -1111,7 +1186,7 @@ select.input-hero {
 }
 .woffiliate-section-preview .wsp-right {
 	padding: 10px;
-	font-family: 'Quicksand', sans-serif;
+	font-family: "Quicksand", sans-serif;
 }
 .woffiliate-section-preview .wsp-right h2.wsp-title {
 	font-size: 2.3rem;
@@ -1150,14 +1225,14 @@ select.input-hero {
 	display: block;
 	border-bottom: 1px solid #ddd;
 }
-.woffiliate-section-preview.wf-banner-preview-header .wf-heading-text{
+.woffiliate-section-preview.wf-banner-preview-header .wf-heading-text {
 	font-size: 1.3rem;
 }
 .wc-affiliate_page_wc-affiliate-settings #wpbody-content > .wrap,
 .edit-php.post-type-banner .wrap,
 .wca-wrap {
-    padding: 10px;
-    margin-top: 20px;
+	padding: 10px;
+	margin-top: 20px;
 }
 /*export import section start*/
 .wca-migration-tabs {
@@ -1211,53 +1286,53 @@ select.input-hero {
 	margin: -23px auto;
 }
 .wca-expo-ellipsis div {
-  position: absolute;
-  top: 33px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #fff;
-  animation-timing-function: cubic-bezier(0, 1, 1, 0);
+	position: absolute;
+	top: 33px;
+	width: 13px;
+	height: 13px;
+	border-radius: 50%;
+	background: #fff;
+	animation-timing-function: cubic-bezier(0, 1, 1, 0);
 }
 .wca-expo-ellipsis div:nth-child(1) {
-  left: 8px;
-  animation: wca-expo-ellipsis1 0.6s infinite;
+	left: 8px;
+	animation: wca-expo-ellipsis1 0.6s infinite;
 }
 .wca-expo-ellipsis div:nth-child(2) {
-  left: 8px;
-  animation: wca-expo-ellipsis2 0.6s infinite;
+	left: 8px;
+	animation: wca-expo-ellipsis2 0.6s infinite;
 }
 .wca-expo-ellipsis div:nth-child(3) {
-  left: 32px;
-  animation: wca-expo-ellipsis2 0.6s infinite;
+	left: 32px;
+	animation: wca-expo-ellipsis2 0.6s infinite;
 }
 .wca-expo-ellipsis div:nth-child(4) {
-  left: 56px;
-  animation: wca-expo-ellipsis3 0.6s infinite;
+	left: 56px;
+	animation: wca-expo-ellipsis3 0.6s infinite;
 }
 @keyframes wca-expo-ellipsis1 {
-  0% {
-    transform: scale(0);
-  }
-  100% {
-    transform: scale(1);
-  }
+	0% {
+		transform: scale(0);
+	}
+	100% {
+		transform: scale(1);
+	}
 }
 @keyframes wca-expo-ellipsis3 {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(0);
-  }
+	0% {
+		transform: scale(1);
+	}
+	100% {
+		transform: scale(0);
+	}
 }
 @keyframes wca-expo-ellipsis2 {
-  0% {
-    transform: translate(0, 0);
-  }
-  100% {
-    transform: translate(24px, 0);
-  }
+	0% {
+		transform: translate(0, 0);
+	}
+	100% {
+		transform: translate(24px, 0);
+	}
 }
 #wca-import-form {
 	display: flex;
@@ -1266,14 +1341,16 @@ select.input-hero {
 	align-items: center;
 	margin-top: 25px;
 }
-#wca-import-file, #wca-import-from {
+#wca-import-file,
+#wca-import-from {
 	border: 1px solid #ccc;
 	padding: 10px;
 	width: 204px;
 	border-radius: 4px;
 	height: 50px;
 }
-#wca-import-file, #wca-import-from {
+#wca-import-file,
+#wca-import-from {
 	border: 1px solid #ccc;
 	padding: 12px;
 	width: 204px;
@@ -1296,52 +1373,63 @@ select.input-hero {
 	background: #2271b1;
 }
 /*export import section end*/
-@media only screen and (max-width : 1580px) {
-    .wf-report {
-        width: calc(33% - 20px);
-        margin: 10px;
-    }
+@media only screen and (max-width: 1580px) {
+	.wf-report {
+		width: calc(33% - 20px);
+		margin: 10px;
+	}
 }
-@media only screen and (max-width : 1024px) {
-    .wf-report {
-        width: calc(49% - 20px);
-        margin: 10px;
-    }
-    .wf-report:nth-child(n+1){
-    	margin-left: 0px;
-    	margin-right: 20px;
-    }
+@media only screen and (max-width: 1024px) {
+	.wf-report {
+		width: calc(49% - 20px);
+		margin: 10px;
+	}
+	.wf-report:nth-child(n + 1) {
+		margin-left: 0px;
+		margin-right: 20px;
+	}
 }
-@media only screen and (max-width : 580px) {
-    .wf-report {
-        width: calc(95% - 20px);
-        margin: 10px;
-    }
-    .wf-report:nth-child(n+1){
-    	margin-left: 0px;
-    	margin-right: 20px;
-    }
-    .woffiliate-section-preview .wsp-right h2.wsp-title {
-    	font-size: 1.3rem;
-    }
-    .woffiliate-section-preview {
-    	display: block;
-    }
-    .woffiliate-section-preview .wsp-left,
-    .woffiliate-section-preview .wsp-right {
-    	width: 100%;
-    }
+@media only screen and (max-width: 580px) {
+	.wf-report {
+		width: calc(95% - 20px);
+		margin: 10px;
+	}
+	.wf-report:nth-child(n + 1) {
+		margin-left: 0px;
+		margin-right: 20px;
+	}
+	.woffiliate-section-preview .wsp-right h2.wsp-title {
+		font-size: 1.3rem;
+	}
+	.woffiliate-section-preview {
+		display: block;
+	}
+	.woffiliate-section-preview .wsp-left,
+	.woffiliate-section-preview .wsp-right {
+		width: 100%;
+	}
 }
 
 /*promo-holiday-deals temp */
 .cx-promo-image {
-	padding: 0px!important;
+	padding: 0px !important;
 	line-height: 0px;
 	border: unset;
 }
-#promo-holiday-deals{
+#promo-holiday-deals {
 	max-width: 100%;
 }
-.notice-dismiss::before{
+.notice-dismiss::before {
 	color: #fff;
+}
+
+#adminmenu
+	.toplevel_page_wc-affiliate
+	.wp-submenu-wrap
+	li
+	a[href$="page=wc-affiliate-pro"] {
+	background-color: #0068ff;
+	color: #ffffff;
+	padding: 5px 10px;
+	display: block;
 }

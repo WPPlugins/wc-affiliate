@@ -1072,7 +1072,7 @@ class Helper extends Base {
 	 * @return int
 	 */
 	public static function date_range_diff() {
-		return apply_filters( 'wc-affiliate-date_range_diff', MONTH_IN_SECONDS );
+		return apply_filters( 'wc-affiliate-date_range_diff', MONTH_IN_SECONDS * 5 );
 	}
 
 	public static function closest_set( $array, $target ) {

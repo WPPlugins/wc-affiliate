@@ -83,13 +83,15 @@ class Admin extends Base {
 
 	public function action_links( $links ) {
 		$this->admin_url = admin_url( 'admin.php' );
-
 		$new_links = [
-			'settings'	=> sprintf( '<a href="%1$s">' . __( 'Settings', 'cx-plugin' ) . '</a>', add_query_arg( 'page', $this->slug, $this->admin_url ) )
+			'settings' => sprintf( '<a href="%1$s">' . __( 'Settings', 'cx-plugin' ) . '</a>', add_query_arg( 'page', $this->slug, $this->admin_url ) )
 		];
-		
+		if ( !Helper::has_pro() ) {
+			$new_links['get-pro'] = '<a href="https://codexpert.io/wc-affiliate/pricing?utm_source=IN+PLUGIN&utm_medium=all+plugins+page&utm_campaign=Get+Pro">' . __('Get Pro (Up to 70% OFF)', 'cx-plugin') . '</a>';
+		}
 		return array_merge( $new_links, $links );
 	}
+	
 
 	public function plugin_row_meta( $plugin_meta, $plugin_file ) {
 		
@@ -298,12 +300,16 @@ class Admin extends Base {
 		add_submenu_page( $this->slug, __( 'Referrals', 'wc-affiliate' ), __( 'Referrals', 'wc-affiliate' ), 'manage_options', 'referrals', [ $this, 'callback_referrals' ] );
 		add_submenu_page( $this->slug, __( 'Payables', 'wc-affiliate' ), __( 'Payables', 'wc-affiliate' ) .$count_icon , 'manage_options', 'payables', [ $this, 'callback_eligible_affiliates' ] );
 		add_submenu_page( $this->slug, __( 'Transactions', 'wc-affiliate' ), __( 'Transactions', 'wc-affiliate' ), 'manage_options', 'transactions', [ $this, 'callback_transactions' ] );
+		// add_submenu_page( $this->slug, __( 'Help & Support', 'wc-affiliate' ), __( 'Help & Support', 'wc-affiliate' ), 'manage_options', 'wca_help', [ $this, 'callback_wca_help' ] );
 		if ( !Helper::has_pro() ) {
 			add_submenu_page( $this->slug, __( 'Banners', 'wc-affiliate' ), __( 'Banners', 'wc-affiliate' ), 'manage_options', 'banners', [ $this, 'callback_banners' ] );
+			// add_submenu_page( $this->slug, __( 'Get Pro (Up to 70% OFF)', 'wc-affiliate' ), __( 'Get Pro (Up to 70% OFF)', 'wc-affiliate' ), 'manage_options', 'get-pro', '__return_false' );
 		}
 
 	}
 
+
+		
 	public function callback_summary() {
 		echo Helper::get_template( 'summary', 'views/admin/menus', [ 'plugin' => $this->plugin ] );
 	}
@@ -326,6 +332,14 @@ class Admin extends Base {
 
 	public function callback_banners()	{
 		echo Helper::get_template( 'banners', 'views/placeholders', [ 'plugin' => $this->plugin ] );
+	}
+
+	// public function callback_wca_help()	{
+	// 	echo Helper::get_template( 'wca_help', 'views/placeholders', [ 'plugin' => $this->plugin ] );
+	// }
+
+	public function callback_wca_pro()	{
+		echo Helper::get_template( 'wca_pro', 'views/placeholders', [ 'plugin' => $this->plugin ] );
 	}
 
 	public function callback_eligible_affiliates() {

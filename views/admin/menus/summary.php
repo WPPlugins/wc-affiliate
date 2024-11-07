@@ -56,7 +56,20 @@ if ( isset( $_GET['affiliate'] ) && sanitize_text_field( $_GET['affiliate'] ) !=
 		endif;
 	?>
 
-	<h2><?php _e( 'Summary', 'wc-affiliate' ) ?></h2>
+	<div class="wf-summary-header">
+		<p class="wf-summary-title"><?php _e('Summary', 'wc-affiliate'); ?></p>
+		<div>
+			<a href="https://help.codexpert.io/docs/wc-affiliate" class=" wf-summary-button">Documentation</a>
+			<a href="https://help.codexpert.io/add-ticket/" class=" wf-summary-button">Get Help</a>
+			<?php 
+			if ( ! Helper::has_pro() ) {
+				?>
+				<a href="https://codexpert.io/wc-affiliate/pricing" style="background-color: #EF4141;" class=" wf-summary-button">Get Pro (On Sale)</a>
+				<?php
+			}
+			?>
+		</div>
+	</div>
 
 	<div class="wf-transaction-summary-panel">
 		<div class="cx-row">
@@ -159,7 +172,7 @@ if ( isset( $_GET['affiliate'] ) && sanitize_text_field( $_GET['affiliate'] ) !=
 		foreach ( $reports as $key => $label ) {
 			echo "
 			<div id='wf-{$key}-wrap' class='postbox wf-report'>
-				<h2 class='hndle ui-sortable-handle'><span>{$label}</span></h2>
+				<div class='hndle ui-sortable-handle'><span>{$label}</span></div>
 				<div id='wf-{$key}' class='inside'></div>
 				"; 
 			do_action( 'wc-affiliate-after_chart', $key, $label );

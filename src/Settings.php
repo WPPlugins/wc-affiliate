@@ -50,7 +50,7 @@ class Settings extends Base {
 			'label'         => __( 'Settings', 'wc-affiliate' ),
 			'title'         => __( 'WC Affiliate', 'wc-affiliate' ),
 			'header'        => __( 'Settings', 'wc-affiliate' ),
-			'priority'      => 11,
+			// 'priority'      => 11,
 			'parent'		=> $this->slug,
 			'capability'    => 'manage_options',
 			'icon'          => 'dashicons-chart-line',
@@ -789,5 +789,34 @@ class Settings extends Base {
 		];
 
 		new \Codexpert\Plugin\Settings( apply_filters( 'wc-affiliate-settings-fields', $settings ) );
+
+		$pro_settings = [];
+		if ( ! defined( 'WCAFFILIATE_PRO' ) ) {
+			$pro_settings = [
+				'id'            => "{$this->slug}-pro",
+				'parent'        => $this->slug,
+				'label'         => __( '<span style="font-weight: 600; color: #ffffff;">Get Pro (Up to 70% OFF)</span>', 'wc-affiliate' ),
+				'title'         => __( 'Get Pro (On Sale)', 'wc-affiliate' ),
+				'icon'          => 'dashicons-chart-line',
+				'header'        => __( 'Get Pro (On Sale)', 'wc-affiliate' ),
+				'sections'      => [
+					'wc_affiliate_upgrade'  => [
+						'id'        => 'wc_affiliate_upgrade',
+						'label'     => __( 'Get Pro ( On Sale )', 'wc-affiliate' ),
+						'hide_form' => true,
+					],
+				]
+			];
+		}
+		if ( ! empty( $pro_settings ) ) {
+			new \Codexpert\Plugin\Settings(apply_filters('wc-affiliate-settings-fields-pro', $pro_settings));
+		}
+	}
+
+	public function redirect_get_pro() {
+		global $pagenow;
+		if ( $pagenow == 'admin.php' && isset($_GET[ 'page' ] ) && $_GET[ 'page' ] == 'wc-affiliate-pro' ) {
+			exit( wp_redirect( 'https://codexpert.io/wc-affiliate/pricing?utm_source=IN+PLUGIN&utm_medium=SUB+MENUE&utm_campaign=Get+Pro' ) );
+		}
 	}
 }

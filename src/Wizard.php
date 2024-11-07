@@ -75,7 +75,7 @@ class Wizard extends Base {
 				'label'		=> __( 'Referral Statuses' ),
 				'callback'	=> [ $this, 'referral_statuses' ],
 				'action'	=> [ $this, 'save_referral_statuses' ],
-				'redirect'	=> add_query_arg( [ 'page' => "{$this->slug}-settings" ], admin_url( 'admin.php' ) )
+				'redirect'	=> add_query_arg( [ 'page' => "{$this->slug}" ], admin_url( 'admin.php' ) )
 			],
 		];
 
