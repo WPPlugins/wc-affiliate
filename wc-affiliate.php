@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.3.6
+ * Version: 2.3.7
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  *
@@ -127,6 +127,7 @@ final class Plugin {
 		    $admin->action( 'woocommerce_order_status_changed', 'update_referral_status', 10, 4);
 		    $admin->action( 'wc-affiliate-after_chart', 'add_overlay', 10, 2 );
  			$admin->action( 'admin_notices', 'admin_notices' );
+			$admin->action('admin_footer', 'upgrade');
 		    $admin->action( 'woocommerce_subscription_renewal_payment_complete', 'reorder_subscription', 10, 2 );
 
 			/**
@@ -219,6 +220,7 @@ final class Plugin {
 		$ajax->priv( 'wca-resend-varify-url', 'resend_varify_url' );
 		$ajax->priv( 'wf-export-all', 'export_all_data' );
 		$ajax->priv( 'wca-import-data', 'import_data' );
+		$ajax->all( 'wc_affiliate_dismiss_notice', 'wc_affiliate_dismiss_callback' );
 
 
 		/**

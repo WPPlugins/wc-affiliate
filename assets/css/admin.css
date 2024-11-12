@@ -1433,3 +1433,104 @@ select.input-hero {
 	padding: 5px 10px;
 	display: block;
 }
+
+.wc-affiliate-dismissible-notice-content {
+	display: flex;
+	align-items: center;
+	gap: 80px;
+	margin-left: 140px;
+}
+.wc-affiliate-countdown {
+	margin-left: 200px;
+}
+
+.wc-affiliate-countdown {
+	margin-left: 200px;
+}
+.wc-affiliate-count {
+	display: inline-block;
+	margin: 0 10px;
+	text-align: center;
+	width: 48px;
+	height: 42px;
+	background-image: radial-gradient(
+			circle at 100% 100%,
+			transparent 1px,
+			#ffffff 1px,
+			#ffffff 2px,
+			transparent 2px
+		),
+		linear-gradient(to right, #ffffff, #ffffff),
+		radial-gradient(
+			circle at 0% 100%,
+			transparent 1px,
+			#ffffff 1px,
+			#ffffff 2px,
+			transparent 2px
+		),
+		linear-gradient(to bottom, #ffffff, transparent),
+		radial-gradient(
+			circle at 0% 0%,
+			transparent 1px,
+			transparent 1px,
+			transparent 2px,
+			transparent 2px
+		),
+		linear-gradient(to left, transparent, transparent),
+		radial-gradient(
+			circle at 100% 0%,
+			transparent 1px,
+			transparent 1px,
+			transparent 2px,
+			transparent 2px
+		),
+		linear-gradient(to top, transparent, #ffffff);
+	background-size: 2px 2px, calc(100% - 2px) 1px, 2px 2px,
+		1px calc(100% - 2px);
+	background-position: top left, top center, top right, center right,
+		bottom right, bottom center, bottom left, center left;
+	background-repeat: no-repeat;
+	text-align: center;
+}
+
+.wc-affiliate-count span {
+	display: block;
+	font-size: 18px;
+	font-weight: bold;
+	color: #ffffff;
+	margin-top: 5px;
+}
+
+.wc-affiliate-count label {
+	font-size: 10px;
+	color: #ffffff;
+}
+
+.wc-affiliate-dismissible-notice {
+	align-items: center;
+	justify-content: space-around;
+	display: flex;
+	gap: 0px;
+	background: url("../img/black-friday.png") no-repeat;
+	background-size: contain;
+	padding: 11px 0px 9px 0px;
+}
+.wc-affiliate-dismissible-notice a {
+	text-decoration: none;
+}
+.wc-affiliate-dismissible-notice .wc-affiliate-dismissible-notice-button {
+	font-size: 16px;
+	font-weight: 600;
+	color: #ffffff;
+	background: linear-gradient(89.92deg, #ff9410 1.31%, #a42dff 100.35%);
+	border: none;
+	cursor: pointer;
+	padding: 10px 22px;
+	border-radius: 20px;
+}
+.wc-affiliate-dismissible-notice a:focus {
+	box-shadow: 0 0 0 0 !important;
+}
+.wc-affiliate-dismissible-notice .wc-affiliate-dismissible-notice-button:hover {
+	background: linear-gradient(89.92deg, #2b97ff 1.31%, #a42dff 100.35%);
+}

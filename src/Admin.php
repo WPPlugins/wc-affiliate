@@ -65,6 +65,7 @@ class Admin extends Base {
 			'nonce'		=> wp_create_nonce( $this->slug ),
 			'charts'	=> apply_filters( "{$this->slug}-admin_charts", [] ),
 			'admin_url'	=> admin_url( 'admin.php' ),
+			'ajaxurl'	=> admin_url( 'admin-ajax.php' )
 		];
 		wp_localize_script( $this->slug, 'WCAFFILIATE', apply_filters( "{$this->slug}-admin_localized", $localized ) );
 	}
@@ -87,7 +88,7 @@ class Admin extends Base {
 			'settings' => sprintf( '<a href="%1$s">' . __( 'Settings', 'cx-plugin' ) . '</a>', add_query_arg( 'page', $this->slug, $this->admin_url ) )
 		];
 		if ( !Helper::has_pro() ) {
-			$new_links['get-pro'] = '<a href="https://codexpert.io/wc-affiliate/pricing?utm_source=IN+PLUGIN&utm_medium=all+plugins+page&utm_campaign=Get+Pro">' . __('Get Pro (Up to 70% OFF)', 'cx-plugin') . '</a>';
+			$new_links['get-pro'] = '<a href="https://codexpert.io/wc-affiliate/pricing?utm_source=IN+PLUGIN&utm_medium=all+plugins+page&utm_campaign=Get+Pro">' . __('Black Friday Sale (Up to 80% OFF)', 'cx-plugin') . '</a>';
 		}
 		return array_merge( $new_links, $links );
 	}
@@ -100,6 +101,22 @@ class Admin extends Base {
 		}
 
 		return $plugin_meta;
+	}
+
+	public function upgrade() {
+		$current_time = date_i18n('U');
+		if( ! get_option( 'wc_affiliate_black_notice' ) ){
+			foreach ( wc_affiliate_notices_values() as $id => $notice ) {
+				$data = [
+					'from' => $notice['from'],
+					'to' => $notice['to']
+				];
+			
+				$expiration_duration = $notice['to'] - $current_time; 
+				set_transient( $id, $data,  $expiration_duration );
+			}
+			update_option( 'wc_affiliate_black_notice', 1 );
+		}
 	}
 
 	public function install() {
@@ -866,73 +883,42 @@ class Admin extends Base {
 
 	public function admin_notices() {
 
-		if( ! current_user_can( 'manage_options' ) && wca_is_pro() ) return;
-
-		$notice_key = "_{$this->slug}_notices-dismissed";
-		/**
-		 * Promotional banners
-		 */
-		$banners = [
-
-			// Regular promotion. Shows on 1st to 7th of every month.
+		if ( !defined( 'WCAFFILIATE_PRO' ) && current_user_can( 'manage_options' ) ) {
 			
-			'holiday-deals'	=> [
-				'name'	=> __( 'Wc affiliate', 'wc-affiliate' ),
-				'url'	=> 'http://codexpert.io/coupons',
-				'type'	=> 'image',
-				'image'	=>	WOOLEMENTOR_ASSETS.'/img/holiday-deals.png',
-				'from'	=> strtotime( date( '2022-12-20 23:59:59' ) ),
-				'to'	=> strtotime( date( '2023-01-07 23:59:59' ) ),
-			],
-			
-		];
-
-		if( isset( $_GET['is-dismiss'] ) && array_key_exists( $_GET['is-dismiss'], $banners ) ) {
-			$dismissed = get_option( $notice_key ) ? : [];
-			$dismissed[] = sanitize_text_field( $_GET['is-dismiss'] );
-			update_option( $notice_key, array_unique( $dismissed ) );
-		}
-
-		$dismissed = get_option( $notice_key ) ? : [];
-		$active_banners = array_values( array_diff( array_keys( $banners ), $dismissed ) );
-
-		$rand_index = rand( 0, count( $active_banners ) - 1 );
-		$rand_img = false;
-		if( isset( $active_banners[ $rand_index ] ) ) {
-			$rand_img = $active_banners[ $rand_index ];
-		}
-		if( ! wca_is_pro() && $rand_img ) {
-			$query_args = [ 'is-dismiss' => $rand_img ];
-
-			if( count( $_GET ) > 0 ) {
-				$query_args = array_map( 'sanitize_text_field', $_GET ) + $query_args;
+			$current_screen = get_current_screen()->base;
+			if ( $current_screen == 'dashboard' || $current_screen == 'toplevel_page_wc-affiliate' ) {
+				if( isset( $_GET['dismiss'] ) && array_key_exists( $_GET['dismiss'], wc_affiliate_notices_values() ) ) {
+					delete_transient( sanitize_text_field( $_GET['dismiss'] ) );
+				}
+				foreach ( wc_affiliate_notices_values() as $id => $notice ) {
+					$transient 		= get_transient( $id );
+					$current_time 	= date_i18n( 'U' );
+					// $current_time = date_i18n( 'Y/m/d H:i:s', strtotime( '2024-11-11 15:28:00' ) );
+					if ( $transient && $transient[ 'from' ] < $current_time && $current_time < $transient[ 'to' ] ) {
+						printf(
+							'<div class="notice notice-info is-dismissible wc-affiliate-dismissible-notice">
+								<p>
+									<a class="notice-dismiss" href="%1$s"></a>
+								</p>
+								<div class="wc-affiliate-dismissible-notice-content">
+									%5$s
+									<div class="button-wrapper">
+										<a href="%4$s" class="wc-affiliate-dismissible-notice-button" data-id="%2$s">%3$s</a>
+									</div>
+								</div>
+							</div>',
+							esc_url( add_query_arg( 'dismiss', $id ) ),
+							esc_attr( $id ),
+							esc_html( $notice[ 'button' ] ),
+							esc_url( $notice[ 'url' ] ),
+							get_wc_affiliate_countdown_html( $notice[ 'from' ], $notice[ 'countdown_to' ] )
+						);
+						break;	
+					}
+				}
 			}
-
-			if( isset( $banners[ $rand_img ]['from'] ) && $banners[ $rand_img ]['from'] > time() ) return;
-			if( isset( $banners[ $rand_img ]['to'] ) && $banners[ $rand_img ]['to'] < time() ) return;
-
-			?>
-			<div class="notice notice-success cx-notice cx-shadow is-dismissible cx-promo cx-promo-<?php echo $banners[ $rand_img ]['type']; ?>">
-
-				<?php if( 'image' == $banners[ $rand_img ]['type'] ) : ?>
-				<a href="<?php echo esc_url( add_query_arg( [ 'utm_campaign' => $rand_img ], $banners[ $rand_img ]['url'] ) ); ?>" target="_blank">
-					<img id="<?php echo "promo-{$rand_img}"?>" src="<?php echo $banners[ $rand_img ]['image']; ?>">
-				</a>
-				<?php endif; ?>
-
-				<?php if( 'text' == $banners[ $rand_img ]['type'] ) : ?>
-				<a href="<?php echo esc_url( add_query_arg( [ 'utm_campaign' => $rand_img ], $banners[ $rand_img ]['url'] ) ); ?>" target="_blank">
-					<?php echo $banners[ $rand_img ]['text']; ?>
-				</a>
-				<?php endif; ?>
-
-				<a href="<?php echo esc_url( add_query_arg( $query_args, '' ) ); ?>" class="notice-dismiss">
-					<span class="screen-reader-text"></span>
-				</a>
-
-			</div>
-			<?php
 		}
+
 	}
 
 	public function reorder_subscription( $subscription, $last_order ) {

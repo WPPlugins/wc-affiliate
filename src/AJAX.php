@@ -1227,4 +1227,21 @@ class AJAX extends Base {
 
 		return $row_inserted;
 	}
+	public function wc_affiliate_dismiss_callback() {
+		if (! wp_verify_nonce($_POST['_wpnonce'],  $this->slug )) {
+			$response['status'] 	= 0;
+			$response['message'] = __('Unauthorized!', 'wc-affiliate');
+			wp_send_json($response);
+		}
+		$notice_type 	= sanitize_text_field( $_POST[ 'notice_type' ] );
+		$url 			= wc_affiliate_notices_values()[$notice_type]['url'];
+
+		delete_transient( sanitize_text_field( $notice_type ) );
+
+		$response['status'] 	= 1;
+		$response['message'] 	= __('Notice Removed!', 'wc-affiliate');
+		$response['url'] 		= $url;
+		wp_send_json($response);
+	}
+	
 }

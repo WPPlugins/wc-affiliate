@@ -1,10 +1,10 @@
-=== WC Affiliate – A Full-fledged Affiliate Manager for WooCommerce ===
+=== WC Affiliate – A Complete WooCommerce Affiliate Plugin ===
 Contributors: codexpert, mukto90
 Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
 Tags: affiliate marketing, woocommerce affiliate, Affiliates, woocommerce, Affiliate Management
 Requires at least: 4.0
-Tested up to: 6.6
-Stable tag: 2.3.6
+Tested up to: 6.7
+Stable tag: 2.3.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -175,6 +175,9 @@ Please reach out to us https://help.codexpert.io/docs/wc-affiliate/?utm_campaign
 18. Affiliate - Profile Settings
 
 == Changelog ==
+
+= v2.3.7 — 2024-11-12 =
+* [imp] routine maintenance
 
 = v2.3.6 — 2024-11-07 =
 * [fix] undefined array key issue fixed
