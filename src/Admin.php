@@ -88,7 +88,7 @@ class Admin extends Base {
 			'settings' => sprintf( '<a href="%1$s">' . __( 'Settings', 'cx-plugin' ) . '</a>', add_query_arg( 'page', $this->slug, $this->admin_url ) )
 		];
 		if ( !Helper::has_pro() ) {
-			$new_links['get-pro'] = '<a href="https://codexpert.io/wc-affiliate/pricing?utm_source=IN+PLUGIN&utm_medium=all+plugins+page&utm_campaign=Get+Pro">' . __('Black Friday Sale (Up to 80% OFF)', 'cx-plugin') . '</a>';
+			$new_links['get-pro'] = '<a href="https://help.codexpert.io/docs/wc-affiliate/wc-affiliate-configuration/i-want-to-disable-commission-for-a-product-what-to-do/">' . __('Documentation', 'wc-affiliate') . '</a>';
 		}
 		return array_merge( $new_links, $links );
 	}

@@ -61,13 +61,6 @@ if ( isset( $_GET['affiliate'] ) && sanitize_text_field( $_GET['affiliate'] ) !=
 		<div>
 			<a href="https://help.codexpert.io/docs/wc-affiliate" class=" wf-summary-button"><?php _e('Documentation', 'wc-affiliate'); ?></a>
 			<a href="https://help.codexpert.io/add-ticket/" class=" wf-summary-button"><?php _e('Get Help', 'wc-affiliate'); ?></a>
-			<?php 
-			if ( ! Helper::has_pro() ) {
-				?>
-				<a href="https://codexpert.io/wc-affiliate/pricing" style="background-color: #0068ff;" class=" wf-summary-button"><?php _e('Black Friday Sale', 'wc-affiliate'); ?></a>
-				<?php
-			}
-			?>
 		</div>
 	</div>
 

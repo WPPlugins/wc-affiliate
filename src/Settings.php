@@ -795,14 +795,14 @@ class Settings extends Base {
 			$pro_settings = [
 				'id'            => "{$this->slug}-pro",
 				'parent'        => $this->slug,
-				'label'         => __( '<span style="font-weight: bold;">Black Friday Sale <br>(Up to 80% OFF)</span>', 'wc-affiliate' ),
-				'title'         => __( 'Black Friday Sale <br>(Up to 80% OFF)', 'wc-affiliate' ),
+				'label'         => __( '<span style="font-weight: bold;">Upgrade to Pro</span>', 'wc-affiliate' ),
+				'title'         => __( 'Upgrade to Pro', 'wc-affiliate' ),
 				'icon'          => 'dashicons-chart-line',
-				'header'        => __( 'Black Friday Sale <br>(Up to 80% OFF)', 'wc-affiliate' ),
+				'header'        => __( 'Upgrade to Pro', 'wc-affiliate' ),
 				'sections'      => [
 					'wc_affiliate_upgrade'  => [
 						'id'        => 'wc_affiliate_upgrade',
-						'label'     => __( 'Get Pro ( On Sale )', 'wc-affiliate' ),
+						'label'     => __( 'Upgrade to Pro', 'wc-affiliate' ),
 						'hide_form' => true,
 					],
 				]
@@ -816,7 +816,7 @@ class Settings extends Base {
 	public function redirect_get_pro() {
 		global $pagenow;
 		if ( $pagenow == 'admin.php' && isset($_GET[ 'page' ] ) && $_GET[ 'page' ] == 'wc-affiliate-pro' ) {
-			exit( wp_redirect( 'https://codexpert.io/wc-affiliate/pricing/?utm_source=in+plugin&utm_medium=menu+bar&utm_campaign=black+friday+2024' ) );
+			exit( wp_redirect( 'https://codexpert.io/wc-affiliate/pricing/?utm_source=in+plugin&utm_medium=menu+bar&utm_campaign=8dec24' ) );
 		}
 	}
 }
