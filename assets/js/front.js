@@ -37,7 +37,7 @@ jQuery(function($){
 		if ( WCAFFILIATE.enable_recaptcha ) {
 			var response = grecaptcha.getResponse();
 			if ( response.length == 0 ) {
-			    alert( WCAFFILIATE.recaptcha_message ); 
+			    // alert( WCAFFILIATE.recaptcha_message ); a
 			    e.preventDefault();
 			    return false;
 			}

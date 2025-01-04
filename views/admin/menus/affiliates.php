@@ -119,7 +119,13 @@ unset( $_REQUEST['action2'] );
 		$new_affiliate_url = add_query_arg( [ 'page' => 'affiliates', 'action' => 'add-new-affiliate' ], $admin_url );
 	?>
 	<a class="button" href="<?php echo esc_url( $new_affiliate_url ); ?>"><?php esc_html_e( 'Add New', 'wc-affiliate' ) ?></a>
-	<button class="button button-primary" id="wc-affiliate-export-report-btn" data-params='<?php echo serialize( $_REQUEST ) ?>' data-headings='<?php echo serialize( $_config ) ?>' data-name='affiliates' <?php echo esc_attr( $disabled ); ?>><?php esc_html_e( 'Export Report', 'wc-affiliate' ); ?></button>
+	<button class="button button-primary" id="wc-affiliate-export-report-btn"
+        data-params="<?php echo esc_attr( serialize( array_map( 'sanitize_text_field', $_REQUEST ) ) ); ?>" 
+        data-headings="<?php echo esc_attr( serialize( array_map( 'sanitize_text_field', $_config ) ) ); ?>" 
+        data-name="affiliates"
+        <?php echo esc_attr( $disabled ); ?>>
+        <?php esc_html_e( 'Export Report', 'wc-affiliate' ); ?>
+    </button>
 	</h2>
 	<div class="wf-wrap">
 		<form method="GET">

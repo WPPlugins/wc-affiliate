@@ -33,11 +33,8 @@ class Feature {
 
 	public function __construct( $plugin, $args = [] ) {
 
-		if( ! function_exists( 'get_plugin_data' ) ) {
-			require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
-		}
 		
-		$this->plugin 	= get_plugin_data( $plugin );
+		$this->plugin 	= $plugin;
 
 		$this->args = wp_parse_args( $args, [
 			'server'	=> 'https://my.pluggable.io',

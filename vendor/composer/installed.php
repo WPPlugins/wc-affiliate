@@ -5,7 +5,7 @@
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => 'e1963cf46c8743715512246fdd49a1321ef56b08',
+        'reference' => 'c8431ad6ec889df4b021224a2116c3e560267fc6',
         'name' => '__root__',
         'dev' => true,
     ),
@@ -16,7 +16,7 @@
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => 'e1963cf46c8743715512246fdd49a1321ef56b08',
+            'reference' => 'c8431ad6ec889df4b021224a2116c3e560267fc6',
             'dev_requirement' => false,
         ),
         'codexpert/plugin' => array(
@@ -49,7 +49,7 @@
             'aliases' => array(
                 0 => '9999999-dev',
             ),
-            'reference' => 'e8fac0773b29907f0320b09ac625315479631c85',
+            'reference' => '4e553e5024fec2c6a059df3356e043e47d4351e9',
             'dev_requirement' => false,
         ),
         'pluggable/plugin' => array(

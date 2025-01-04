@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.3.9
+ * Version: 2.4
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  *
@@ -69,9 +69,12 @@ final class Plugin {
         define( 'WCAFFILIATE_DEBUG', apply_filters( 'wc-affiliate_debug', true ) );
 
         // plugin data
-        $this->plugin                = get_plugin_data( WCAFFILIATE );
+        $this->plugin					= [];
         $this->plugin['basename']    = plugin_basename( WCAFFILIATE );
         $this->plugin['file']        = WCAFFILIATE;
+		$this->plugin['TextDomain']  = 'wc-affiliate';
+		$this->plugin['Name']        = __( 'WC Affiliate', 'wc-affiliate' );
+		$this->plugin['Version']		= '2.3.9';
         $this->plugin['server']      = apply_filters( 'wc-affiliate_server', 'https://codexpert.io/dashboard' );
         $this->plugin['min_php']     = '5.6';
         $this->plugin['min_wp']      = '4.0';
@@ -108,7 +111,7 @@ final class Plugin {
 			$admin->action( 'wc_affiliate_daily', 'daily' );
 			$admin->action( 'wp_dashboard_setup', 'dashboard_widget', 99 );
 			$admin->action( 'admin_enqueue_scripts', 'enqueue_scripts' );
-			$admin->action( 'plugins_loaded', 'i18n' );
+			$admin->action( 'init', 'i18n' );
 			$admin->filter( "plugin_action_links_{$this->plugin['basename']}", 'action_links' );
 			$admin->filter( 'plugin_row_meta', 'plugin_row_meta', 10, 2 );
 			$admin->action( 'admin_menu', 'add_menu' );
@@ -141,11 +144,11 @@ final class Plugin {
 			$settings->action( 'admin_bar_menu', 'add_admin_bar', 70 );
 			$settings->action( 'admin_init', 'redirect_get_pro' );
 
-			// Product related classes
+			// // Product related classes
 			$widget			= new Widget( $this->plugin );
-			$survey			= new Survey( WCAFFILIATE );
+			$survey			= new Survey( $this->plugin );
 			$notice			= new Notice( $this->plugin );
-			$deactivator	= new Deactivator( WCAFFILIATE );
+			$deactivator	= new Deactivator( $this->plugin );
 
 		else : // !is_admin() ?
 

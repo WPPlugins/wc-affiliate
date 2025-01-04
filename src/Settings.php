@@ -795,14 +795,14 @@ class Settings extends Base {
 			$pro_settings = [
 				'id'            => "{$this->slug}-pro",
 				'parent'        => $this->slug,
-				'label'         => __( '<span style="font-weight: bold;">Upgrade to Pro</span>', 'wc-affiliate' ),
-				'title'         => __( 'Upgrade to Pro', 'wc-affiliate' ),
+				'label'         => __( '<span style="font-weight: bold;">New Year Sale (Up to 70% off)</span>', 'wc-affiliate' ),
+				'title'         => __( 'New Year Sale (Up to 70% off)', 'wc-affiliate' ),
 				'icon'          => 'dashicons-chart-line',
-				'header'        => __( 'Upgrade to Pro', 'wc-affiliate' ),
+				'header'        => __( 'New Year Sale (Up to 70% off)', 'wc-affiliate' ),
 				'sections'      => [
 					'wc_affiliate_upgrade'  => [
 						'id'        => 'wc_affiliate_upgrade',
-						'label'     => __( 'Upgrade to Pro', 'wc-affiliate' ),
+						'label'     => __( 'New Year Sale (Up to 70% off)', 'wc-affiliate' ),
 						'hide_form' => true,
 					],
 				]

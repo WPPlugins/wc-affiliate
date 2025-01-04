@@ -105,7 +105,7 @@ class Admin extends Base {
 
 	public function upgrade() {
 		$current_time = date_i18n('U');
-		if( ! get_option( 'wc_affiliate_black_notice' ) ){
+		if( ! get_option( 'wc_affiliate_kikoff_notice' ) ){
 			foreach ( wc_affiliate_notices_values() as $id => $notice ) {
 				$data = [
 					'from' => $notice['from'],
@@ -115,7 +115,7 @@ class Admin extends Base {
 				$expiration_duration = $notice['to'] - $current_time; 
 				set_transient( $id, $data,  $expiration_duration );
 			}
-			update_option( 'wc_affiliate_black_notice', 1 );
+			update_option( 'wc_affiliate_kikoff_notice', 1 );
 		}
 	}
 
@@ -901,7 +901,6 @@ class Admin extends Base {
 									<a class="notice-dismiss" href="%1$s"></a>
 								</p>
 								<div class="wc-affiliate-dismissible-notice-content">
-									%5$s
 									<div class="button-wrapper">
 										<a href="%4$s" class="wc-affiliate-dismissible-notice-button" data-id="%2$s">%3$s</a>
 									</div>
@@ -911,7 +910,6 @@ class Admin extends Base {
 							esc_attr( $id ),
 							esc_html( $notice[ 'button' ] ),
 							esc_url( $notice[ 'url' ] ),
-							get_wc_affiliate_countdown_html( $notice[ 'from' ], $notice[ 'countdown_to' ] )
 						);
 						break;	
 					}

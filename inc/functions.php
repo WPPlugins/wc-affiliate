@@ -232,40 +232,39 @@ if( ! function_exists( 'wc_affiliate_notices_values' ) ) :
 function wc_affiliate_notices_values() {
     $current_time 	= date_i18n( 'U' );
     return [
-        'wc_affiliate_promotional_campains' => [
+        'wc_affiliate_kikoff_notice' => [
             'from'   		=> $current_time,
             // 'to'     => $current_time + 48 * HOUR_IN_SECONDS,
-            'to'    		=> strtotime( '2024-12-1 00:00:00' ),
+            'to'    		=> strtotime( '2025-12-1 00:00:00' ),
             'button' 		=> __('Grab Now', 'wc-affiliate'),
             'url'    		=> "https://codexpert.io/wc-affiliate/pricing/?utm_source=in+plugin&utm_medium=notice&utm_campaign=black+friday+2024",
-            'countdown_to' 	=>  strtotime( '2024-12-1 00:00:00' ),
         ],
     ];
 }
 endif;
 
-if( ! function_exists( 'get_wc_affiliate_countdown_html' ) ) :
-	function get_wc_affiliate_countdown_html( $from, $to ) {
-        $to = date_i18n( 'Y/m/d H:i:s', $to );
-		return '
-		<div class="wc-affiliate-countdown" id="wc-affiliate-countdown" data-countdown-end="'.$to.'">
-			<div class="wc-affiliate-count">
-				<span id="days"></span>
-				<label>DAYS</label>
-			</div>
-			<div class="wc-affiliate-count">
-				<span id="hours"></span>
-				<label>HRS</label>
-			</div>
-			<div class="wc-affiliate-count">
-				<span id="minutes"></span>
-				<label>MINS</label>
-			</div>
-			<div class="wc-affiliate-count">
-				<span id="seconds"></span>
-				<label>SEC</label>
-			</div>
-		</div>';
-	}
+// if( ! function_exists( 'get_wc_affiliate_countdown_html' ) ) :
+// 	function get_wc_affiliate_countdown_html( $from, $to ) {
+//         $to = date_i18n( 'Y/m/d H:i:s', $to );
+// 		return '
+// 		<div class="wc-affiliate-countdown" id="wc-affiliate-countdown" data-countdown-end="'.$to.'">
+// 			<div class="wc-affiliate-count">
+// 				<span id="days"></span>
+// 				<label>DAYS</label>
+// 			</div>
+// 			<div class="wc-affiliate-count">
+// 				<span id="hours"></span>
+// 				<label>HRS</label>
+// 			</div>
+// 			<div class="wc-affiliate-count">
+// 				<span id="minutes"></span>
+// 				<label>MINS</label>
+// 			</div>
+// 			<div class="wc-affiliate-count">
+// 				<span id="seconds"></span>
+// 				<label>SEC</label>
+// 			</div>
+// 		</div>';
+// 	}
 	
-endif;
+// endif;
