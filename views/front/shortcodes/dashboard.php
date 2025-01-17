@@ -1,21 +1,18 @@
 <?php
 use Codexpert\WC_Affiliate\Helper;
-// authenticate
-$_status = Helper::get_affiliate_status(); 
+// authenticate.
+$_status = Helper::get_affiliate_status();
 $status  = $_status != '' ? $_status : 'apply';
 
 $is_mail_verified = Helper::is_mail_verified();
 
-if( !is_user_logged_in() ) {
+if ( ! is_user_logged_in() ) {
 	$template = 'login';
-}
-elseif( $status == 'active' ){
+} elseif ( $status == 'active' ) {
 	$template = 'panel';
-}
-elseif( !$is_mail_verified ){
+} elseif ( ! $is_mail_verified ) {
 	$template = 'email-varification';
-}
-else {
+} else {
 	$template = $status;
 }
 

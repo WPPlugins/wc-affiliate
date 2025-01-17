@@ -3,13 +3,14 @@
  * All Shortcode related functions
  */
 namespace Codexpert\WC_Affiliate;
+
 use Codexpert\Plugin\Base;
 
 /**
  * if accessed directly, exit.
  */
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
 
 /**
@@ -19,29 +20,29 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Shortcode extends Base {
 
-    public $plugin;
+	public $plugin;
 
-    public $slug;
+	public $slug;
 
-    public $name;
-    
-    public $version;
+	public $name;
 
-    /**
-     * Constructor function
-     */
-    public function __construct( $plugin ) {
-        $this->plugin   = $plugin;
-        $this->slug     = $this->plugin['TextDomain'];
-        $this->name     = $this->plugin['Name'];
-        $this->version  = $this->plugin['Version'];
-    }
+	public $version;
 
-    public function dashboard() {
-        return Helper::get_template( 'dashboard', 'views/front/shortcodes', [ 'plugin' => $this->plugin ] );
-    }
+	/**
+	 * Constructor function
+	 */
+	public function __construct( $plugin ) {
+		$this->plugin  = $plugin;
+		$this->slug    = $this->plugin['TextDomain'];
+		$this->name    = $this->plugin['Name'];
+		$this->version = $this->plugin['Version'];
+	}
 
-    public function application_form() {
-        return Helper::get_template( 'application-form', 'views/front/shortcodes', [ 'plugin' => $this->plugin ] );
-    }
+	public function dashboard() {
+		return Helper::get_template( 'dashboard', 'views/front/shortcodes', array( 'plugin' => $this->plugin ) );
+	}
+
+	public function application_form() {
+		return Helper::get_template( 'application-form', 'views/front/shortcodes', array( 'plugin' => $this->plugin ) );
+	}
 }

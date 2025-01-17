@@ -9,7 +9,7 @@
 		<p>
 			<?php
 			// Translators: %d is the affiliate's user ID.
-			printf( __( 'Affiliate ID #%d', 'wc-affiliate' ), get_current_user_id() );
+			printf( esc_html__( 'Affiliate ID #%d', 'wc-affiliate' ), (int) esc_html( get_current_user_id() ) );
 			?>
 		</p>
 	</div>

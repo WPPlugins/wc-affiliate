@@ -5,9 +5,10 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.4
+ * Version: 2.5
  * Text Domain: wc-affiliate
  * Domain Path: /languages
+ * Requires Plugins: woocommerce
  *
  * WC Affiliate is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,6 +22,7 @@
  */
 
 namespace Codexpert\WC_Affiliate;
+
 use Codexpert\Plugin\Widget;
 use Codexpert\Plugin\Notice;
 use Pluggable\Marketing\Survey;
@@ -35,15 +37,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Main class for the plugin
+ *
  * @package Plugin
  * @author codexpert <hello@codexpert.io>
  */
 final class Plugin {
-	
+
 	public static $_instance;
 
 	public $plugin;
-	
+
 	public function __construct() {
 		$this->include();
 		$this->define();
@@ -54,40 +57,40 @@ final class Plugin {
 	 * Includes files
 	 */
 	public function include() {
-		require_once( dirname( __FILE__ ) . '/vendor/autoload.php' );
-		require_once( dirname( __FILE__ ) . '/inc/functions.php' );
+		require_once __DIR__ . '/vendor/autoload.php';
+		require_once __DIR__ . '/inc/functions.php';
 	}
 
 	/**
 	 * Define variables and constants
 	 */
 	public function define() {
-        // constants
-        define( 'WCAFFILIATE', __FILE__ );
-        define( 'WCAFFILIATE_DIR', dirname( WCAFFILIATE ) );
-        define( 'WOOLEMENTOR_ASSETS', plugins_url( 'assets', WCAFFILIATE ) );
-        define( 'WCAFFILIATE_DEBUG', apply_filters( 'wc-affiliate_debug', true ) );
+		// constants.
+		define( 'WCAFFILIATE', __FILE__ );
+		define( 'WCAFFILIATE_DIR', dirname( WCAFFILIATE ) );
+		define( 'WOOLEMENTOR_ASSETS', plugins_url( 'assets', WCAFFILIATE ) );
+		define( 'WCAFFILIATE_DEBUG', apply_filters( 'wc-affiliate_debug', true ) );
 
-        // plugin data
-        $this->plugin					= [];
-        $this->plugin['basename']    = plugin_basename( WCAFFILIATE );
-        $this->plugin['file']        = WCAFFILIATE;
-		$this->plugin['TextDomain']  = 'wc-affiliate';
-		$this->plugin['Name']        = __( 'WC Affiliate', 'wc-affiliate' );
-		$this->plugin['Version']		= '2.3.9';
-        $this->plugin['server']      = apply_filters( 'wc-affiliate_server', 'https://codexpert.io/dashboard' );
-        $this->plugin['min_php']     = '5.6';
-        $this->plugin['min_wp']      = '4.0';
-        $this->plugin['doc_id']      = 11009;
-        $this->plugin['depends']     = [ 'woocommerce/woocommerce.php' => 'WooCommerce' ];
-    }
+		// plugin data.
+		$this->plugin               = array();
+		$this->plugin['basename']   = plugin_basename( WCAFFILIATE );
+		$this->plugin['file']       = WCAFFILIATE;
+		$this->plugin['TextDomain'] = 'wc-affiliate';
+		$this->plugin['Name']       = __( 'WC Affiliate', 'wc-affiliate' );
+		$this->plugin['Version']    = '2.3.9';
+		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://codexpert.io/dashboard' );
+		$this->plugin['min_php']    = '5.6';
+		$this->plugin['min_wp']     = '4.0';
+		$this->plugin['doc_id']     = 11009;
+		$this->plugin['depends']    = array( 'woocommerce/woocommerce.php' => 'WooCommerce' );
+	}
 
 	/**
 	 * Hooks
 	 */
 	public function hook() {
 
-		if( is_admin() ) :
+		if ( is_admin() ) :
 
 			/**
 			 * Setup wizard facing hooks
@@ -127,11 +130,13 @@ final class Plugin {
 			$admin->action( 'cx-plugin_tablenav', 'custom_table_data_filter', 10, 2 );
 			$admin->action( 'cx-settings-after-title', 'custom_button' );
 			$admin->action( 'admin_init', 'bulk_actions' );
-		    $admin->action( 'woocommerce_order_status_changed', 'update_referral_status', 10, 4);
-		    $admin->action( 'wc-affiliate-after_chart', 'add_overlay', 10, 2 );
- 			$admin->action( 'admin_notices', 'admin_notices' );
-			$admin->action('admin_footer', 'upgrade');
-		    $admin->action( 'woocommerce_subscription_renewal_payment_complete', 'reorder_subscription', 10, 2 );
+			$admin->action( 'woocommerce_order_status_changed', 'update_referral_status', 10, 4 );
+			$admin->action( 'wc-affiliate-after_chart', 'add_overlay', 10, 2 );
+			$admin->action( 'admin_notices', 'admin_notices' );
+			$admin->action( 'admin_footer', 'upgrade' );
+			$admin->action( 'woocommerce_subscription_renewal_payment_complete', 'reorder_subscription', 10, 2 );
+			$admin->filter( 'wp_kses_allowed_html', 'allow_extra_html_tags' );
+
 
 			/**
 			 * Settings related hooks
@@ -145,10 +150,10 @@ final class Plugin {
 			$settings->action( 'admin_init', 'redirect_get_pro' );
 
 			// // Product related classes
-			$widget			= new Widget( $this->plugin );
-			$survey			= new Survey( $this->plugin );
-			$notice			= new Notice( $this->plugin );
-			$deactivator	= new Deactivator( $this->plugin );
+			$widget      = new Widget( $this->plugin );
+			$survey      = new Survey( $this->plugin );
+			$notice      = new Notice( $this->plugin );
+			$deactivator = new Deactivator( $this->plugin );
 
 		else : // !is_admin() ?
 
@@ -225,7 +230,6 @@ final class Plugin {
 		$ajax->priv( 'wca-import-data', 'import_data' );
 		$ajax->all( 'wc_affiliate_dismiss_notice', 'wc_affiliate_dismiss_callback' );
 
-
 		/**
 		 * Email hooks
 		 *
@@ -249,7 +253,7 @@ final class Plugin {
 		 * Executes on both the admin area and front area
 		 */
 		$common = new Common( $this->plugin );
-		$common->action('ajax_query_attachments_args', 'show_current_user_attachments');
+		$common->action( 'ajax_query_attachments_args', 'show_current_user_attachments' );
 	}
 
 	/**

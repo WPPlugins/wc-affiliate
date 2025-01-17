@@ -6,7 +6,20 @@ namespace Composer\Autoload;
 
 class ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad
 {
+    public static $files = array (
+        '3937806105cc8e221b8fa8db5b70d2f2' => __DIR__ . '/..' . '/wp-cli/mustangostang-spyc/includes/functions.php',
+        'be01b9b16925dcb22165c40b46681ac6' => __DIR__ . '/..' . '/wp-cli/php-cli-tools/lib/cli/cli.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
+        'S' => 
+        array (
+            'Symfony\\Component\\Finder\\' => 25,
+        ),
+        'M' => 
+        array (
+            'Mustangostang\\' => 14,
+        ),
         'C' => 
         array (
             'Codexpert\\WC_Affiliate\\' => 23,
@@ -14,9 +27,41 @@ class ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad
     );
 
     public static $prefixDirsPsr4 = array (
+        'Symfony\\Component\\Finder\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/symfony/finder',
+        ),
+        'Mustangostang\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/wp-cli/mustangostang-spyc/src',
+        ),
         'Codexpert\\WC_Affiliate\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src',
+        ),
+    );
+
+    public static $prefixesPsr0 = array (
+        'c' => 
+        array (
+            'cli' => 
+            array (
+                0 => __DIR__ . '/..' . '/wp-cli/php-cli-tools/lib',
+            ),
+        ),
+        'W' => 
+        array (
+            'WP_CLI\\' => 
+            array (
+                0 => __DIR__ . '/..' . '/wp-cli/wp-cli/php',
+            ),
+        ),
+        'M' => 
+        array (
+            'Mustache' => 
+            array (
+                0 => __DIR__ . '/..' . '/mustache/mustache/src',
+            ),
         ),
     );
 
@@ -35,6 +80,8 @@ class ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad
         'Pluggable\\Marketing\\Survey' => __DIR__ . '/..' . '/pluggable/marketing/src/Survey.php',
         'Pluggable\\Plugin\\License' => __DIR__ . '/..' . '/pluggable/plugin/src/License.php',
         'Pluggable\\Plugin\\Update' => __DIR__ . '/..' . '/pluggable/plugin/src/Update.php',
+        'WP_CLI' => __DIR__ . '/..' . '/wp-cli/wp-cli/php/class-wp-cli.php',
+        'WP_CLI_Command' => __DIR__ . '/..' . '/wp-cli/wp-cli/php/class-wp-cli-command.php',
         'mukto90\\Ncrypt' => __DIR__ . '/..' . '/mukto90/ncrypt/src/class.ncrypt.php',
     );
 
@@ -43,6 +90,7 @@ class ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad::$prefixDirsPsr4;
+            $loader->prefixesPsr0 = ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad::$prefixesPsr0;
             $loader->classMap = ComposerStaticInit1ededd9f61c7bc4853247373c3c985ad::$classMap;
 
         }, null, ClassLoader::class);

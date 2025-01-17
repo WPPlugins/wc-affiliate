@@ -1,3 +1,3 @@
-<?php 
+<?php
 
-echo do_shortcode( "[wc-affiliate-application-form]" );
+echo do_shortcode( '[wc-affiliate-application-form]' );

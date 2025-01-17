@@ -20,5 +20,7 @@ return array(
     'Pluggable\\Marketing\\Survey' => $vendorDir . '/pluggable/marketing/src/Survey.php',
     'Pluggable\\Plugin\\License' => $vendorDir . '/pluggable/plugin/src/License.php',
     'Pluggable\\Plugin\\Update' => $vendorDir . '/pluggable/plugin/src/Update.php',
+    'WP_CLI' => $vendorDir . '/wp-cli/wp-cli/php/class-wp-cli.php',
+    'WP_CLI_Command' => $vendorDir . '/wp-cli/wp-cli/php/class-wp-cli-command.php',
     'mukto90\\Ncrypt' => $vendorDir . '/mukto90/ncrypt/src/class.ncrypt.php',
 );

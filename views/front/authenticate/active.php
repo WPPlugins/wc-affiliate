@@ -1,5 +1,5 @@
 <p class="wf-notice success">
-	<?php 
+	<?php
 	$dashboard = Codexpert\WC_Affiliate\Helper::get_option( 'wc_affiliate_basic', 'dashboard' );
-	printf( __( 'You\'re already our Affiliate.', 'wc-affiliate' ) . __( ' Go to ', 'wc-affiliate' ) . '<a href="%s">'. __( 'Dashboard', 'wc-affiliate' ) .'</a>', get_permalink( $dashboard ) ); ?>
+	printf( esc_html__( 'You\'re already our Affiliate.', 'wc-affiliate' ) . esc_html__( ' Go to ', 'wc-affiliate' ) . '<a href="%s">' . esc_html__( 'Dashboard', 'wc-affiliate' ) . '</a>', esc_html( get_permalink( $dashboard ) ) ); ?>
 </p>

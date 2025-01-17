@@ -3,13 +3,14 @@
  * All Template facing functions
  */
 namespace Codexpert\WC_Affiliate;
+
 use Codexpert\Plugin\Base;
 
 /**
- * if accessed directly, exit.
+ * If accessed directly, exit.
  */
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
 
 /**
@@ -19,61 +20,61 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Template extends Base {
 
-    public $plugin;
+	public $plugin;
 
-    public $slug;
+	public $slug;
 
-    public $name;
-    
-    public $version;
+	public $name;
 
-    /**
-     * Constructor function
-     */
-    public function __construct( $plugin ) {
-        $this->plugin   = $plugin;
-        $this->slug     = $this->plugin['TextDomain'];
-        $this->name     = $this->plugin['Name'];
-        $this->version  = $this->plugin['Version'];
-    }
+	public $version;
 
-    public function dashboard( $template = 'panel' ) {
-        if ( $template == 'panel' ) {
-            $template_path = 'views/front/shortcodes/dashboard';
-        }
-        else{
-            $template_path = 'views/front/authenticate';
-        }
-        echo Helper::get_template( $template, $template_path, [ 'plugin' => $this->plugin ] );
-    }
+	/**
+	 * Constructor function
+	 */
+	public function __construct( $plugin ) {
+		$this->plugin  = $plugin;
+		$this->slug    = $this->plugin['TextDomain'];
+		$this->name    = $this->plugin['Name'];
+		$this->version = $this->plugin['Version'];
+	}
 
-    public function profile() {
-        echo Helper::get_template( 'profile', 'views/front/shortcodes/dashboard', [ 'plugin' => $this->plugin ] );
-    }
+	public function dashboard( $template = 'panel' ) {
 
-    public function navigation() {
-        echo Helper::get_template( 'navigation', 'views/front/shortcodes/dashboard', [ 'plugin' => $this->plugin ] );
-    }
+		if ( $template === 'panel' ) {
+			$template_path = 'views/front/shortcodes/dashboard';
+		} else {
+			$template_path = 'views/front/authenticate';
+		}
+		echo wp_kses_post( Helper::get_template( $template, $template_path, array( 'plugin' => $this->plugin ) ) );
+	}
 
-    public function tab_content( $tab ) {
-        $tab_content = Helper::get_template( $tab, 'views/front/shortcodes/dashboard/tabs', [ 'plugin' => $this->plugin ] );
+	public function profile() {
+		echo wp_kses_post( Helper::get_template( 'profile', 'views/front/shortcodes/dashboard', array( 'plugin' => $this->plugin ) ) );
+	}
 
-        echo apply_filters( 'wc-affiliate-shortcodes_dashboard_content', $tab_content, $tab );
-    }
+	public function navigation() {
+		echo wp_kses_post( Helper::get_template( 'navigation', 'views/front/shortcodes/dashboard', array( 'plugin' => $this->plugin ) ) );
+	}
 
-    public function report() {
-        echo Helper::get_template( 'report', 'views/admin/report', [ 'plugin' => $this->plugin ] );
-    }
+	public function tab_content( $tab ) {
+		$tab_content = wp_kses_post( Helper::get_template( $tab, 'views/front/shortcodes/dashboard/tabs', array( 'plugin' => $this->plugin ) ) );
 
-    public function review_user() {
-        echo Helper::get_template( 'review-user', 'views/admin/user', [ 'plugin' => $this->plugin ] );
-    }
+		echo wp_kses_post( apply_filters( 'wc-affiliate-shortcodes_dashboard_content', $tab_content, $tab ) );
+	}
 
-    public function transaction_form() {
-        echo Helper::get_template( 'transaction-form', 'views/admin/user', [ 'plugin' => $this->plugin ] );
-    }
+	public function report() {
+		echo wp_kses_post( Helper::get_template( 'report', 'views/admin/report', array( 'plugin' => $this->plugin ) ) );
+	}
 
-    public function new_affiliate_form() {
-        echo Helper::get_template( 'new-affiliate-form', 'views/admin/user', [ 'plugin' => $this->plugin ] );
-    }
+	public function review_user() {
+		echo wp_kses_post( Helper::get_template( 'review-user', 'views/admin/user', array( 'plugin' => $this->plugin ) ) );
+	}
+
+	public function transaction_form() {
+		echo wp_kses_post( Helper::get_template( 'transaction-form', 'views/admin/user', array( 'plugin' => $this->plugin ) ) );
+	}
+
+	public function new_affiliate_form() {
+		echo wp_kses_post( Helper::get_template( 'new-affiliate-form', 'views/admin/user', array( 'plugin' => $this->plugin ) ) );
+	}
 }

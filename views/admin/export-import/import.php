@@ -3,7 +3,7 @@
 		<?php wp_nonce_field( 'wc-affiliate' ); ?>
 		<input type="hidden" name="action" value="wf-import-report">
 		<p>
-			<label for="csv"><?php _e( 'Choose File', 'wc-affiliate' ); ?></label>
+			<label for="csv"><?php esc_html_e( 'Choose File', 'wc-affiliate' ); ?></label>
 			<input type="file" name="csv" id="csv">
 		</p>
 		<p>

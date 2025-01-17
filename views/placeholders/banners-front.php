@@ -1,58 +1,58 @@
 <?php
 use Codexpert\WC_Affiliate\Helper;
 
-$placeholder = plugins_url( "/assets/img/banner.png", WCAFFILIATE );	
-$ref_key	= wc_affiliate_get_ref_key();
-$token		= Helper::get_token();
-$affiliate_url 	= add_query_arg( $ref_key, $token, home_url() );
-$dummy_banners = [
-	[
-		'title' => __( 'Dummy 1', 'wc-affiliate' ),
-		'desc' => "Banner Description goes here",
-		'img_url' => plugins_url( "/assets/img/logo.png", WCAFFILIATE ),
-		'size' => '623x564px',
-		'code' => "<a href='https://codexpert.io/wc-affiliate'><img src='" . plugins_url( "/assets/img/logo.png", WCAFFILIATE ) . "'>",
-	],
-	[
-		'title' => __( 'Dummy 2', 'wc-affiliate' ),
-		'desc' => "Banner Description goes here",
-		'img_url' => plugins_url( "/assets/img/logo.png", WCAFFILIATE ),
-		'size' => '623x564px',
-		'code' => "<a href='https://codexpert.io/wc-affiliate'><img src='" . plugins_url( "/assets/img/logo.png", WCAFFILIATE ) . "'>",
-	],
-];
+$placeholder   = plugins_url( '/assets/img/banner.png', WCAFFILIATE );
+$ref_key       = wc_affiliate_get_ref_key();
+$token         = Helper::get_token();
+$affiliate_url = add_query_arg( $ref_key, $token, home_url() );
+$dummy_banners = array(
+	array(
+		'title'   => __( 'Dummy 1', 'wc-affiliate' ),
+		'desc'    => 'Banner Description goes here',
+		'img_url' => plugins_url( '/assets/img/logo.png', WCAFFILIATE ),
+		'size'    => '623x564px',
+		'code'    => "<a href='https://codexpert.io/wc-affiliate'><img src='" . plugins_url( '/assets/img/logo.png', WCAFFILIATE ) . "'>",
+	),
+	array(
+		'title'   => __( 'Dummy 2', 'wc-affiliate' ),
+		'desc'    => 'Banner Description goes here',
+		'img_url' => plugins_url( '/assets/img/logo.png', WCAFFILIATE ),
+		'size'    => '623x564px',
+		'code'    => "<a href='https://codexpert.io/wc-affiliate'><img src='" . plugins_url( '/assets/img/logo.png', WCAFFILIATE ) . "'>",
+	),
+);
 
-echo Helper::pro_notice();
+echo wp_kses_post( Helper::pro_notice() );
 ?>
 <div class="wf-dashboard-panel-head wf-dashboard-urlg-header">
 	<div class="wf-dashboard-panel-head-title">
-		<h3><?php _e( 'Banners', 'wc-affiliate' ) ?></h3>
+		<h3><?php esc_html_e( 'Banners', 'wc-affiliate' ); ?></h3>
 	</div>
 </div>
 
 <div class="wf-banner-panel">	
 	<div class="wf-url-inputs">
 		<input type="text" name="wf_url" id="wf-banner-url" value="<?php echo esc_url( $affiliate_url ); ?>">
-		<button class="button wf-button" id="wf-banner-url-generator"> <?php _e( 'Change Url', 'wc-affiliate' ) ?> </button>
+		<button class="button wf-button" id="wf-banner-url-generator"> <?php esc_html_e( 'Change Url', 'wc-affiliate' ); ?> </button>
 	</div>
 	<div class="wf-banner-content">
 		<table>
 			<thead>
 				<tr>
-					<th><?php _e( 'Banner Name', 'wc-affiliate' ); ?></th>
-					<th><?php _e( 'Banner Image', 'wc-affiliate' ); ?></th>
-					<th><?php _e( 'Size', 'wc-affiliate' ); ?></th>
-					<th><?php _e( 'Code', 'wc-affiliate' ); ?></th>
+					<th><?php esc_html_e( 'Banner Name', 'wc-affiliate' ); ?></th>
+					<th><?php esc_html_e( 'Banner Image', 'wc-affiliate' ); ?></th>
+					<th><?php esc_html_e( 'Size', 'wc-affiliate' ); ?></th>
+					<th><?php esc_html_e( 'Code', 'wc-affiliate' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
-			<?php 
-			$args	= array(
-				'post_type'			=>	'banner',
-				'posts_per_page'	=>	-1,
+			<?php
+			$args = array(
+				'post_type'      => 'banner',
+				'posts_per_page' => -1,
 			);
-			foreach ( $dummy_banners as $key => $banner ):
-			?>
+			foreach ( $dummy_banners as $key => $banner ) :
+				?>
 					
 				<tr>
 					<td class="wf-banner-name">
