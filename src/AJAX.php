@@ -601,112 +601,113 @@ class AJAX extends Base {
 	}
 
 	public function export_table_report() {
+	    global $wpdb;
 
-		global $wpdb;
+	    // Sanitize and validate the table name
+	    $name = isset($_POST['name']) ? sanitize_text_field($_POST['name']) : '';
+	    $allowed_tables = ['transactions', 'shortlinks', 'visits', 'referrals']; // Specify allowed tables
+	    if ( ! in_array( $name, $allowed_tables, true ) ) {
+	        wp_die( __( 'Invalid table name.', 'wc-affiliate' ) );
+	    }
 
-		$name    = sanitize_text_field( $_POST['name'] );
-		$table   = "{$wpdb->prefix}wca_{$name}";
-		$sql     = "SELECT * FROM $table";
-		$results = $wpdb->get_results( $sql );
+	    // Define the table
+	    $table = "{$wpdb->prefix}wca_{$name}";
+	    if ( is_multisite() ) {
+	        $blog_id = get_current_blog_id();
+	        $table = "{$wpdb->base_prefix}{$blog_id}_wca_{$name}";
+	    }
 
-		$data = array();
-		if ( $name == 'transactions' ) {
-			$headings = array(
-				'affiliate',
-				'amount',
-				'payment_method',
-				'txn_id',
-				'request_at',
-				'process_at',
-				'status',
-			);
+	    // Validate table existence
+	    $table_exists = $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $table ) );
+	    if ( $table_exists !== $table ) {
+	        wp_die( __( 'Table does not exist.', 'wc-affiliate' ) );
+	    }
 
-			foreach ( $results as $result ) {
-				$data[] = array(
-					'affiliate'      => $result->affiliate,
-					'amount'         => $result->amount,
-					'payment_method' => $result->payment_method,
-					'txn_id'         => $result->txn_id,
-					'request_at'     => $result->request_at,
-					'process_at'     => $result->process_at,
-					'status'         => $result->status,
-				);
-			}
-		} elseif ( $name == 'shortlinks' ) {
-			$headings = array(
-				'affiliate',
-				'page_url',
-				'campaign',
-				'identifier',
-				'time',
-			);
+	    // Fetch data from the database
+	    $results = $wpdb->get_results( "SELECT * FROM $table" );
 
-			foreach ( $results as $result ) {
-				$data[] = array(
-					'affiliate'  => $result->affiliate,
-					'page_url'   => $result->page_url,
-					'campaign'   => $result->campaign,
-					'identifier' => $result->identifier,
-					'time'       => $result->time,
-				);
-			}
-		} elseif ( $name == 'visits' ) {
-			$headings = array(
-				'referral',
-				'page_url',
-				'referrer_url',
-				'campaign',
-				'ip',
-				'time',
-			);
+	    if ( empty( $results ) ) {
+	        wp_die( __( 'No data found for export.', 'wc-affiliate' ) );
+	    }
 
-			foreach ( $results as $result ) {
-				$data[] = array(
-					'referral'     => $result->referral,
-					'page_url'     => $result->page_url,
-					'referrer_url' => $result->referrer_url,
-					'campaign'     => $result->campaign,
-					'ip'           => $result->ip,
-					'time'         => $result->time,
-				);
-			}
-		} elseif ( $name == 'referrals' ) {
-			$headings = array(
-				'affiliate',
-				'visit',
-				'order_id',
-				'products',
-				'order_total',
-				'commission',
-				'payment_status',
-				'time',
-			);
+	    $data = [];
+	    $headings = [];
 
-			foreach ( $results as $result ) {
-				$data[] = array(
-					'affiliate'      => $result->affiliate,
-					'visit'          => $result->visit,
-					'order_id'       => $result->order_id,
-					'products'       => $result->products,
-					'order_total'    => $result->order_total,
-					'commission'     => $result->commission,
-					'payment_status' => $result->payment_status,
-					'time'           => $result->time,
-				);
-			}
-		}
+	    // Map results based on the table name
+	    switch ( $name ) {
+	        case 'transactions':
+	            $headings = [ 'affiliate', 'amount', 'payment_method', 'txn_id', 'request_at', 'process_at', 'status' ];
+	            foreach ( $results as $result ) {
+	                $data[] = [
+	                    'affiliate'      => $result->affiliate,
+	                    'amount'         => $result->amount,
+	                    'payment_method' => $result->payment_method,
+	                    'txn_id'         => $result->txn_id,
+	                    'request_at'     => date( 'Y-m-d H:i:s', $result->request_at ),
+	                    'process_at'     => date( 'Y-m-d H:i:s', $result->process_at ),
+	                    'status'         => $result->status,
+	                ];
+	            }
+	            break;
 
-		$output = fopen( 'php://output', 'w' );
-		fputcsv( $output, $headings );
+	        case 'shortlinks':
+	            $headings = [ 'affiliate', 'page_url', 'campaign', 'identifier', 'time' ];
+	            foreach ( $results as $result ) {
+	                $data[] = [
+	                    'affiliate'  => $result->affiliate,
+	                    'page_url'   => $result->page_url,
+	                    'campaign'   => $result->campaign,
+	                    'identifier' => $result->identifier,
+	                    'time'       => date( 'Y-m-d H:i:s', $result->time ),
+	                ];
+	            }
+	            break;
 
-		foreach ( $data as $row ) {
-			fputcsv( $output, (array) $row );
-		}
+	        case 'visits':
+	            $headings = [ 'referral', 'page_url', 'referrer_url', 'campaign', 'ip', 'time' ];
+	            foreach ( $results as $result ) {
+	                $data[] = [
+	                    'referral'     => $result->referral,
+	                    'page_url'     => $result->page_url,
+	                    'referrer_url' => $result->referrer_url,
+	                    'campaign'     => $result->campaign,
+	                    'ip'           => $result->ip,
+	                    'time'         => date( 'Y-m-d H:i:s', $result->time ),
+	                ];
+	            }
+	            break;
 
-		fclose( $output );
-		wp_die();
+	        case 'referrals':
+	            $headings = [ 'affiliate', 'visit', 'order_id', 'products', 'order_total', 'commission', 'payment_status', 'time' ];
+	            foreach ( $results as $result ) {
+	                $data[] = [
+	                    'affiliate'      => $result->affiliate,
+	                    'visit'          => $result->visit,
+	                    'order_id'       => $result->order_id,
+	                    'products'       => maybe_unserialize( $result->products ),
+	                    'order_total'    => $result->order_total,
+	                    'commission'     => $result->commission,
+	                    'payment_status' => $result->payment_status,
+	                    'time'           => date( 'Y-m-d H:i:s', $result->time ),
+	                ];
+	            }
+	            break;
+	    }
+
+	    // Set headers for CSV download
+	    header( 'Content-Type: text/csv' );
+	    header( 'Content-Disposition: attachment;filename=' . esc_attr( $name ) . '-export.csv' );
+
+	    // Output the CSV data
+	    $output = fopen( 'php://output', 'w' );
+	    fputcsv( $output, $headings );
+	    foreach ( $data as $row ) {
+	        fputcsv( $output, $row );
+	    }
+	    fclose( $output );
+
+	    wp_die();
 	}
-
 
 	/**
 	 * Process payout and insert transaction
