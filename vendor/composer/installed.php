@@ -5,7 +5,7 @@
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '9cb7e9a04f0178ba6dfa9d379fbf512ec29752cd',
+        'reference' => 'f6fa345ab0cb01b208154aa5395a37a52f7899cb',
         'name' => '__root__',
         'dev' => false,
     ),
@@ -16,7 +16,7 @@
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '9cb7e9a04f0178ba6dfa9d379fbf512ec29752cd',
+            'reference' => 'f6fa345ab0cb01b208154aa5395a37a52f7899cb',
             'dev_requirement' => false,
         ),
         'codexpert/plugin' => array(
@@ -62,12 +62,14 @@
             'dev_requirement' => false,
         ),
         'pluggable/plugin' => array(
-            'pretty_version' => '0.98.1',
-            'version' => '0.98.1.0',
+            'pretty_version' => 'dev-master',
+            'version' => 'dev-master',
             'type' => 'library',
             'install_path' => __DIR__ . '/../pluggable/plugin',
-            'aliases' => array(),
-            'reference' => 'd156ae625e596e2877fc941ba9a7b21826a6a383',
+            'aliases' => array(
+                0 => '9999999-dev',
+            ),
+            'reference' => '1ce640c37aa4ff32dc1b7107ad140d6255047bc3',
             'dev_requirement' => false,
         ),
         'symfony/finder' => array(

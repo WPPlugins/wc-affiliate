@@ -45,6 +45,12 @@ class License {
 	 */
 	public $validating = false;
 
+	public $file;
+
+	public $args;
+
+	public $item_id;
+
 	/**
 	 * @param string $plugin the plugin __FILE__
 	 * 
@@ -54,13 +60,10 @@ class License {
 	 * 		string $server the API server
 	 * ]
 	 */
-	public function __construct( $plugin,$args = [] ) {
+	public function __construct( $plugin, $args = [] ) {
 
-		if( ! function_exists( 'get_plugin_data' ) ) {
-			require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
-		}
-
-		$this->plugin 	= get_plugin_data( $plugin );
+		$this->plugin 	= $plugin;
+		$this->file 	= $plugin['file'];
 		$this->slug		= $this->plugin['TextDomain'];
 		$this->name		= $this->plugin['Name'];
 
@@ -74,14 +77,16 @@ class License {
 		$this->redirect 	= $this->args['redirect'];
 		$this->item_id		= $this->args['item_id'];
 		
-		$this->plugin['license'] = $this;
+		$this->plugin['license']	= $this;
+		$this->plugin['basename'] = plugin_basename( $this->file );
 		$update	= new Update( $this->plugin, $this->server );
 
 		$this->hooks();
 	}
 
 	public function hooks() {
-		register_activation_hook( __FILE__, [ $this, 'install' ] );
+		register_activation_hook( $this->file, [ $this, 'install' ] );
+		register_deactivation_hook( $this->file, [ $this, 'uninstall' ] );
 		add_action( 'pluggable-daily', [ $this, 'validate' ] );
 		add_action( 'admin_init', [ $this, 'init' ] );
 		add_action( 'admin_notices', [ $this, 'show_notices' ] );
@@ -94,12 +99,18 @@ class License {
 	 * @since 1.0
 	 */
 	public function install() {
-		/**
-		 * Schedule an event to sync help docs
-		 */
 		if ( ! wp_next_scheduled ( 'pluggable-daily' )) {
 		    wp_schedule_event( time(), 'daily', 'pluggable-daily' );
 		}
+	}
+
+	/**
+	 * Uninstaller. Runs once when the plugin is deactivated.
+	 *
+	 * @since 1.0
+	 */
+	public function uninstall() {
+		wp_clear_scheduled_hook( 'pluggable-daily' );
 	}
 
 	public function validate() {
@@ -168,7 +179,7 @@ class License {
 			$notice = '';
 			$notice .= '<p>' . sprintf( __( '<strong>ALERT:</strong> In order to enjoy the features of <strong>%1$s</strong>, you need to activate the license first. Sorry, but the plugin won\'t work without activation! Please <a href="%2$s">activate it now</a>.', 'pluggable' ), $this->name, $this->get_activation_url() ) . '</p>';
 
-			echo '<div class="notice notice-error">' . $notice . '</div>';
+			echo '<div class="notice notice-error cx-notice cx-shadow">' . $notice . '</div>';
 		}
 
 		// about to expire?
@@ -177,16 +188,16 @@ class License {
 			$notice = '';
 			$notice .= '<p>' . sprintf( __( '<strong>ALERT:</strong> Your license for <strong>%1$s</strong> is about to expire in <strong>%2$s</strong>. The plugin will stop working without a valid license key. <a href="%3$s">Renew your license</a> now and get a special <strong>%4$s discount</strong>!', 'pluggable' ), $this->name, human_time_diff( $expiry, time() ), $this->get_renewal_url(), '20%' ) . '</p>';
 
-			echo '<div class="notice notice-error">' . $notice . '</div>';
+			echo '<div class="notice notice-error cx-notice cx-shadow">' . $notice . '</div>';
 		}
 
 		// expired to invalid license?
-		if( $this->_is_activated() && ( $this->_is_invalid() || $this->_is_expired() ) && apply_filters( 'pluggable-show_validation_notice', true, $this->plugin ) ) {
+		if( $this->_is_activated() && ( $this->_is_invalid() || $this->_is_expired() ) && apply_filters( 'pluggable-show_validation_notice', false, $this->plugin ) ) {
 
 			$notice = '';
 			$notice .= '<p>' . sprintf( __( '<strong>WARNING:</strong> It looks like <strong>%1$s</strong> can\'t connect to our server and is unable to receive updates! The plugin might stop working if it\'s not connected. <a href="%2$s">Reconnect Now</a>.', 'pluggable' ), $this->name, $this->get_deactivation_url() ) . '</p>';
 
-			echo '<div class="notice notice-warning">' . $notice . '</div>';
+			echo '<div class="notice notice-warning cx-notice cx-shadow">' . $notice . '</div>';
 		}
 	}
 
@@ -280,7 +291,7 @@ class License {
 			'url'			=> home_url()
 		];
 
-		$response		= wp_remote_post( $this->server, [ 'timeout' => 15, 'sslverify' => false, 'body' => $api_params ] );
+		$response		= wp_remote_get( $this->server, [ 'timeout' => 15, 'sslverify' => false, 'body' => $api_params ] );
 		
 		$license_data	= json_decode( wp_remote_retrieve_body( $response ) );
 

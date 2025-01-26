@@ -102,7 +102,7 @@ class Helper extends Base {
 	 * @param string $sub_dir sub-directory under base directory
 	 * @param array  $fields fields of the form
 	 */
-	public static function get_template( $slug, $base = 'views', $args = null ) {
+	public static function get_template( $slug, $base = 'views', $args = null, $is_return = true ) {
 
 		// templates can be placed in this directory
 		$overwrite_template_dir = apply_filters( 'wc_affiliate_template_overwrite_dir', get_stylesheet_directory() . '/wc-affiliate/', $slug, $base, $args );
@@ -117,19 +117,37 @@ class Helper extends Base {
 		$overwrite_template_path = $overwrite_template_dir . $slug . '.php';
 
 		// if template is found in overwrite directory
-		if ( file_exists( $overwrite_template_path ) ) {
-			ob_start();
-			include $overwrite_template_path;
-			return ob_get_clean();
-		}
-		// otherwise use default one
-		elseif ( file_exists( $plugin_template_path ) ) {
-			ob_start();
-			include $plugin_template_path;
-			return ob_get_clean();
+		if( $is_return ) {
+
+			if ( file_exists( $overwrite_template_path ) ) {
+				ob_start();
+				include $overwrite_template_path;
+				return ob_get_clean();
+			}
+			// otherwise use default one
+			elseif ( file_exists( $plugin_template_path ) ) {
+				ob_start();
+				include $plugin_template_path;
+				return ob_get_clean();
+			} else {
+				return __( 'Template not found!', 'wc-affiliate' );
+			}
+
 		} else {
-			return __( 'Template not found!', 'wc-affiliate' );
+			
+			if ( file_exists( $overwrite_template_path ) ) {
+				include $overwrite_template_path;
+				return;
+			}
+			// otherwise use default one
+			elseif ( file_exists( $plugin_template_path ) ) {
+				include $plugin_template_path;
+				return;
+			} else {
+				return __( 'Template not found!', 'wc-affiliate' );
+			}
 		}
+		
 	}
 
 	/**

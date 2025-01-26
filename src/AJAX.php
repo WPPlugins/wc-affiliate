@@ -419,7 +419,7 @@ class AJAX extends Base {
 		}
 		$affiliate_link = add_query_arg( $args, $given_url );
 
-		// generate shortlink
+		// generate shortlink.
 		do_action( 'wc-affiliate-after_generate_url', $_POST, $affiliate_link );
 
 		$response['status']         = 1;
@@ -623,8 +623,9 @@ class AJAX extends Base {
 	        wp_die( __( 'Table does not exist.', 'wc-affiliate' ) );
 	    }
 
-	    // Fetch data from the database
-	    $results = $wpdb->get_results( "SELECT * FROM $table" );
+	    // Safely construct and execute the query
+	    $query = "SELECT * FROM " . esc_sql( $table );
+	    $results = $wpdb->get_results( $query );
 
 	    if ( empty( $results ) ) {
 	        wp_die( __( 'No data found for export.', 'wc-affiliate' ) );

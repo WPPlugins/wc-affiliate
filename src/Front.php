@@ -404,6 +404,6 @@ class Front extends Base {
 	}
 
 	public function loader_html() {		
-		echo wp_kses_post( Helper::get_template( 'loader' ) );
+		Helper::get_template( 'loader', 'views', null, false );
 	}
 }

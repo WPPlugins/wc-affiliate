@@ -1,6 +1,8 @@
 <?php
 use Codexpert\WC_Affiliate\Helper;
 
+use function BitApps\FM\Functions\pr;
+
 $user_id = get_current_user_id();
 $user    = get_userdata( $user_id );
 
@@ -16,6 +18,7 @@ $payout_methods  = Helper::get_option( 'wc_affiliate_payout', 'enable_payout_met
 $mannual_payment = get_user_meta( $user_id, '_wc_affiliate_mannual_payment', true );
 
 $countries = class_exists( 'WC_Countries' ) ? ( new \WC_Countries() )->get_countries() : array();
+
 ?>
 <div class="wf-dashboard-panel-head wf-dashboard-settings-header">
 	<div class="wf-dashboard-panel-title">
@@ -58,7 +61,10 @@ $countries = class_exists( 'WC_Countries' ) ? ( new \WC_Countries() )->get_count
 				<option value=""><?php esc_html_e( 'Select a country', 'wc-affiliate' ); ?></option>
 				<?php
 				foreach ( $countries as $key => $country ) {
-					echo wp_kses_post( "<option value='{$key}' " . selected( $key, $_country, false ) . " >{$country}</option>" );
+					echo wp_kses( "<option value='{$key}' " . selected( $key, $_country, false ) . " >{$country}</option>", [
+						'select' => ['name' => [], 'id' => []],
+						'option' => ['value' => []],
+					] );
 				}
 				?>
 			</select>
@@ -75,7 +81,10 @@ $countries = class_exists( 'WC_Countries' ) ? ( new \WC_Countries() )->get_count
 				if ( $payout_methods ) {
 					foreach ( $payout_methods as $payout_method ) {
 						$method = ucwords( $payout_method );
-						echo wp_kses_post( "<option value='{$payout_method}' " . selected( $payout_method, $_payout_method, false ) . ">{$method}</option>" );
+						echo wp_kses( "<option value='{$payout_method}' " . selected( $payout_method, $_payout_method, false ) . ">{$method}</option>", [
+							'select' => ['name' => [], 'id' => []],
+							'option' => ['value' => []],
+						] );
 					}
 				}
 				?>

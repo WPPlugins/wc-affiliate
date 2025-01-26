@@ -11,7 +11,7 @@
         "codexpert/plugin": "dev-master",
         "mukto90/ncrypt": "dev-master",
         "pluggable/marketing": "dev-master",
-        "pluggable/plugin": "0.98.1",
+        "pluggable/plugin": "dev-master",
         "wp-cli/wp-cli": "^2.5"
     },
     "require-dev": {

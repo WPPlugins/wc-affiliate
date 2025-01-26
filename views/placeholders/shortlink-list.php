@@ -36,7 +36,8 @@ foreach ( $shortlinks as $shortlink ) {
 		font-family: 'DM Sans', sans-serif;
 		color: #f48d02;
 	}
-		/*background: #f48d02;*/
+
+	/*background: #f48d02;*/
 	.wc-affiliate-pro-notice{
 		text-align: center;
 	}
@@ -60,7 +61,7 @@ foreach ( $shortlinks as $shortlink ) {
 					<th></th>
 				</tr>
 			</thead>
-			<tbody><?php echo esc_html( $table_rows ); ?></tbody>
+			<tbody><?php echo wp_kses_post( $table_rows ); ?></tbody>
 		</table>
 	</div>
 </div>

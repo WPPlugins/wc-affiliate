@@ -258,6 +258,7 @@ class Admin extends Base {
 	public function allow_extra_html_tags( $tags ) {
 
 		$tags['option'] = array(
+			'select' => true,
 			'value'    => true,
 			'selected' => true,
 		);
@@ -273,22 +274,25 @@ class Admin extends Base {
 			'id'     => true,
 		);
 
-		$tags['input'] = array(
-			'type'  => true,
-			'name'  => true,
-			'value' => true,
-			'class' => true,
-			'id'    => true,
-		);
+		$tags['input'] = [
+            'id'       => true,
+            'class'    => true,
+            'type'     => true,
+            'name'     => true,
+            'value'    => true,
+            'required' => true,
+        ];
 
 		$tags['button'] = array(
-			'type'          => true,
-			'class'         => true,
-			'id'            => true,
-			'data-params'   => true,
-			'data-headings' => true,
-			'data-name'     => true,
-			'disabled'      => true,
+			'type'             => true,
+			'class'            => true,
+			'id'               => true,
+			'data-params'      => true,
+			'data-headings'    => true,
+			'data-name'        => true,
+			'disabled'         => true,
+			'data-action'      => true,
+			'data-id'          => true,
 		);
 
 		$tags['select'] = array(
@@ -300,6 +304,18 @@ class Admin extends Base {
 		$tags['option'] = array(
 			'value'    => true,
 			'selected' => true,
+		);
+		
+		$tags['table'] = array(
+			'value'    => true,
+			'selected' => true,
+			'thead'    => true,
+			'tr'       => true,
+			'th'       => true,
+		);
+
+		$tags['style'] = array(
+			'type'    => true,
 		);
 
 		return $tags;
@@ -390,27 +406,27 @@ class Admin extends Base {
 
 
 	public function callback_summary() {
-		echo wp_kses_post( Helper::get_template( 'summary', 'views/admin/menus', array( 'plugin' => $this->plugin ) ) );
+		Helper::get_template( 'summary', 'views/admin/menus', array( 'plugin' => $this->plugin ), false );
 	}
 
 	public function callback_affiliates() {
-		echo wp_kses_post( Helper::get_template( 'affiliates', 'views/admin/menus', array( 'plugin' => $this->plugin ) ) );
+		Helper::get_template( 'affiliates', 'views/admin/menus', array( 'plugin' => $this->plugin ), false );
 	}
 
 	public function callback_visits() {
-		echo wp_kses_post( Helper::get_template( 'visits', 'views/admin/menus', array( 'plugin' => $this->plugin ) ) );
+		Helper::get_template( 'visits', 'views/admin/menus', array( 'plugin' => $this->plugin ), false );
 	}
 
 	public function callback_referrals() {
-		echo wp_kses_post( Helper::get_template( 'referrals', 'views/admin/menus', array( 'plugin' => $this->plugin ) ) );
+		Helper::get_template( 'referrals', 'views/admin/menus', array( 'plugin' => $this->plugin ), false );
 	}
 
 	public function callback_transactions() {
-		echo wp_kses_post( Helper::get_template( 'transactions', 'views/admin/menus', array( 'plugin' => $this->plugin ) ) );
+		Helper::get_template( 'transactions', 'views/admin/menus', array( 'plugin' => $this->plugin ), false );
 	}
 
 	public function callback_banners() {
-		echo wp_kses_post( Helper::get_template( 'banners', 'views/placeholders', array( 'plugin' => $this->plugin ) ) );
+		Helper::get_template( 'banners', 'views/placeholders', array( 'plugin' => $this->plugin ), false );
 	}
 
 	// public function callback_wca_help()  {
@@ -418,11 +434,11 @@ class Admin extends Base {
 	// }
 
 	public function callback_wca_pro() {
-		echo wp_kses_post( Helper::get_template( 'wca_pro', 'views/placeholders', array( 'plugin' => $this->plugin ) ) );
+		Helper::get_template( 'wca_pro', 'views/placeholders', array( 'plugin' => $this->plugin ), false );
 	}
 
 	public function callback_eligible_affiliates() {
-		echo wp_kses_post( Helper::get_template( 'payables', 'views/admin/menus', array( 'plugin' => $this->plugin ) ) );
+		Helper::get_template( 'payables', 'views/admin/menus', array( 'plugin' => $this->plugin ), false );
 	}
 
 	public function callback_export_import() {

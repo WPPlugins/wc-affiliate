@@ -210,23 +210,24 @@
         },
         {
             "name": "pluggable/plugin",
-            "version": "0.98.1",
-            "version_normalized": "0.98.1.0",
+            "version": "dev-master",
+            "version_normalized": "dev-master",
             "source": {
                 "type": "git",
-                "url": "https://bitbucket.org/pluggableio/plugin.git",
-                "reference": "d156ae625e596e2877fc941ba9a7b21826a6a383"
+                "url": "https://github.com/pluggableio/plugin.git",
+                "reference": "1ce640c37aa4ff32dc1b7107ad140d6255047bc3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://bitbucket.org/pluggableio/plugin/get/d156ae625e596e2877fc941ba9a7b21826a6a383.zip",
-                "reference": "d156ae625e596e2877fc941ba9a7b21826a6a383",
+                "url": "https://api.github.com/repos/pluggableio/plugin/zipball/1ce640c37aa4ff32dc1b7107ad140d6255047bc3",
+                "reference": "1ce640c37aa4ff32dc1b7107ad140d6255047bc3",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.2.0"
             },
-            "time": "2023-05-22T02:55:22+00:00",
+            "time": "2024-12-15T04:29:35+00:00",
+            "default-branch": true,
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -253,7 +254,8 @@
                 "plugin"
             ],
             "support": {
-                "source": "https://bitbucket.org/pluggableio/plugin/src/d156ae625e596e2877fc941ba9a7b21826a6a383/?at=0.98.1"
+                "issues": "https://github.com/pluggableio/plugin/issues",
+                "source": "https://github.com/pluggableio/plugin/tree/master"
             },
             "install-path": "../pluggable/plugin"
         },

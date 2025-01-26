@@ -45,7 +45,8 @@ class Template extends Base {
 		} else {
 			$template_path = 'views/front/authenticate';
 		}
-		echo wp_kses_post( Helper::get_template( $template, $template_path, array( 'plugin' => $this->plugin ) ) );
+		
+		Helper::get_template( $template, $template_path, array( 'plugin' => $this->plugin ), false );
 	}
 
 	public function profile() {
@@ -56,10 +57,15 @@ class Template extends Base {
 		echo wp_kses_post( Helper::get_template( 'navigation', 'views/front/shortcodes/dashboard', array( 'plugin' => $this->plugin ) ) );
 	}
 
-	public function tab_content( $tab ) {
-		$tab_content = wp_kses_post( Helper::get_template( $tab, 'views/front/shortcodes/dashboard/tabs', array( 'plugin' => $this->plugin ) ) );
+	public function tab_content( $tab ) {		
 
-		echo wp_kses_post( apply_filters( 'wc-affiliate-shortcodes_dashboard_content', $tab_content, $tab ) );
+		if(  $tab == 'coupons' ) {
+			$tab_content = wp_kses_post( Helper::get_template( $tab, 'views/front/shortcodes/dashboard/tabs', array( 'plugin' => $this->plugin ) ) );
+			echo wp_kses_post( apply_filters( 'wc-affiliate-shortcodes_dashboard_content', $tab_content, $tab ) );
+			
+		} else {
+			Helper::get_template( $tab, 'views/front/shortcodes/dashboard/tabs', array( 'plugin' => $this->plugin ), null, false );
+		}		
 	}
 
 	public function report() {
