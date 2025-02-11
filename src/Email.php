@@ -36,11 +36,11 @@ class Email extends Base {
 
 		ob_start();
 		$wc_email->email_header( $subject );
-		echo esc_textarea( $_message );
+		echo wp_kses_post( $_message );
 		$wc_email->email_footer();
 		$message = ob_get_clean();
 
-		$wc_email->send( sanitize_email( $to ), sanitize_text_field( $subject ), wpautop( $message ), $headers, $attachments );
+		$wc_email->send( sanitize_email( $to ), sanitize_text_field( strip_tags( $subject ) ), wpautop( $message ), $headers, $attachments );
 	}
 
 	public function affiliate_applied_affiliate( $user_id ) {
@@ -65,7 +65,7 @@ class Email extends Base {
 			$verify_url      = add_query_arg( 'validate', $validation_data, $dashboard_url );
 			$message         = __( 'Verify your email: ', 'wc-affiliate' ) . $verify_url;
 
-			$this->send( $email, $subject, wpautop( $message ) );
+			$this->send( $email, $subject, $message );
 		}
 
 		if ( empty( $enable ) || $enable != 'on' ) {
@@ -74,12 +74,10 @@ class Email extends Base {
 
 		$email      = $user->user_email;
 		$first_name = $user->first_name;
-		$_site_url  = get_bloginfo( 'url' );
 		$site_name  = get_bloginfo( 'name' );
-		$site_url   = '<a href="' . $_site_url . '">' . $site_name . '</a>';
 
 		$_subject = Helper::get_option( 'wc_affiliate_email', 'affiliate_applied_subject' );
-		$subject  = str_replace( '%%site_link%%', $site_url, $_subject );
+		$subject  = str_replace( '%%site_title%%', $site_name, $_subject );
 
 		$_message = Helper::get_option( 'wc_affiliate_email', 'affiliate_applied_message' );
 		$message  = str_replace( '%%first_name%%', $first_name, $_message );

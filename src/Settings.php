@@ -517,7 +517,7 @@ class Settings extends Base {
 											'label'    => __( 'Subject', 'wc-affiliate' ),
 											'type'     => 'text',
 											'required' => true,
-											'default'  => __( 'Thanks for your interest to be an affiliate on %%site_link%%', 'wc-affiliate' ),
+											'default'  => __( 'Thanks for your interest to be an affiliate on %%site_title%%', 'wc-affiliate' ),
 										),
 										'affiliate_applied_message' => array(
 											'id'       => 'affiliate_applied_message',
