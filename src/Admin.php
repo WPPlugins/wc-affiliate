@@ -383,7 +383,7 @@ class Admin extends Base {
 			$footer_links[] = "<a href='{$link['url']}' target='{$link['target']}'>{$link['label']}{$_has_icon}</a>";
 		}
 
-		echo wp_kses_post( '<p class="community-events-footer">' . esc_html( implode( ' | ', $footer_links ) ) . '</p>' );
+		echo wp_kses_post( '<p class="community-events-footer">' . implode( ' | ', $footer_links ) . '</p>' );
 	}
 
 	public function add_menu() {

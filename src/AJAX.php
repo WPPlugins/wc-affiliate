@@ -932,6 +932,11 @@ class AJAX extends Base {
 	 * @author Jakaria Istauk <jakariamd35@gmail.com>
 	 */
 	public function export_all_data() {
+
+		if( ! current_user_can( 'manage_options' ) ) {
+			wp_die( __( 'You are not allowed to access this page.', 'wc-affiliate' ) );
+		}
+
 		global $wpdb;
 
 		$meta_table = "{$wpdb->prefix}usermeta";

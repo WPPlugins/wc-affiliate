@@ -136,7 +136,7 @@ class Deactivator {
 							<h3 class="pl-heading">
 								<?php printf( __( 'We\'re so sorry to see you go, %s!', 'pluggable' ), $user->display_name ); ?>
 							</h3>
-							<p class="pl-heading"><?php esc_html_e( 'Would you mind telling us why you are deactivating so we can improve it? 🤔', 'pluggable' ) ?></p>
+							<p class="pl-heading"><?php _e( 'Would you mind telling us why you are deactivating so we can improve it? 🤔', 'pluggable' ) ?></p>
 						</div>
 						<div class="pl-plugin-dsm-body">
 							<div class="pl-plugin-deactivation-reasons">
@@ -156,11 +156,11 @@ class Deactivator {
 							</div>
 						</div>
 						<div class="pl-plugin-dsm-footer">
-							<a href="" class="button pl-plugin-dsm-skip-btn"><?php esc_html_e( 'Skip & Deactivate', 'pluggable' ) ?></a>
+							<a href="" class="button pl-plugin-dsm-skip-btn"><?php _e( 'Skip & Deactivate', 'pluggable' ) ?></a>
 							<div class="pl-plugin-dsm-submit">
-								<button class="button pl-plugin-dsm-btn pl-plugin-dsm-close"><?php esc_html_e( 'Cancel', 'pluggable' ) ?></button>
+								<button class="button pl-plugin-dsm-btn pl-plugin-dsm-close"><?php _e( 'Cancel', 'pluggable' ) ?></button>
 								&nbsp;
-								<button class="button button-primary pl-plugin-dsm-btn pl-plugin-dsm-submit" type="submit"><?php esc_html_e( 'Submit & Deactivate', 'pluggable' ) ?></button>
+								<button class="button button-primary pl-plugin-dsm-btn pl-plugin-dsm-submit" type="submit"><?php _e( 'Submit & Deactivate', 'pluggable' ) ?></button>
 							</div>
 						</div>
 					</form>

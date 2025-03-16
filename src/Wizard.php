@@ -89,6 +89,7 @@ class Wizard extends Base {
 		$_dashboard = isset( $settings['dashboard'] ) ? sanitize_text_field( $settings['dashboard'] ) : '';
 		?>
 		<div class="wc-affiliate-sw-panel-area">
+
 			<div class="wc-affiliate-sw-panel wc-affiliate-sw-dashboard">
 				<label for=""><?php esc_html_e( 'Customer Dashboard', 'wc-affiliate' ); ?></label>
 				<select name="dashboard" id="">
@@ -103,10 +104,12 @@ class Wizard extends Base {
 					<label for="create-page-enable"><?php esc_html_e( 'Or create new', 'wc-affiliate' ); ?></label>
 				</div>
 			</div>
+
 			<div class="wc-affiliate-sw-panel wc-affiliate-sw-dashboard-new-page">
 				<label for="dashboard-create-new-page"><?php esc_html_e( 'Page name', 'wc-affiliate' ); ?></label>
 				<input type="text" name="dashboard-create-new-page" placeholder="<?php esc_html_e( 'New page name', 'wc-affiliate' ); ?>" value="">
 			</div>
+			
 		</div>
 
 		<script type='text/javascript'>
