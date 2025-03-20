@@ -2,9 +2,9 @@
 Contributors: codexpert, mukto90
 Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
 Tags: affiliate marketing, woocommerce affiliate, Affiliates, woocommerce, Affiliate Management
-Requires at least: 6.0
+Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.6
+Stable tag: 2.6.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -175,6 +175,10 @@ Please reach out to us https://help.codexpert.io/docs/wc-affiliate/?utm_campaign
 18. Affiliate - Profile Settings
 
 == Changelog ==
+
+= v2.6.1 - 2025-03-20
+
+- [fix] Compatibility issue with PHP 8.2 fixed
 
 = v2.6 - 2025-03-16 
 * [security] Security Vulnerability fixed

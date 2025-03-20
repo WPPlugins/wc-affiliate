@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.6
+ * Version: 2.6.1
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  * Requires Plugins: woocommerce
@@ -78,10 +78,10 @@ final class Plugin {
 		$this->plugin['file']       = WCAFFILIATE;
 		$this->plugin['TextDomain'] = 'wc-affiliate';
 		$this->plugin['Name']       = __( 'WC Affiliate', 'wc-affiliate' );
-		$this->plugin['Version']    = '2.6';
+		$this->plugin['Version']    = '2.6.1';
 		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://codexpert.io/dashboard' );
-		$this->plugin['min_php']    = '5.6';
-		$this->plugin['min_wp']     = '4.0';
+		$this->plugin['min_php']    = '7.4';
+		$this->plugin['min_wp']     = '5.0';
 		$this->plugin['doc_id']     = 11009;
 		$this->plugin['depends']    = array( 'woocommerce/woocommerce.php' => 'WooCommerce' );
 	}
