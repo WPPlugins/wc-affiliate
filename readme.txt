@@ -1,125 +1,121 @@
 === WC Affiliate – A Complete WooCommerce Affiliate Plugin ===
 Contributors: codexpert, mukto90
 Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
-Tags: affiliate marketing, woocommerce affiliate, Affiliates, woocommerce, Affiliate Management
+Tags: affiliate marketing plugin, woocommerce affiliate plugin, Affiliate program, woocommerce commission plugin
+, Affiliate Management
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.6.1
+Stable tag: 2.6.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A Full-fledged Affiliate Manager for WooCommerce
+Launch a complete WooCommerce affiliate program with WC Affiliate. Track referrals, reward affiliates, & grow your business, all from one place.
 
 == Description ==
 
-Planning to launch an affiliate program for your WooCommerce store? 🤔
+Planning to launch affiliate marketing programs for your WooCommerce store❓
 
-You've come to the right place and are probably looking at the best solution available for affiliate marketing of your WooCommerce store.
+You’ve come to the right place and are probably looking at the best solution available for affiliate marketing of your WooCommerce store.
 
-Launching an affiliate program alongside your traditional marketing efforts is likely to give you extraordinary sales growth if done properly. Using WC Affiliate you can launch a WordPress affiliate program on your WooCommerce-based store within minutes without hiring a developer! 🎉
+## 💡 **WooCommerce Affiliate Plugin**
 
+Launching an affiliate program alongside your traditional marketing efforts is likely to give you extraordinary sales growth if done properly. Using WC Affiliate, you can launch a WordPress affiliate program on your WooCommerce-based store within minutes without hiring a developer or marketer! 
 
-### 🤗 **WHY WC AFFILIATE?**
+So onboard an infinite number of affiliates, let them do marketing for you, and enjoy boosted sales with WC Affiliate.
 
-- It's exclusively built for running WP affiliate programs on WooCommerce stores.
-- It enables a full-featured WooCommerce affiliate program
-- [Live Demo](https://codexpert.io/wc-affiliate/demo/?utm_campaign=wporg) to figure out how affiliate management can be done before installation
-- Powerful, accurate, and bug-free WooCommerce affiliate management solution
-- User-friendly and easy to use
-- Excellent graphical presentation of the statistics of WP affiliate programs
-- Comprehensive documentation
-- Friendly and dedicated [customer support team](https://help.codexpert.io/?utm_campaign=wporg)
-- Fully customizable dashboard
-- Automated payout system that integrates with Paypal and Stripe
+### 🤗 **Why Use WC Affiliate?**
 
-Have any confusion? Feel free to [contact our support.](https://help.codexpert.io/tickets/)
+WC Affiliate isn’t just another WordPress affiliate marketing plugin. It compiles everything you need to run a profitable WooCommerce affiliate marketing programme. 
 
-[WC Affiliate](https://codexpert.io/wc-affiliate/?utm_campaign=wporg) is a cleanly coded powerful plugin aimed at facilitating a WP affiliate program for your WooCommerce store. It has all the necessary features such as affiliate performance tracking, short link generation, email message customization, cross-domain cookie sharing, banner building, multi-level commission setting, excellent graphical presentation, automatic payout to affiliates, etc. Described below are the features and functionalities of this WooCommerce affiliate management solution-
+- Exclusively built for running full-featured WooCommerce affiliate programs.
+- Powerful, accurate, and bug-free WooCommerce affiliate management solution.
+- User-friendly interface and an easy-to-use experience.
+- Excellent graphical presentation of the statistics of WP affiliate programs.
+- Comprehensive documentation answers all usability questions.
+- Friendly and dedicated [customer support team](https://help.codexpert.io/?utm_campaign=wporg)on standby 24/7.
+- Automated payout system using PayPal and Stripe for easy payment to the affiliates.
 
-## 🎯 REFERRAL TRACKING
+Have any confusion? Feel free to [contact our support](https://help.codexpert.io/tickets/) or [visit our website.](https://codexpert.io/wc-affiliate/)
 
-WC Affiliate accurately tracks affiliate referrals on your WooCommerce store. You can set any length of cookie validity using this affiliate management plugin. Higher cookie length is likely to inspire people to sign up as your affiliate. This WooCommerce affiliate plugin also lets you choose if a referred visit should overwrite the previous one.
+## 👉 **WC Affiliate Features - Maximize Your Growth Potential**
 
-## 🎯 UNLIMITED NUMBER OF AFFILIATES
+[WC Affiliate](https://codexpert.io/wc-affiliate/?utm_campaign=wporg) is a cleanly coded, powerful plugin aimed at easy affiliate management for your WooCommerce store. It has all the necessary features such as affiliate performance tracking, short link generation, email message customization, cross-domain cookie sharing, banner building, multi-level commission setting, excellent graphical presentation, automatic payout to affiliates, etc. Detailed overview in 👇-
+
+### ✔️ Referral Marketing
+
+WC Affiliate accurately tracks affiliate referrals on your WooCommerce store. You can set any length of cookie/ banner/ coupons validity duration using this affiliate management plugin. A longer cookie expiry length is likely to inspire affiliates to sign up for your affiliate marketing program. 
+
+This referral marketing software lets you choose if a new referral should replace the old one. It also helps turn visits into sales more often and grows your store's traffic and profits.
+
+### ✔️ Limitless Affiliates
 
 You can onboard as many affiliates as you want using this WooCommerce affiliate plugin. This army of affiliates might bring unimaginable sales volume to your WordPress affiliate program.
 
-## 🎯 EXCELLENT REPORTING
+### ✔️ Excellent Reporting
 
-Real-time reporting of referred visits will inform you what's actually happening and which affiliate is doing what on your WordPress affiliate program. The report includes detailed information on visits, referrals, affiliates, transactions, and much more. You can also export the data of your WooCommerce affiliate program in CSV files as well.
+Real-time reporting of referred visits will inform you what’s happening with the affiliate marketing programme, including top affiliates. The report includes detailed information on visits, referrals, affiliates, transactions, and much more. 
 
-What makes WC Affiliate unique is its feature of reporting the data of your WooCommerce affiliate program in wonderful graphs, charts, and tables. From the summary view, both the Admin and the affiliate can view visits, referrals, conversion, earnings, and top-performing affiliate and web links in a colorful histogram, pie charts, linear graphs, and tables.
+WC Affiliate reporting uses clear graphs, charts, and tables, making it easy to understand and compare data at a glance. From the summary view, both the Admin and the affiliates can view visits, referrals, conversions, earnings, and top-performing affiliates and web links in a colorful histogram, pie charts, linear graphs, and tables.
 
-## 🎯 FIXED OR PERCENTAGE COMMISSION
+### ✔️ Fixed or Percentage Commission
 
-You can set any of the two commission types for the affiliates – fixed or percentage. Product-wise or affiliate wise different commissions can be set.
+Not all the affiliates are willing to accept the same type of affiliate commission set by you. That's why you may need to set different types (e.g., fixed or percentage) of commission as per the business strategy. WC Affiliate offers settings for both of these types for maximum convenience.
 
-## 🎯 PERSONALIZED EMAIL MESSAGES
+On top of these, it also allows you to set different amounts of commissions for different affiliates.  This way, you can structure your whole WC affiliate programme to meet your specific needs. 
+
+### ✔️ Personalized Email Messages
 
 Customizing the email messages makes affiliate management more personalized. You can edit the message to be given and address your affiliates by name while communicating with them.
 
-## 🎯 PAYMENT METHOD INTEGRATION – (PRO)
+### ✔️ Payment Method Integrated (PRO)
 
-Integrating payment methods to the WooCommece affiliate program can remove the hassle of offline payments. WC Affiliate can be seamlessly integrated with Paypal and Stripe. Affiliates can request a payout and you can easily disburse them via these payment methods.
+Integrating payment methods into the WooCommece affiliate program can remove the hassle of offline payments. WC Affiliate can be seamlessly integrated with PayPal and Stripe. Affiliates can request a payout, and you can easily disburse them via these payment methods.
 
-## 🎯 TRANSLATION READY
+### ✔️ Translation Ready
 
-Translating your WooCommerce affiliate program is important as you might get affiliates from various countries and languages when the affiliate marketing is operated internationally. WC Affiliate is translation ready, meaning it will seamlessly correspond to any translation plugin. You can use popular translation plugins like [Loco Translate](https://wordpress.org/plugins/loco-translate/https://wordpress.org/plugins/loco-translate/) for translating your WooCommerce affiliate program.
+Translating your WooCommerce affiliate program is important, as you might get affiliates from various countries and languages when the affiliate marketing is operated internationally. WC Affiliate is translation-ready, meaning it will seamlessly correspond to any translation plugin. You can use popular translation plugins like Loco Translate to translate your WooCommerce affiliate program.
 
-## 🎯 CSV EXPORT
+### ✔️ CSV Export+Import
 
-Most of the time you need to save your WooCommerce affiliate program data to share with a superior, marketing team, or for other purposes. You can easily store the valuable data of your WooCommerce affiliate program using the CSV Export feature of WC Affiliate and never worry about data loss anymore.
+Your affiliate marketing might include information that you need to share with others or store for further analysis or presentation. For that, WC Affiliate offers an option to download all the affiliates' data in CSV file format. You can also import data from other platforms if you want to migrate or work with customized user data.
 
-## 🎯 BANNER BUILDER – (PRO)
+### ✔️ Banner Builder (PRO)
 
 As a business owner, you need to run sales promotions or discount offers often on your WooCommerce affiliate program. For that, you can easily create web banners and invite your affiliates to use those. Affiliates can use those banners on any website – be that a WordPress site or not.
 
-## 🎯 SHORTLINK GENERATOR – (PRO)
+### ✔️ Shortlink Generator (PRO)
 
-WC Affiliate makes affiliate management easier by giving you control to allow affiliates to generate short links so that they can share a smart likable link with their audience. Affiliates in that case can generate an unlimited number of short links and can use custom strings during affiliate marketing. Here is an example:
+WC Affiliate makes affiliate management easier by giving you control to allow affiliates to generate short links so that they can share a smart, likable link with their audience. Affiliates, in that case, can generate an unlimited number of short links and can use custom strings during affiliate marketing. Here is an example:
 
 - Long link: [https://codexpert.io/wc-affiliate/?ref=123](https://codexpert.io/wc-affiliate/)
 - Shortlink: [https://codexpert.io/go/wca](https://codexpert.io/wc-affiliate/)
 
-## 🎯 CROSS-DOMAIN COOKIE SHARING – (PRO)
+### ✔️ Cross-Domain Cookie Sharing (PRO)
 
-WC Affiliate enables the affiliates to share the affiliate URL of one site and track it on another allowing them to use one nice URL instead of many long URLs.
+WC Affiliate enables the affiliates to share the affiliate URL of one site and track it on another, allowing them to use one nice URL instead of many long URLs. It helps the admins better manage affiliates by connecting multiple sites and bringing them all into a single affiliate solution. 
 
-It helps the admins with better affiliate management by connecting multiple sites and to bring all into the affiliate system so that the affiliates become manageable from a single site.
+### ✔️ Multilevel Affiliates (PRO)
 
-## 🎯 MULTILEVEL COMMISSION – (PRO)
+Gain exponential business growth from the army of affiliates you have with WC Affiliate multilevel commission! The most popular Multilevel Marketing concept is applied in this WooCommerce affiliate plugin. Affiliates will have their affiliates, and then 2nd-level affiliates will have theirs. This can go on up to the level the business owner/admin predetermines.
 
-Gain exponential business growth from the army of affiliates you have with WC Affiliate multilevel commission! The most popular Multilevel Marketing concept is applied in this WooComemrce affiliate plugin. Affiliates will have their affiliates and then 2nd level affiliates will have theirs. This can go on upto the level the business owner/admin predetermines.
+Admin can set as many levels as they want with different commission amounts/percentages at each level. Setting up these levels will ensure perfect commission distribution and bring exponential growth to your affiliate marketing programs
 
-Admin can set as many levels as he wants with different commission amounts/percentages at each level. Setting up these levels will ensure perfect commission distribution and bring exponential growth to your affiliate marketing program.
-
-👉 Try the[Live Demo](https://codexpert.io/wc-affiliate/demo/?utm_campaign=wporg) to experience the full potential of WC Affiliate.
-👉 Connect with our[official Facebook page](https://www.facebook.com/codexpert.io) and get the latest updates and deals announcements.
-👉 Go through the [documentation](https://help.codexpert.io/docs/wc-affiliate/) for better usability of the WC Affiliate.
-👉 Interact with other CoDesigner users on our [official Facebook group](https://www.facebook.com/groups/2074618249320463).
-
+📍 Connect with [our official Facebook page](https://www.facebook.com/codexpert.io) or [official Facebook group](https://www.facebook.com/groups/2074618249320463) to get the latest updates and deal announcements.
+📝 Go through the [documentation](https://help.codexpert.io/docs/wc-affiliate/) for better usability of the WC Affiliate.
 💰 Grow with us by joining our [affiliate program](https://codexpert.io/affiliates/) and earn up to 25% commission on your sales. 💸
+
+#### **Get In Touch!**
+🌐 Website: **https://codexpert.io/wc-affiliate/**
+📩 Contact Us: **https://codexpert.io/contact**
 
 **Grow your business using our other** [**fantastic plugins**](https://codexpert.io/products/) 🔔🔔
 
-🔥 [CoSchool](https://pluggable.io/coschool/) - Create a professional eLearning platform on any WordPress website with all the necessary tools to create, manage, and sell your courses online.
+🔥 [EasyCommerce](https://wordpress.org/plugins/easycommerce/)– Set up an ecommerce website in just minutes using the EasyCommerce ecommerce plugin. It's faster, easier, and better than most other ecommerce solutions.
 
-🔥 [CoDesigner](https://codexpert.io/codesigner/) - Feature-rich and affordable Elementor-WooCommerce Builder to grow your business online.
+🔥 [CoDesigner](https://codexpert.io/codesigner/)– Feature-rich and affordable Elementor-WooCommerce Builder to grow your business online.
 
-🔥 [Share Logins](https://codexpert.io/share-logins/) - Share users & logins across multiple WordPress websites.
-
-🔥 [Handy Addons](https://codexpert.io/handy-addons/) - A bundle of modules that can help build and manage a WooCommerce store in the easiest way possible.
-
-🔥 [Restrict Elementor Widgets](https://wordpress.org/plugins/restrict-elementor-widgets/) - Restrict Elementor widgets, columns & sections without coding.
-
-🔥 [Image Sizes](https://wordpress.org/plugins/image-sizes/) - Stop generating unnecessary thumbnails on WordPress
-
-🔥 [Search Logger](https://wordpress.org/plugins/search-logger/) -Know what your visitors search on your WordPress website.
-
-🔥 [WP Super Pay](https://wordpress.org/plugins/2checkout/) - 2Checkout payment integration for WordPress.
-
-🔥 [MailX](https://wordpress.org/plugins/mailx/) - Change sender name, sender address & content type of your WordPress emails.
+🔥 [ThumbPress](https://thumbpress.co/)– All-in-one solution for managing and optimizing images, ensuring your eCommerce store stays as fast as it was on day one.
 
 == Installation ==
 
@@ -132,6 +128,18 @@ Please [reach out to us](https://help.codexpert.io/docs/wc-affiliate/?utm_campai
 
 == Frequently Asked Questions ==
 
+= What is WC Affiliate? =
+
+WC Affiliate is a feature-rich WooCommerce affiliate marketing plugin that helps store owners create and manage a full-fledged affiliate WooCommerce program effortlessly.
+
+= How does WC Affiliate work? =
+
+It allows store owners to recruit affiliates, track referrals through unique links, and pay commissions when a sale is made through an affiliate’s referral.
+
+= Do I need coding knowledge to use WC Affiliate? =
+
+No, WC Affiliate is beginner-friendly and does not require any coding or technical skills to affiliate WooCommerce stores.
+
 = Does it require WooCommerce? =
 
 Yes, you need to have WooCommerce activated on your site.
@@ -140,17 +148,25 @@ Yes, you need to have WooCommerce activated on your site.
 
 Yes, WC Affiliate lets your affiliates apply discounts on their referral links. You need to enable discounts from the Basic settings in order to let your users apply discounts on their affiliate links.
 
-= Can my affiliates create custom shortlinks? =
+= Does WC Affiliate support multi-level marketing (MLM)? =
 
-Yes, with WC Affiliate users can create custom referral links within seconds. You can choose from random shortlinks or user defined shortlinks as well.
+Yes! You can create multi-tier affiliate levels and reward commissions at different stages. It is only available on WC Affiliate Pro.
+
+= Can I customize affiliate commissions? =
+
+Yes, you can set commissions as fixed amounts or percentages and customize them for different affiliates or products.
+
+= Can my affiliates create custom short links? =
+
+Yes, with WC Affiliate, users can create custom referral links within seconds. You can choose from random short links or user-defined short links as well.
 
 = Can I send custom emails to my affiliates? =
 
-Yes, WC Affiliate has the option to customize all the emails to keep your users updated. You can set your own message for Affiliate Application, Account Approved, Account Reject, Request Payout, and Add Credit in the Email tab of the Basic Settings.
+Yes, WC Affiliate has the option to customize all the emails to keep your users updated. You can set your own message for Affiliate request, approved, rejection, payout request, etc., through the Email tab within the Basic Settings.
 
-= My question is not answered here. =
+= Is WC Affiliate Costly? =
 
-Please reach out to us https://help.codexpert.io/docs/wc-affiliate/?utm_campaign=wporg
+Absolutely not. WC Affiliate- the leading affiliate marketing software offers free affiliate program management through its free version. Some advanced features require availing the pro version. 
 
 
 == Screenshots ==
@@ -175,6 +191,11 @@ Please reach out to us https://help.codexpert.io/docs/wc-affiliate/?utm_campaign
 18. Affiliate - Profile Settings
 
 == Changelog ==
+
+= v2.6.2 - 2025-04-15
+
+- [fix] Made compatible with WordPress 6.8
+- [fix] Updated setup wizard
 
 = v2.6.1 - 2025-03-20
 

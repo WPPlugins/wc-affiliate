@@ -40,6 +40,7 @@ class Wizard extends Base {
 
 	public function enqueue_style() {
 		wp_enqueue_style( $this->slug . '-wizard', plugins_url( '/assets/css/wizard.css', WCAFFILIATE ), '', time(), 'all' );
+		wp_enqueue_script( 'codexpert-product-wizard', WOOLEMENTOR_ASSETS . '/js/wizard.js', [ 'jquery' ], '' );
 	}
 
 	public function action_links( $links ) {
@@ -62,8 +63,13 @@ class Wizard extends Base {
 		}
 
 		$this->plugin['steps'] = array(
+			'welcome'    => array(
+				'label'    => __( 'Welcome' ),
+				'callback' => array( $this, 'welcome' ),
+				'action'   => array( $this, 'save_page_selection' ),
+			),
 			'page-selection'    => array(
-				'label'    => __( 'Page selection' ),
+				'label'    => __( 'Affiliate Dashboard' ),
 				'callback' => array( $this, 'page_selection' ),
 				'action'   => array( $this, 'save_page_selection' ),
 			),
@@ -73,14 +79,32 @@ class Wizard extends Base {
 				'action'   => array( $this, 'save_configuration' ),
 			),
 			'referral_statuses' => array(
-				'label'    => __( 'Referral Statuses' ),
+				'label'    => __( 'Email' ),
 				'callback' => array( $this, 'referral_statuses' ),
 				'action'   => array( $this, 'save_referral_statuses' ),
+			),
+			'complete' => array(
+				'label'    => __( 'Complete!' ),
+				'callback' => array( $this, 'complete' ),
+				'action'   => array( $this, 'save_complete' ),
 				'redirect' => add_query_arg( array( 'page' => "{$this->slug}" ), admin_url( 'admin.php' ) ),
 			),
 		);
 
 		new Setup( $this->plugin );
+
+	}
+
+	public function welcome() {
+		?>
+			<div class="wc-affiliate-wizard-first-wrapper">
+				<div class="wc-affiliate-wizard-logo">
+					<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/wc-acffiliate-logo.png'; ?>" alt="">
+				</div>
+				<h2><?php _e( 'Welcome to WC Affiliate 👋', 'wc-affiliate' ); ?></h2>
+				<p>Launch a full-fledged affiliate program with WC Affiliate for your store. <b>Track referrals, reward affiliates, and grow your business,</b> all seamlessly <b>integrated with WooCommerce.</b> Follow this <b>quick setup wizard</b> to get started in minutes.</p>
+			</div>
+		<?php 
 	}
 
 	public function page_selection() {
@@ -91,7 +115,24 @@ class Wizard extends Base {
 		<div class="wc-affiliate-sw-panel-area">
 
 			<div class="wc-affiliate-sw-panel wc-affiliate-sw-dashboard">
-				<label for=""><?php esc_html_e( 'Customer Dashboard', 'wc-affiliate' ); ?></label>
+				<div>
+					<h3><?php _e( 'Affiliate Dashboard', 'wc-affiliate' ); ?></h3>
+					<p>The affiliate dashboard displays a summary of the referrals, earnings, and visits of your affiliate, as well as, other settings to monitor commissions.</p>
+				</div>
+				<h4>Select where to show the Affiliate Dashboard</h4>
+
+				<div class="wc-affiliate-page-selection">
+					<input type="radio" name="wc-page-selection" id="create-page-enable" checked value="1">
+					<label for="create-page-enable">Create a new page</label>
+				</div>
+				<div class="wc-affiliate-sw-panel wc-affiliate-sw-dashboard-new-page">
+					<input type="text" name="dashboard-create-new-page" placeholder="<?php esc_html_e( 'New page name', 'wc-affiliate' ); ?>" value="">
+				</div>
+
+				<div class="wc-affiliate-page-selection">
+					<input type="radio" name="wc-page-selection" id="select-existing-page" value="2">
+					<label for="select-existing-page">Select an existing page</label>
+				</div>
 				<select name="dashboard" id="">
 					<?php
 					foreach ( $pages as $page_id => $page_name ) {
@@ -99,38 +140,34 @@ class Wizard extends Base {
 					}
 					?>
 				</select>
-				<div class="wc-affiliate-create-page-area">
-					<input id="create-page-enable" type="checkbox" name="create-page-enable">
-					<label for="create-page-enable"><?php esc_html_e( 'Or create new', 'wc-affiliate' ); ?></label>
+
+				<div class="wc-affiliate-notes">
+					<p>You can change these options from the WC Affiliate Settings page later.</p>
 				</div>
 			</div>
 
-			<div class="wc-affiliate-sw-panel wc-affiliate-sw-dashboard-new-page">
-				<label for="dashboard-create-new-page"><?php esc_html_e( 'Page name', 'wc-affiliate' ); ?></label>
-				<input type="text" name="dashboard-create-new-page" placeholder="<?php esc_html_e( 'New page name', 'wc-affiliate' ); ?>" value="">
-			</div>
-			
 		</div>
 
 		<script type='text/javascript'>
 			jQuery(function($){
-				var dashboard 	= $('.wc-affiliate-sw-dashboard select[name="dashboard"]');
-				var required    = $('.wc-affiliate-sw-dashboard-new-page input[name="dashboard-create-new-page"]');
-				var create_new 	= $('.wc-affiliate-sw-dashboard-new-page');
+				$(document).ready(function() {
+					toggleSelect();
 
-				create_new.hide();
-				$('#create-page-enable').change(function(e) {
-					if(this.checked) {
-						dashboard.prop('disabled',true);
-						required.prop('required',true);
-						create_new.slideDown();
+					$('input[name="wc-page-selection"]').on('change', function() {
+						toggleSelect();
+					});
+
+					function toggleSelect() {
+						if ($('#create-page-enable').is(':checked')) {
+							$('input[name="dashboard-create-new-page"]').prop('disabled', false);
+							$('select[name="dashboard"]').prop('disabled', true);
+						}
+						else if ($('#select-existing-page').is(':checked')) {
+							$('input[name="dashboard-create-new-page"]').prop('disabled', true);
+							$('select[name="dashboard"]').prop('disabled', false);
+						}
 					}
-					else{
-						dashboard.prop('disabled',false);
-						required.prop('required',false);
-						create_new.slideUp();
-					}
-				}).change();
+				});
 			}); 
 		</script>
 		<?php
@@ -139,118 +176,220 @@ class Wizard extends Base {
 	public function configuration() {
 		$settings          = get_option( 'wc_affiliate_basic', array() );
 		$commission_type   = isset( $settings['commission_type'] ) ? sanitize_text_field( $settings['commission_type'] ) : 'percent';
+		$commission_base   = isset( $settings['commission_base'] ) ? sanitize_text_field( $settings['commission_base'] ) : 'payable_amount';
 		$commission_amount = isset( $settings['commission_amount'] ) ? sanitize_text_field( $settings['commission_amount'] ) : 20;
 		$payout_amount     = isset( $settings['payout_amount'] ) ? sanitize_text_field( $settings['payout_amount'] ) : 100;
 		$expiry_time       = isset( $settings['expiry_time'] ) ? sanitize_text_field( $settings['expiry_time'] ) : 1;
 		$expiry_unit       = isset( $settings['expiry_unit'] ) ? sanitize_text_field( $settings['expiry_unit'] ) : 2592000;
-		$commissions       = Helper::get_commission_type();
+		$commissions_rate  = Helper::get_commission_rate();
+		$base 			   = Helper::get_commission_base();
 		$time_units        = Helper::get_time_units();
-		// $_unit               = $expiry_unit;
 
 		?>
 		<div class="wc-affiliate-sw-panel-area">
 			<div class="wc-affiliate-sw-panel wc-affiliate-sw-commission-type">
-				<label for=""><?php esc_html_e( 'Commission Type', 'wc-affiliate' ); ?></label>
-				<select name="commission-type" id="commission-type" required>
-					<?php
-					foreach ( $commissions as $key => $commission ) {
-						echo wp_kses_post( "<option value='{$key}' " . selected( $key, $commission_type, false ) . ">{$commission}</option>" );
-					}
-					?>
-				</select>
-			</div>
-			<div class="wc-affiliate-sw-panel wc-affiliate-sw-commission-amount">
-				<label for=""><?php esc_html_e( 'Commission Amount', 'wc-affiliate' ); ?></label>
-				<input type="number" name="commission-amount" placeholder="<?php esc_attr_e( 'Input commission amount', 'wc-affiliate' ); ?>" value="<?php echo esc_attr( $commission_amount ); ?>" required>
-			</div>
 
-			<div class="wc-affiliate-sw-panel wc-affiliate-sw-payout-amount">
-				<label for="create-page"><?php esc_html_e( 'Minimum Payout Amount', 'wc-affiliate' ); ?></label>
-				<input type="number" name="payout-amount" placeholder="<?php esc_html_e( 'Payout Amount', 'wc-affiliate' ); ?>" value="<?php echo esc_attr( $payout_amount ); ?>">
-			</div>
+				<div>
+					<h3><?php _e( 'A Few Essential Settings to Setup', 'wc-affiliate' ); ?></h3>
+					<p>Let's set up some essential options that form the foundation of your affiliate program. You can adjust these anytime  from the settings page of WC Affiliate.</p>
+				</div>
 
-			<div class="wc-affiliate-sw-panel-area">
-				<div class="wc-affiliate-sw-panel wc-affiliate-sw-cookie-expiry-time">
-					<label for=""><?php esc_html_e( 'Cookie expiry', 'wc-affiliate' ); ?></label>
-					<input type="number" name="cookie-expiry-time" placeholder="<?php esc_html_e( 'input time', 'wc-affiliate' ); ?>" value="<?php echo esc_attr( $expiry_time ); ?>" required>
-					<select name="cookie-expiry-time-unit" id="" required>
+				<div class="wc-configuration-row wc-commission-type wc-affiliate-commission-base">
+					<label for=""><?php esc_html_e( 'Affiliate Commission Base', 'wc-affiliate' ); ?></label>
+					<select name="commission-base" id="commission-base" required>
 						<?php
-						foreach ( $time_units as $key => $time_unit ) {
-							echo wp_kses_post( "<option value='{$key}' " . selected( $key, $expiry_unit, false ) . ">{$time_unit}</option>" );
+						foreach ( $base as $key => $commission ) {
+							echo wp_kses_post( "<option value='{$key}' " . selected( $key, $commission_base, false ) . ">{$commission}</option>" );
 						}
 						?>
 					</select>
 				</div>
 			</div>
+			<div class="wc-configuration-row wc-commission-type">
+				<div class="wc-configuration-column">
+					<div class="wc-affiliate-sw-panel wc-affiliate-sw-payout-amount">
+					<label for=""><?php esc_html_e( 'Commission Rate', 'wc-affiliate' ); ?></label>
+					<select name="commission-base" id="commission-base" required>
+						<?php
+						foreach ( $commissions_rate as $key => $commission ) {
+							echo wp_kses_post( "<option value='{$key}' " . selected( $key, $commission_base, false ) . ">{$commission}</option>" );
+						}
+						?>
+					</select>
+					</div>
+				</div>
+				<div class="wc-configuration-column">
+					<div class="wc-affiliate-sw-panel wc-affiliate-sw-commission-amount">
+						<input type="number" name="commission-amount" placeholder="<?php esc_attr_e( 'Input commission amount', 'wc-affiliate' ); ?>" value="<?php echo esc_attr( $commission_amount ); ?>" required>
+					</div>
+		
+				</div>
+			</div>
+
+			<div class="wc-configuration-row wc-commission-type">
+				<div class="wc-configuration-column">
+					<div class="wc-affiliate-sw-panel-area">
+						<div class="wc-affiliate-sw-panel wc-affiliate-sw-cookie-expiry-time">
+						<label for=""><?php esc_html_e( 'Cookie Expiry', 'wc-affiliate' ); ?></label>
+							<select name="cookie-expiry-time-unit" id="" required>
+								<?php
+									foreach ( $time_units as $key => $time_unit ) {
+										echo wp_kses_post( "<option value='{$key}' " . selected( $key, $expiry_unit, false ) . ">{$time_unit}</option>" );
+									}
+								?>
+							</select>
+						</div>
+					</div>					
+				</div>
+				<div class="wc-configuration-column">
+					<div class="wc-affiliate-sw-panel-area">
+						<div class="wc-affiliate-sw-panel wc-affiliate-sw-cookie-expiry-time">
+							<input type="number" name="cookie-expiry-time" placeholder="<?php esc_html_e( 'input time', 'wc-affiliate' ); ?>" value="<?php echo esc_attr( $expiry_time ); ?>" required>
+						</div>
+					</div>
+				</div>
+			</div>
+			
 		</div>
 		<?php
 	}
 
-	private function referral_statuses_fields() {
+	private function admin_email_fields() {
 		$fields = array(
-			'rf-status-for-pending'    => array(
-				'label' => __( 'Pending Payment', 'wc-affiliate' ),
-				'desc'  => __( 'What should be the referral status when order status is \'Pending payment\'?', 'wc-affiliate' ),
+			'affiliate_applied_admin_enable'    => array(
+				'label' => __( 'Affiliate Application', 'wc-affiliate' ),
+				'desc'  => __( 'Enable this to get notified whenever an affiliate registers to apply.', 'wc-affiliate' ),
 			),
-			'rf-status-for-processing' => array(
-				'label' => __( 'Processing', 'wc-affiliate' ),
-				'desc'  => __( 'What should be the referral status when order status is \'Processing\'?', 'wc-affiliate' ),
+			'request_payout_admin_enable' => array(
+				'label' => __( 'Payout Request', 'wc-affiliate' ),
+				'desc'  => __( 'Enable this if you want to be notified when an affiliate requests a payout.', 'wc-affiliate' ),
 			),
-			'rf-status-for-on-hold'    => array(
-				'label' => __( 'On hold', 'wc-affiliate' ),
-				'desc'  => __( 'What should be the referral status when order status is \'On hold\'?', 'wc-affiliate' ),
+			'add_credit_admin_enable'    => array(
+				'label' => __( 'Commission Earned', 'wc-affiliate' ),
+				'desc'  => __( 'Enable this if you want to get notified whenever an affiliate receives a commission.', 'wc-affiliate' ),
+			)
+		);
+
+		return $fields;
+	}
+
+	private function affiliate_email_fields() {
+		$fields = array(
+			'affiliate_applied_enable'    => array(
+				'label' => __( 'Affiliate Application', 'wc-affiliate' ),
+				'desc'  => __( 'Enable this if you want to send an email after an affiliate applies.', 'wc-affiliate' ),
 			),
-			'rf-status-for-completed'  => array(
-				'label' => __( 'Completed', 'wc-affiliate' ),
-				'desc'  => __( 'What should be the referral status when order status is \'Completed\'?', 'wc-affiliate' ),
+			'affiliate_approved_enable' => array(
+				'label' => __( 'Affiliate Account Approval', 'wc-affiliate' ),
+				'desc'  => __( 'Enable this if you want to send an email when an affiliate account is approved.', 'wc-affiliate' ),
 			),
-			'rf-status-for-cancelled'  => array(
-				'label' => __( 'Cancelled', 'wc-affiliate' ),
-				'desc'  => __( 'What should be the referral status when order status is \'Cancelled\'?', 'wc-affiliate' ),
+			'account_reject_enable'    => array(
+				'label' => __( 'Affiliate Account Rejection', 'wc-affiliate' ),
+				'desc'  => __( 'Enable this if you want to send an email if an affiliate application is rejected.', 'wc-affiliate' ),
 			),
-			'rf-status-for-refunded'   => array(
-				'label' => __( 'Refunded', 'wc-affiliate' ),
-				'desc'  => __( 'What should be the referral status when order status is \'Refunded\'?', 'wc-affiliate' ),
+			'request_payout_enable'    => array(
+				'label' => __( 'Payout Request', 'wc-affiliate' ),
+				'desc'  => __( 'Enable this if you want to send an email after an affiliate requests for a payout.', 'wc-affiliate' ),
 			),
-			'rf-status-for-failed'     => array(
-				'label' => __( 'Failed', 'wc-affiliate' ),
-				'desc'  => __( 'What should be the referral status when order status is \'Failed\'?', 'wc-affiliate' ),
+			'add_credit_enable'    => array(
+				'label' => __( 'Commission Earned', 'wc-affiliate' ),
+				'desc'  => __( 'Enable this if you want to send an email when an affiliate gets a commission.', 'wc-affiliate' ),
 			),
+			'payout_process_enable'    => array(
+				'label' => __( 'Payout Process', 'wc-affiliate' ),
+				'desc'  => __( 'Enable this if you want to send an email when an affiliate\'s earnings are disbursed.', 'wc-affiliate' ),
+			)
 		);
 
 		return $fields;
 	}
 
 	public function referral_statuses() {
-		$fields            = $this->referral_statuses_fields();
-		$settings          = get_option( 'wc_affiliate_basic', array() );
-		$referral_statuses = Helper::get_referral_statuses();
 
-		$input_divs = '';
-		foreach ( $fields as $key => $field ) {
-			$options       = '';
-			$current_value = isset( $settings[ $key ] ) ? $settings[ $key ] : '';
-			foreach ( $referral_statuses as $value => $label ) {
-				$options .= "<option value='{$value}' " . selected( $value, $current_value, false ) . '>' . ucfirst( $label ) . '</option>';
-			}
-			$input_divs .= "
-				<div class='wc-affiliate-sw-panel wca-{$key}'>
-					<label for='{$key}'>{$field['label']}</label>
-					<select name='{$key}' id='{$key}' required>
-						{$options}
-					</select>
-				<p class='wca-rf-field-desc'>{$field['desc']}</p>
+		$admin_email_fields		= $this->admin_email_fields();
+		$affiliate_email_fields	= $this->affiliate_email_fields();
+		$settings          		= get_option( 'wc_affiliate_email', array() );
+
+		?>
+		<div class="wc-affiliate-sw-panel-area">
+			<div class="wc-affiliate-sw-panel wc-affiliate-email-configuration">
+
+			<div class="wc-admin-emails">
+				<h3><?php _e( 'Admin Emails', 'wc-affiliate' ); ?></h3>
+				<p>Choose which emails you want to receive.</p>
+			</div>
+			<?php
+			foreach( $admin_email_fields as $key => $value ) {
+				?>
+				<div class="wc-affiliate-admin-email-configuration">
+					<div class="wc-affiliate-single-email-config">
+						<div class="wc-affiliate-email-title <?php esc_attr_e( $key ); ?>">
+							<p>
+								<?php echo $value['label']; ?>
+								<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/icon.svg'; ?>" alt="icon">
+							</p>
+						</div>
+						<div class="wc-affiliate-switch">
+							<!-- Hidden input to send empty value when unchecked -->
+							<input type="hidden" name="<?php echo esc_attr( $key ); ?>" value="off" />
+
+							<!-- Checkbox input -->
+							<input type="checkbox" name="<?php echo esc_attr( $key ); ?>" id="<?php echo $key; ?>" 
+								<?php echo isset($settings[$key]) && $settings[$key] == 'on' ? 'checked' : '' ?> />
+							<label for="<?php echo $key; ?>"><?php __( 'Toggle', 'wc-affiliate' ); ?></label>
+						</div>
+						<span class="<?php esc_attr_e( $key ); ?>"><?php esc_html_e( $value['desc'], 'wc-affiliate' ); ?></span>
+					</div>
+					
 				</div>
-			";
-		}
-		echo wp_kses_post( "<div class='wc-affiliate-sw-panel-area'>{$input_divs}</div>" );
+				<?php 
+			}
+
+			?>
+			<div class="wc-affiliate-emails">
+				<h3><?php _e( 'Affiliate Emails', 'wc-affiliate' ); ?></h3>
+				<p>Choose which emails your affiliates will receive.</p>
+			</div>
+
+			<?php
+			foreach( $affiliate_email_fields as $key => $value ) {
+				?>
+				<div class="wc-affiliate-admin-email-configuration <?php esc_attr_e( $key ); ?>">
+					<div class="wc-affiliate-single-email-config">
+						<div class="wc-affiliate-email-title">
+							<p>
+								<?php esc_html_e( $value['label'], 'wc-affiliate' ); ?>
+								<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/icon.svg'; ?>" alt="icon">
+							</p>
+						</div>
+						<div class="wc-affiliate-switch">
+							<!-- Hidden input to send empty value when unchecked -->
+							<input type="hidden" name="<?php echo $key; ?>" value="off" />
+
+							<!-- Checkbox input -->
+							<input type="checkbox" name="<?php echo $key; ?>" id="<?php echo $key; ?>" 
+								<?php echo isset($settings[$key]) && $settings[$key] == 'on' ? 'checked' : '' ?> />
+							<label for="<?php echo $key; ?>"><?php __( 'Toggle', 'wc-affiliate' ); ?></label>
+						</div>
+						<span class="<?php esc_attr_e( $key ); ?>"><?php esc_html_e( $value['desc'], 'wc-affiliate' ); ?></span>
+					</div>
+					
+				</div>
+				<?php 
+			}
+
+			?>
+
+			</div>
+		</div>
+		<?php 
 	}
 
 	public function save_page_selection() {
 		// save one to DB
 		$settings = get_option( 'wc_affiliate_basic', array() );
 
-		if ( isset( $_POST['create-page-enable'] ) && isset( $_POST['dashboard-create-new-page'] ) && $_POST['dashboard-create-new-page'] != '' ) {
+		if ( isset( $_POST['dashboard-create-new-page'] ) && $_POST['dashboard-create-new-page'] != '' ) {
 			$args = array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
@@ -271,6 +410,10 @@ class Wizard extends Base {
 		// save two to DB
 		$settings        = get_option( 'wc_affiliate_basic', array() );
 		$payout_settings = get_option( 'wc_affiliate_payout', array() );
+
+		if ( isset( $_POST['commission-base'] ) ) {
+			$settings['commission_base'] = sanitize_text_field( $_POST['commission-base'] );
+		}
 
 		if ( isset( $_POST['commission-type'] ) ) {
 			$settings['commission_type'] = sanitize_text_field( $_POST['commission-type'] );
@@ -301,15 +444,63 @@ class Wizard extends Base {
 	}
 
 	public function save_referral_statuses() {
-		$fields   = $this->referral_statuses_fields();
-		$settings = get_option( 'wc_affiliate_basic', array() );
+	
+		$admin_email_fields		= $this->admin_email_fields();
+		$affiliate_email_fields	= $this->affiliate_email_fields();
+		$settings          		= get_option( 'wc_affiliate_email', array() );
+		foreach ( $admin_email_fields as $key => $field ) {
 
-		foreach ( $fields as $key => $field ) {
 			if ( isset( $_POST[ $key ] ) ) {
 				$settings[ $key ] = sanitize_text_field( $_POST[ $key ] );
 			}
 		}
+		foreach ( $affiliate_email_fields as $key => $field ) {
 
-		update_option( 'wc_affiliate_basic', $settings );
+			if ( isset( $_POST[ $key ] ) ) {
+				$settings[ $key ] = sanitize_text_field( $_POST[ $key ] );
+			}
+		}		
+
+		update_option( 'wc_affiliate_email', $settings );
 	}
+
+	public function complete() {
+		?>
+			<div class="wc-affiliate-sw-panel-area">
+				<div class="wc-affiliate-sw-panel wc-affiliate-sw-commission-type">
+					<div>
+						<h3><?php _e( 'That’s It – You’re All Set!', 'wc-affiliate' ); ?></h3>
+						<p>WC Affiliate is set up and ready to track referrals, commissions, and payouts. Visit the settings page anytime to tweak your program.</p>
+					</div>
+					<div class="wc-affiliate-complete-actions">
+						<div class="wc-affiliate-complete-column">
+							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/documentation.png' ?>" alt="">
+							<h4>Read Detialed Documentation</h4>
+							<p>Learn the ins and outs of WC Affiliate and set up your affiliate program exactly how you want it</p>
+							<a href="https://help.codexpert.io/docs/wc-affiliate/wc-affiliate-configuration/i-want-to-disable-commission-for-a-product-what-to-do/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=documentation">Documentation</a>
+						</div>
+						<div class="wc-affiliate-complete-column">
+							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/affiliate-program.png' ?>" alt="">
+							<h4>Upgrade to Pro at a Special Price</h4>
+							<p>Give your program the competitive edge it needs to stand out in a crowded market!</p>
+							<a href="https://codexpert.io/wc-affiliate/pricing/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=upgrade+to+pro">Upgrade to Pro</a>
+						</div>
+					</div>
+					<div class="wc-affiliate-complete-actions wc-affiliate-complete-actions-last">
+						<div class="wc-affiliate-complete-column">
+							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/affiliate-program.png' ?>" alt="">
+							<h4>Need a hand? We're here to help!</h4>
+							<p>Got questions or need assistance? Our support team is ready to help you every step of the way. Reach out anytime, and we’ll make sure you’re set up for success!</p>
+							<a href="https://help.pluggable.io/new-ticket/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=support">Get Support</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		<?php 	
+	}
+
+	public function save_complete() {
+		// save three to DB
+	}
+
 }

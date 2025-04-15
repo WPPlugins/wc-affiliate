@@ -1249,11 +1249,18 @@ class Helper extends Base {
 	 * @since 1.0
 	 * @return amount
 	 */
-	public static function get_commission_type() {
+	public static function get_commission_rate() {
 		$options = array(
-			''        => __( 'Commission Type', 'wc-affiliate' ),
 			'fixed'   => __( 'Fixed', 'wc-affiliate' ),
 			'percent' => __( 'Percent', 'wc-affiliate' ),
+		);
+		return $options;
+	}
+
+	public static function get_commission_base() {
+		$options = array(
+			'product_price'  => __( 'Product Price', 'wc-affiliate' ),
+			'payable_amount' => __( 'Payable Amount', 'wc-affiliate' ),
 		);
 		return $options;
 	}

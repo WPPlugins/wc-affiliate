@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => '__root__',
-        'pretty_version' => 'v2.6.1',
-        'version' => '2.6.1.0',
-        'reference' => '97c36f4f0fa3cd4d23169ec2efe9ea40eae95917',
+        'pretty_version' => 'v2.6.2',
+        'version' => '2.6.2.0',
+        'reference' => '8ffdac55982d602a382835430f0903cb4a7733c0',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => 'v2.6.1',
-            'version' => '2.6.1.0',
-            'reference' => '97c36f4f0fa3cd4d23169ec2efe9ea40eae95917',
+            'pretty_version' => 'v2.6.2',
+            'version' => '2.6.2.0',
+            'reference' => '8ffdac55982d602a382835430f0903cb4a7733c0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -22,7 +22,7 @@
         'codexpert/plugin' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '70ff2a318bbde3b22b3cc8a1ef6f2f65a20d953b',
+            'reference' => '98a532bf170d35d081435e117265f69647bbf41c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../codexpert/plugin',
             'aliases' => array(
