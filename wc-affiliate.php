@@ -5,10 +5,9 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.6.2.1
+ * Version: 2.6.2.2
  * Text Domain: wc-affiliate
  * Domain Path: /languages
- * Requires Plugins: woocommerce
  *
  * WC Affiliate is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -77,13 +76,17 @@ final class Plugin {
 		$this->plugin['basename']   = plugin_basename( WCAFFILIATE );
 		$this->plugin['file']       = WCAFFILIATE;
 		$this->plugin['TextDomain'] = 'wc-affiliate';
-		$this->plugin['Name']       = __( 'WC Affiliate', 'wc-affiliate' );
-		$this->plugin['Version']    = '2.6.2.1';
+		$this->plugin['Name']       = 'WC Affiliate';
+		$this->plugin['Version']    = '2.6.2.2';
 		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://codexpert.io/dashboard' );
 		$this->plugin['min_php']    = '7.4';
 		$this->plugin['min_wp']     = '5.0';
 		$this->plugin['doc_id']     = 11009;
 		$this->plugin['depends']    = array( 'woocommerce/woocommerce.php' => 'WooCommerce' );
+
+		$this->plugin['hash_deactivator'] = '2b22ec78-14a5-4920-9a23-eba610850fe6';
+		$this->plugin['hash_survey']      = '6baa92ba-2e82-47af-a5de-36681446267b';
+		$this->plugin['hash_wizard']      = '5ae65e96-4523-4c70-9781-67fc7de918ba';
 	}
 
 	/**
@@ -145,7 +148,7 @@ final class Plugin {
 			 * To apply a filter, use $settings->filter()
 			 */
 			$settings = new Settings( $this->plugin );
-			$settings->action( 'plugins_loaded', 'init_menu' );
+			$settings->action( 'init', 'init_menu', -999 );
 			$settings->action( 'admin_bar_menu', 'add_admin_bar', 70 );
 			$settings->action( 'admin_init', 'redirect_get_pro' );
 

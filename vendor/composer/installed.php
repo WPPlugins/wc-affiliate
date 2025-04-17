@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => '__root__',
-        'pretty_version' => 'v2.6.2.1',
-        'version' => '2.6.2.1',
-        'reference' => 'f66255f62670cd10831e810d4a00e7cbceb3b3d4',
+        'pretty_version' => 'v2.6.2.2',
+        'version' => '2.6.2.2',
+        'reference' => '0eb8830342583de61e30d29b04d02ccbd42cd0a4',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => 'v2.6.2.1',
-            'version' => '2.6.2.1',
-            'reference' => 'f66255f62670cd10831e810d4a00e7cbceb3b3d4',
+            'pretty_version' => 'v2.6.2.2',
+            'version' => '2.6.2.2',
+            'reference' => '0eb8830342583de61e30d29b04d02ccbd42cd0a4',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -22,7 +22,7 @@
         'codexpert/plugin' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '98a532bf170d35d081435e117265f69647bbf41c',
+            'reference' => '3df2b550ffe81e4a46a18f0d5edf4eeb26d8aff3',
             'type' => 'library',
             'install_path' => __DIR__ . '/../codexpert/plugin',
             'aliases' => array(
@@ -44,7 +44,7 @@
         'pluggable/marketing' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '0b1d66bb4ce840789931b4c59772cfae8a377667',
+            'reference' => 'c18e78804f0c143e66f1df2d075b68a31c846799',
             'type' => 'library',
             'install_path' => __DIR__ . '/../pluggable/marketing',
             'aliases' => array(
