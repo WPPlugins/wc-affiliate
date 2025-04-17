@@ -5,9 +5,10 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.6.2.2
+ * Version: 2.6.2.3
  * Text Domain: wc-affiliate
  * Domain Path: /languages
+ * Requires Plugins: woocommerce
  *
  * WC Affiliate is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -77,7 +78,7 @@ final class Plugin {
 		$this->plugin['file']       = WCAFFILIATE;
 		$this->plugin['TextDomain'] = 'wc-affiliate';
 		$this->plugin['Name']       = 'WC Affiliate';
-		$this->plugin['Version']    = '2.6.2.2';
+		$this->plugin['Version']    = '2.6.2.3';
 		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://codexpert.io/dashboard' );
 		$this->plugin['min_php']    = '7.4';
 		$this->plugin['min_wp']     = '5.0';
