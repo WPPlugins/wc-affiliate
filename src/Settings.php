@@ -808,14 +808,14 @@ class Settings extends Base {
 			$pro_settings = array(
 				'id'       => "{$this->slug}-pro",
 				'parent'   => $this->slug,
-				'label'    => __( '<span style="font-weight: bold;">New Year Sale (Up to 70% off)</span>', 'wc-affiliate' ),
-				'title'    => __( 'New Year Sale (Up to 70% off)', 'wc-affiliate' ),
+				'label'    => __( '<span style="font-weight: bold;">Sale - Up to 70% off</span>', 'wc-affiliate' ),
+				'title'    => __( 'Sale -Up to 70% off', 'wc-affiliate' ),
 				'icon'     => 'dashicons-chart-line',
-				'header'   => __( 'New Year Sale (Up to 70% off)', 'wc-affiliate' ),
+				'header'   => __( 'Sale -Up to 70% off', 'wc-affiliate' ),
 				'sections' => array(
 					'wc_affiliate_upgrade' => array(
 						'id'        => 'wc_affiliate_upgrade',
-						'label'     => __( 'New Year Sale (Up to 70% off)', 'wc-affiliate' ),
+						'label'     => __( 'Sale - Up to 70% off', 'wc-affiliate' ),
 						'hide_form' => true,
 					),
 				),

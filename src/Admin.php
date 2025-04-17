@@ -106,22 +106,6 @@ class Admin extends Base {
 		return $plugin_meta;
 	}
 
-	public function upgrade() {
-		$current_time = date_i18n( 'U' );
-		if ( ! get_option( 'wc_affiliate_kikoff_notice' ) ) {
-			foreach ( wc_affiliate_notices_values() as $id => $notice ) {
-				$data = array(
-					'from' => $notice['from'],
-					'to'   => $notice['to'],
-				);
-
-				$expiration_duration = $notice['to'] - $current_time;
-				set_transient( $id, $data, $expiration_duration );
-			}
-			update_option( 'wc_affiliate_kikoff_notice', 1 );
-		}
-	}
-
 	public function install() {
 
 		/**
@@ -979,43 +963,6 @@ class Admin extends Base {
 	}
 
 	public function add_overlay( $key, $label ) {}
-
-	public function admin_notices() {
-
-		if ( ! defined( 'WCAFFILIATE_PRO' ) && current_user_can( 'manage_options' ) ) {
-
-			$current_screen = get_current_screen()->base;
-			if ( $current_screen == 'dashboard' || $current_screen == 'toplevel_page_wc-affiliate' ) {
-				if ( isset( $_GET['dismiss'] ) && array_key_exists( $_GET['dismiss'], wc_affiliate_notices_values() ) ) {
-					delete_transient( sanitize_text_field( $_GET['dismiss'] ) );
-				}
-				foreach ( wc_affiliate_notices_values() as $id => $notice ) {
-					$transient    = get_transient( $id );
-					$current_time = date_i18n( 'U' );
-					// $current_time = date_i18n( 'Y/m/d H:i:s', strtotime( '2024-11-11 15:28:00' ) );
-					if ( $transient && $transient['from'] < $current_time && $current_time < $transient['to'] ) {
-						printf(
-							'<div class="notice notice-info is-dismissible wc-affiliate-dismissible-notice">
-								<p>
-									<a class="notice-dismiss" href="%1$s"></a>
-								</p>
-								<div class="wc-affiliate-dismissible-notice-content">
-									<div class="button-wrapper">
-										<a href="%4$s" class="wc-affiliate-dismissible-notice-button" data-id="%2$s">%3$s</a>
-									</div>
-								</div>
-							</div>',
-							esc_url( add_query_arg( 'dismiss', $id ) ),
-							esc_attr( $id ),
-							esc_html( $notice['button'] ),
-							esc_url( $notice['url'] ),
-						);
-						break;
-					}
-				}
-			}
-		}
-	}
 
 	public function reorder_subscription( $subscription, $last_order ) {
 

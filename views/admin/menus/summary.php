@@ -154,4 +154,37 @@ if ( isset( $_GET['affiliate'] ) && '' !== sanitize_text_field( $_GET['affiliate
             </div>
         </div>
     </div>
+
+	<div id="wf-filter-wrap">
+		<form method="get">
+			<input type="hidden" name="page" value="wc-affiliate" />
+			<select name='affiliate' class="input-hero">
+				<option value=""><?php _e( 'All Affiliates', 'wc-affiliate' ) ?></option>
+				<?php 
+				foreach ( Helper::get_affiliates_raw( [ 'active', 'rejected' ] ) as $affiliate ) {
+					$user = get_userdata( $affiliate->user_id );
+					echo "<option value='{$user->ID}' " . selected( isset( $_GET['affiliate'] ) ? (int)sanitize_text_field( $_GET['affiliate'] ) : '', $user->ID ) . ">{$user->display_name}</option>";
+				}
+				?>
+			</select>
+			<input type="text" name="from" value="<?php echo esc_html( $from ); ?>" class="input-hero datepicker" />
+			<input type="text" name="to" value="<?php echo esc_html( $to ); ?>" class="input-hero datepicker" />
+			<input type="submit" value="<?php _e( 'Filter', 'wc-affiliate' ) ?>" class="button button-primary button-hero wf-button" />
+		</form>
+	</div>
+
+	<div class="wf-reports meta-box-sortables ui-sortable">
+		<?php
+		// $pro_overlay = $_is_active != false ? '' : "<a href='" . admin_url( 'admin.php?page=wc-affiliate-settings#wc_affiliate_license' ) . "'><div class='wf-pro-overlay'></div></a>";
+		foreach ( $reports as $key => $label ) {
+			echo "
+			<div id='wf-{$key}-wrap' class='postbox wf-report'>
+				<div class='hndle ui-sortable-handle'><span>{$label}</span></div>
+				<div id='wf-{$key}' class='inside'></div>
+				"; 
+			do_action( 'wc-affiliate-after_chart', $key, $label );
+			echo "</div>";
+		}
+		?>
+	</div>
 </div>

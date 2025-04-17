@@ -98,11 +98,20 @@ class Wizard extends Base {
 	public function welcome() {
 		?>
 			<div class="wc-affiliate-wizard-first-wrapper">
-				<div class="wc-affiliate-wizard-logo">
+				<!-- <div class="wc-affiliate-wizard-logo">
 					<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/wc-acffiliate-logo.png'; ?>" alt="">
-				</div>
+				</div> -->
 				<h2><?php _e( 'Welcome to WC Affiliate 👋', 'wc-affiliate' ); ?></h2>
-				<p>Launch a full-fledged affiliate program with WC Affiliate for your store. <b>Track referrals, reward affiliates, and grow your business,</b> all seamlessly <b>integrated with WooCommerce.</b> Follow this <b>quick setup wizard</b> to get started in minutes.</p>
+				<p><?php _e( 'Launch a full-fledged affiliate program with WC Affiliate for your store. <b>Track referrals, reward affiliates, and grow your business,</b> all seamlessly <b>integrated with WooCommerce.</b> Follow this <b>quick setup wizard</b> to get started in minutes.', 'wc-affiliate' ); ?></p>
+				<div id="wc-affiliate-wizard-subs">
+					<p>
+						<label><?php _e( 'Get in touch: ', 'wc-affiliate' ); ?></label>
+						<input id="setup-wizard-email" type="email" name="email" value="<?php echo esc_attr( get_currentuserinfo()->user_email ); ?>" placeholder="<?php echo esc_attr__( 'Enter your email address', 'wc-affiliate' ); ?>" />
+					</p>
+					<p class="cx-wizard-desc">
+						<?php printf( esc_html__( 'Only product updates, tutorials & deals. No spamming. Unsubscribe anytime.', 'wc-affiliate' ) ); ?>
+					</p>
+				</div>
 			</div>
 		<?php 
 	}

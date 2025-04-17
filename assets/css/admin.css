@@ -1420,12 +1420,8 @@ select.input-hero {
 	/* color: #fff; */
 }
 
-#adminmenu
-	.toplevel_page_wc-affiliate
-	.wp-submenu-wrap
-	li
-	a[href$="page=wc-affiliate-pro"] {
-	background-color: #0068ff;
+#adminmenu .toplevel_page_wc-affiliate .wp-submenu-wrap li a[href$="page=wc-affiliate-pro"] {
+	background-color: #ff5c00;
 	color: #ffffff;
 	padding: 5px 10px;
 	display: block;

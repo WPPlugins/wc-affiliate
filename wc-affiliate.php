@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.6.2.3
+ * Version: 2.7
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  * Requires Plugins: woocommerce
@@ -78,8 +78,8 @@ final class Plugin {
 		$this->plugin['file']       = WCAFFILIATE;
 		$this->plugin['TextDomain'] = 'wc-affiliate';
 		$this->plugin['Name']       = 'WC Affiliate';
-		$this->plugin['Version']    = '2.6.2.3';
-		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://codexpert.io/dashboard' );
+		$this->plugin['Version']    = '2.7';
+		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://my.pluggable.io' );
 		$this->plugin['min_php']    = '7.4';
 		$this->plugin['min_wp']     = '5.0';
 		$this->plugin['doc_id']     = 11009;
@@ -137,8 +137,6 @@ final class Plugin {
 			$admin->action( 'admin_init', 'bulk_actions' );
 			$admin->action( 'woocommerce_order_status_changed', 'update_referral_status', 10, 4 );
 			$admin->action( 'wc-affiliate-after_chart', 'add_overlay', 10, 2 );
-			$admin->action( 'admin_notices', 'admin_notices' );
-			$admin->action( 'admin_footer', 'upgrade' );
 			$admin->action( 'woocommerce_subscription_renewal_payment_complete', 'reorder_subscription', 10, 2 );
 			$admin->filter( 'wp_kses_allowed_html', 'allow_extra_html_tags' );
 

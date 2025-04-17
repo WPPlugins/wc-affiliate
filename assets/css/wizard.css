@@ -339,3 +339,13 @@ span.affiliate_applied_enable::after {
 	background-color: #1F76F6;
 	color: #fff;
 }
+#wc-affiliate-wizard-subs {
+    border: 2px dashed #25b525;
+}
+#setup-wizard-email {
+    padding: 8px;
+    width: 40%;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    font-size: 16px;
+}
