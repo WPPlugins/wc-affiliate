@@ -106,7 +106,7 @@ class Wizard extends Base {
 				<div id="wc-affiliate-wizard-subs">
 					<p>
 						<label><?php _e( 'Get in touch: ', 'wc-affiliate' ); ?></label>
-						<input id="setup-wizard-email" type="email" name="email" value="<?php echo esc_attr( get_currentuserinfo()->user_email ); ?>" placeholder="<?php echo esc_attr__( 'Enter your email address', 'wc-affiliate' ); ?>" />
+						<input id="setup-wizard-email" type="email" name="email" value="<?php echo esc_attr( get_currentuserinfo()->user_email ); ?>" placeholder="<?php echo esc_attr__( 'Enter your email address to receive the coupon', 'wc-affiliate' ); ?>" />
 					</p>
 					<p class="cx-wizard-desc">
 						<?php printf( esc_html__( 'Only product updates, tutorials & deals. No spamming. Unsubscribe anytime.', 'wc-affiliate' ) ); ?>

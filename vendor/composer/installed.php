@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => '__root__',
-        'pretty_version' => 'v2.7',
-        'version' => '2.7.0.0',
-        'reference' => '9331ae784322755abcc86c85e31df56750b0b881',
+        'pretty_version' => 'v2.7.1',
+        'version' => '2.7.1.0',
+        'reference' => '02896a6eac2d464001c7c3de6c11b272a7e17122',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => 'v2.7',
-            'version' => '2.7.0.0',
-            'reference' => '9331ae784322755abcc86c85e31df56750b0b881',
+            'pretty_version' => 'v2.7.1',
+            'version' => '2.7.1.0',
+            'reference' => '02896a6eac2d464001c7c3de6c11b272a7e17122',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -44,7 +44,7 @@
         'pluggable/marketing' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'c18e78804f0c143e66f1df2d075b68a31c846799',
+            'reference' => 'f07968516a9e47cb830ffc315e4c8c6be078dfef',
             'type' => 'library',
             'install_path' => __DIR__ . '/../pluggable/marketing',
             'aliases' => array(
