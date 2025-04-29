@@ -20,6 +20,7 @@ return array(
     'Codexpert\\WC_Affiliate\\Email' => $baseDir . '/src/Email.php',
     'Codexpert\\WC_Affiliate\\Front' => $baseDir . '/src/Front.php',
     'Codexpert\\WC_Affiliate\\Helper' => $baseDir . '/src/Helper.php',
+    'Codexpert\\WC_Affiliate\\Notice' => $baseDir . '/src/Notice.php',
     'Codexpert\\WC_Affiliate\\Settings' => $baseDir . '/src/Settings.php',
     'Codexpert\\WC_Affiliate\\Shortcode' => $baseDir . '/src/Shortcode.php',
     'Codexpert\\WC_Affiliate\\Template' => $baseDir . '/src/Template.php',

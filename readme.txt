@@ -4,7 +4,7 @@ Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
 Tags: affiliate marketing plugin, woocommerce affiliate plugin, Affiliate program, woocommerce commission plugin, Affiliate Management
 Requires at least: 6.0
 Tested up to: 6.8
-Stable tag: 2.7.1
+Stable tag: 2.7.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -13,11 +13,11 @@ Launch a complete WooCommerce affiliate program with WC Affiliate. Track referra
 
 == Description ==
 
-Planning to launch affiliate marketing programs for your WooCommerce store❓
+Planning to launch a full-fledged affiliate marketing programs for your WooCommerce store?
 
 You’ve come to the right place and are probably looking at the best solution available for affiliate marketing of your WooCommerce store.
 
-## 💡 **WooCommerce Affiliate Plugin**
+### 💡 **WooCommerce Affiliate Plugin**
 
 Launching an affiliate program alongside your traditional marketing efforts is likely to give you extraordinary sales growth if done properly. Using WC Affiliate, you can launch a WordPress affiliate program on your WooCommerce-based store within minutes without hiring a developer or marketer! 
 
@@ -37,7 +37,7 @@ WC Affiliate isn’t just another WordPress affiliate marketing plugin. It compi
 
 Have any confusion? Feel free to [contact our support](https://help.codexpert.io/tickets/) or [visit our website.](https://codexpert.io/wc-affiliate/)
 
-## 👉 **WC Affiliate Features - Maximize Your Growth Potential**
+### 👉 **WC Affiliate Features - Maximize Your Growth Potential**
 
 [WC Affiliate](https://codexpert.io/wc-affiliate/?utm_campaign=wporg) is a cleanly coded, powerful plugin aimed at easy affiliate management for your WooCommerce store. It has all the necessary features such as affiliate performance tracking, short link generation, email message customization, cross-domain cookie sharing, banner building, multi-level commission setting, excellent graphical presentation, automatic payout to affiliates, etc. Detailed overview in 👇-
 
@@ -190,6 +190,10 @@ Absolutely not. WC Affiliate- the leading affiliate marketing software offers fr
 18. Affiliate - Profile Settings
 
 == Changelog ==
+
+= v2.7.2 - 2025-04-29
+- [fix] Code improved
+- [remove] WooCommerce dependency removed from plugin code to avoid fatal errors
 
 = v2.7.1 - 2025-04-20
 

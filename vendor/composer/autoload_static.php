@@ -35,6 +35,7 @@ class ComposerStaticInit97e8b889c1ecb566498b1cf8682f3ada
         'Codexpert\\WC_Affiliate\\Email' => __DIR__ . '/../..' . '/src/Email.php',
         'Codexpert\\WC_Affiliate\\Front' => __DIR__ . '/../..' . '/src/Front.php',
         'Codexpert\\WC_Affiliate\\Helper' => __DIR__ . '/../..' . '/src/Helper.php',
+        'Codexpert\\WC_Affiliate\\Notice' => __DIR__ . '/../..' . '/src/Notice.php',
         'Codexpert\\WC_Affiliate\\Settings' => __DIR__ . '/../..' . '/src/Settings.php',
         'Codexpert\\WC_Affiliate\\Shortcode' => __DIR__ . '/../..' . '/src/Shortcode.php',
         'Codexpert\\WC_Affiliate\\Template' => __DIR__ . '/../..' . '/src/Template.php',

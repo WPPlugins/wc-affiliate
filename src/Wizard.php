@@ -106,7 +106,7 @@ class Wizard extends Base {
 				<div id="wc-affiliate-wizard-subs">
 					<p>
 						<label><?php _e( 'Get in touch: ', 'wc-affiliate' ); ?></label>
-						<input id="setup-wizard-email" type="email" name="email" value="<?php echo esc_attr( get_currentuserinfo()->user_email ); ?>" placeholder="<?php echo esc_attr__( 'Enter your email address to receive the coupon', 'wc-affiliate' ); ?>" />
+						<input id="setup-wizard-email" type="email" name="email" value="<?php echo esc_attr( get_currentuserinfo()->user_email ); ?>" placeholder="<?php echo esc_attr__( 'Enter your email address', 'wc-affiliate' ); ?>" />
 					</p>
 					<p class="cx-wizard-desc">
 						<?php printf( esc_html__( 'Only product updates, tutorials & deals. No spamming. Unsubscribe anytime.', 'wc-affiliate' ) ); ?>
@@ -484,7 +484,7 @@ class Wizard extends Base {
 					<div class="wc-affiliate-complete-actions">
 						<div class="wc-affiliate-complete-column">
 							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/documentation.png' ?>" alt="">
-							<h4>Read Detialed Documentation</h4>
+							<h4>Read Detailed Documentation</h4>
 							<p>Learn the ins and outs of WC Affiliate and set up your affiliate program exactly how you want it</p>
 							<a href="https://help.codexpert.io/docs/wc-affiliate/wc-affiliate-configuration/i-want-to-disable-commission-for-a-product-what-to-do/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=documentation">Documentation</a>
 						</div>

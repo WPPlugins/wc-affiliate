@@ -387,7 +387,58 @@ class Admin extends Base {
 		}
 	}
 
+	public function wc_affiliate_sale_notice() {
+		if ( ! defined( 'WCAFFILIATE_PRO' ) ) {
+			$notice_id	= 'wc-affiliate-spring-deals-campaign';
+			$url        = 'https://codexpert.io/wc-affiliate/pricing/?utm_source=in+plugin&utm_medium=notice&utm_campaign=spring+2025';
+			$logo_url = WOOLEMENTOR_ASSETS . '/img/banner-section/logo.png';
+			$discount_img_url = WOOLEMENTOR_ASSETS . '/img/banner-section/discount.png';
 
+			if( get_option( 'wc-affiliate-spring-deals-campaign_dismissed' ) !== false ) {
+				return;
+			}
+
+			$sale_notice = new Notice( $notice_id );
+			$expiry_timestamp = strtotime( '2025-05-05 23:59:59' );
+			$sale_notice->set_expiry( $expiry_timestamp );
+
+			$message = '
+					<div class="wc-affiliate-spring-deals-notice-content">
+						<img src="' . esc_url( $logo_url ) . '" alt="Thumbpress" class="wc-affiliate-notice-image" >
+						<p class="notice-title">Spring Deals in Full Bloom!</p>
+						<img src="' . esc_url( $discount_img_url ) . '" alt="Spring Deals" class="wc-affiliate-notice-image" >
+						<div class="tp-timer-wrapper">
+							<div class="tp-timer">
+								<div class="tp-count">
+									<span id="days"></span>
+									<label>DAYS</label>
+								</div>
+			
+								<div class="tp-count">
+									<span id="hours"></span>
+									<label>HRS</label>
+								</div>
+								<div class="tp-count">
+									<span id="minutes"></span>
+									<label>MINS</label>
+								</div>
+								<div class="tp-count">
+									<span id="seconds"></span>
+									<label>SEC</label>
+								</div>
+							</div>
+						</div>
+						<a href="' . esc_url( $url ) . '" class="notice-cta-button" data-id="' . esc_attr( $notice_id ) . '" target="_blank">
+						' . __( 'Grab Now', 'wc-affiliate' ) . '
+						</a>
+					</div>
+				';
+
+			$sale_notice->set_message( $message );
+			$sale_notice->set_screens( array( 'dashboard', 'toplevel_page_wc-affiliate' ) );
+			$sale_notice->render();
+		}
+	}
 
 	public function callback_summary() {
 		Helper::get_template( 'summary', 'views/admin/menus', array( 'plugin' => $this->plugin ), false );
