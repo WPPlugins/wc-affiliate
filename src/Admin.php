@@ -54,7 +54,7 @@ class Admin extends Base {
 		wp_enqueue_style( 'chosen', plugins_url( '/assets/css/chosen.min.css', WCAFFILIATE ) );
 		wp_enqueue_script( 'chosen', plugins_url( '/assets/js/chosen.jquery.min.js', WCAFFILIATE ) );
 
-		if ( function_exists( 'WC' ) && isset( $_GET['page'] ) && ( sanitize_text_field( $_GET['page'] ) == 'wc-affiliate' ) ) {
+		if ( isset( $_GET['page'] ) && ( sanitize_text_field( $_GET['page'] ) == 'wc-affiliate' ) ) {
 			wp_enqueue_script( 'gstatic', 'https://www.gstatic.com/charts/loader.js', array(), '', true );
 			wp_enqueue_script( "{$this->slug}-chart", plugins_url( "/assets/js/chart.admin{$min}.js", WCAFFILIATE ), array( 'jquery' ), $this->version, true );
 		}

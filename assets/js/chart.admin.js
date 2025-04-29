@@ -1,9 +1,11 @@
 jQuery(function ($) {
 	google.charts.load("current", { packages: ["corechart", "line", "table"] });
 	// visits chart
-	var wf_visits = document.getElementById("wf-visits");
+	var wf_visits = document.getElementById("wf-visits");	
+	
 	if (typeof wf_visits != "undefined" && wf_visits != null) {
 		google.charts.setOnLoadCallback(drawVisitsChart);
+		
 		// function drawVisitsChart() {
 		// 	var data = google.visualization.arrayToDataTable(
 		// 		WCAFFILIATE.charts.visits
@@ -17,9 +19,45 @@ jQuery(function ($) {
 		// 	var chart = new google.visualization.ColumnChart(wf_visits);
 		// 	chart.draw(view, options);
 		// }
+		
 
 		function drawVisitsChart() {
-			var rawData = WCAFFILIATE.charts.visits;
+			if (Array.isArray(WCAFFILIATE.charts.visits)) {
+				var rawData = WCAFFILIATE.charts.visits;
+			} else {
+				var rawData = [
+					[
+						"Date",
+						"Visits"
+					],
+					[
+						"November",
+						0
+					],
+					[
+						"December",
+						0
+					],
+					[
+						"January",
+						0
+					],
+					[
+						"February",
+						0
+					],
+					[
+						"March",
+						0
+					],
+					[
+						"April",
+						0
+					]
+				];
+				
+			}
+			
 			var transformedData = rawData.map(function (item, index) {
 				if (index === 0) {
 					return item;
@@ -46,7 +84,40 @@ jQuery(function ($) {
 	if (typeof wf_referrals != "undefined" && wf_referrals != null) {
 		google.charts.setOnLoadCallback(drawReferralsChart);
 		function drawReferralsChart() {
-			var rawData = WCAFFILIATE.charts.referrals;
+			if (Array.isArray(WCAFFILIATE.charts.referrals)) {
+				var rawData = WCAFFILIATE.charts.referrals;
+			} else {
+				var rawData = [
+					[
+						"Date",
+						"Referrals"
+					],
+					[
+						"November",
+						0
+					],
+					[
+						"December",
+						0
+					],
+					[
+						"January",
+						0
+					],
+					[
+						"February",
+						0
+					],
+					[
+						"March",
+						0
+					],
+					[
+						"April",
+						0
+					]
+				];
+			}
 			var transformedData = rawData.map(function (item, index) {
 				if (index === 0) {
 					return item;
@@ -71,7 +142,41 @@ jQuery(function ($) {
 	if (typeof wf_earnings != "undefined" && wf_earnings != null) {
 		google.charts.setOnLoadCallback(drawEarningsChart);
 		function drawEarningsChart() {
-			var rawData = WCAFFILIATE.charts.earnings;
+			if (Array.isArray(WCAFFILIATE.charts.earnings)) {
+				var rawData = WCAFFILIATE.charts.earnings;
+			} else {
+				var rawData = [
+					[
+						"Date",
+						"Amount"
+					],
+					[
+						"November",
+						0
+					],
+					[
+						"December",
+						0
+					],
+					[
+						"January",
+						0
+					],
+					[
+						"February",
+						0
+					],
+					[
+						"March",
+						0
+					],
+					[
+						"April",
+						0
+					]
+				];
+			}
+			
 			var transformedData = rawData.map(function (item, index) {
 				if (index === 0) {
 					return item;
@@ -96,7 +201,48 @@ jQuery(function ($) {
 	if (typeof wf_vre != "undefined" && wf_vre != null) {
 		google.charts.setOnLoadCallback(drawVisitsReferralsEarningsChart);
 		function drawVisitsReferralsEarningsChart() {
-			var rawData = WCAFFILIATE.charts.visits_referrals_earnings;
+			if (Array.isArray(WCAFFILIATE.charts.visits_referrals_earnings)) {
+				var rawData = WCAFFILIATE.charts.visits_referrals_earnings;
+			} else {
+				var rawData = [
+					[
+						"November",
+						0,
+						0,
+						0
+					],
+					[
+						"December",
+						0,
+						0,
+						0
+					],
+					[
+						"January",
+						0,
+						0,
+						0
+					],
+					[
+						"February",
+						0,
+						0,
+						0
+					],
+					[
+						"March",
+						0,
+						0,
+						0
+					],
+					[
+						"April",
+						0,
+						0,
+						0
+					]
+				];
+			}
 			var transformedData = rawData.map(function (item, index) {
 				if (index === 0) {
 					return item;
@@ -127,9 +273,18 @@ jQuery(function ($) {
 	if (typeof wf_conversions != "undefined" && wf_conversions != null) {
 		google.charts.setOnLoadCallback(drawConversionsChart);
 		function drawConversionsChart() {
-			var data = google.visualization.arrayToDataTable(
-				Object.entries(WCAFFILIATE.charts.conversions)
-			);
+			if (Array.isArray(WCAFFILIATE.charts.conversions)) {
+				var data = google.visualization.arrayToDataTable(
+					Object.entries(WCAFFILIATE.charts.conversions)
+				);
+			} else {
+				var data = {
+					"Visit Type": "Count",
+					"Converted": 0,
+					"Non-converted": 0
+				};
+			}
+			
 			var options = {
 				is3D: false,
 				colors: ["#0099c6", "#dd4477"],
@@ -144,9 +299,19 @@ jQuery(function ($) {
 	if (typeof wf_products != "undefined" && wf_products != null) {
 		google.charts.setOnLoadCallback(drawProductsChart);
 		function drawProductsChart() {
-			var data = google.visualization.arrayToDataTable(
-				Object.entries(WCAFFILIATE.charts.products)
-			);
+			if (Array.isArray(WCAFFILIATE.charts.products)) {
+				var data = google.visualization.arrayToDataTable(
+					Object.entries(WCAFFILIATE.charts.products)
+				);
+			} else {
+				var data = [
+					[
+						"Product",
+						"Sold"
+					]
+				];
+			}
+			
 			var options = { is3D: true };
 			var chart = new google.visualization.PieChart(wf_products);
 			chart.draw(data, options);
@@ -163,7 +328,9 @@ jQuery(function ($) {
 			data.addColumn("number", "Visits");
 			data.addColumn("number", "Referrals");
 			data.addColumn("number", "Earnings");
-			data.addRows(WCAFFILIATE.charts.afiliates);
+			if (Array.isArray(WCAFFILIATE.charts.affiliates)) {
+				data.addRows(WCAFFILIATE.charts.affiliates);
+			}
 			var options = {
 				showRowNumber: true,
 				width: "100%",
@@ -186,7 +353,9 @@ jQuery(function ($) {
 			data.addColumn("string", "Page URL");
 			data.addColumn("number", "Visits");
 			data.addColumn("number", "Referrals");
-			data.addRows(WCAFFILIATE.charts.landingpages);
+			if (Array.isArray(WCAFFILIATE.charts.landingpages)) {
+				data.addRows(WCAFFILIATE.charts.landingpages);
+			}
 			var options = {
 				showRowNumber: true,
 				width: "100%",
@@ -209,7 +378,9 @@ jQuery(function ($) {
 			data.addColumn("string", "Page URL");
 			data.addColumn("number", "Visits");
 			data.addColumn("number", "Referrals");
-			data.addRows(WCAFFILIATE.charts.referralurls);
+			if (Array.isArray(WCAFFILIATE.charts.referralurls)) {
+				data.addRows(WCAFFILIATE.charts.referralurls);
+			}
 			var options = {
 				showRowNumber: true,
 				width: "100%",
@@ -222,4 +393,5 @@ jQuery(function ($) {
 			table.draw(data, options);
 		}
 	}
+
 });
