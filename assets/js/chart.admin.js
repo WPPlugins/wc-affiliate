@@ -278,11 +278,25 @@ jQuery(function ($) {
 					Object.entries(WCAFFILIATE.charts.conversions)
 				);
 			} else {
-				var data = {
-					"Visit Type": "Count",
-					"Converted": 0,
-					"Non-converted": 0
-				};
+				$('#wf-conversions').empty().append(
+					$('<p>', {
+						text: 'No data found.',
+						css: {
+							textAlign: 'center',
+							color: '#000',
+							margin: '20px 0',
+						}
+					})
+				);
+
+				const observer = new MutationObserver(function () {
+					$('[id^="google-visualization-errors"]').hide();
+				  });
+				  
+				  observer.observe(document.body, {
+					childList: true,
+					subtree: true,
+				  });
 			}
 			
 			var options = {

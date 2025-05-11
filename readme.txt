@@ -3,8 +3,8 @@ Contributors: codexpert, mukto90
 Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
 Tags: affiliate marketing plugin, woocommerce affiliate plugin, Affiliate program, woocommerce commission plugin, Affiliate Management
 Requires at least: 6.0
-Tested up to: 6.8
-Stable tag: 2.8
+Tested up to: 6.8.1
+Stable tag: 2.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -190,6 +190,11 @@ Absolutely not. WC Affiliate- the leading affiliate marketing software offers fr
 18. Affiliate - Profile Settings
 
 == Changelog ==
+
+= v2.9 - 2025-05-11 =
+- [fix] Fix conversion chart warning issue in summary page
+- [fix] Use CSV file type instead of json for file export
+- [fix] Made compatible with WordPress 6.8.1
 
 = v2.8 - 2025-04-29 =
 * [fix] Setup wizard error fixed
