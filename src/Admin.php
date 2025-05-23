@@ -399,13 +399,13 @@ class Admin extends Base {
 			}
 
 			$sale_notice = new Notice( $notice_id );
-			$expiry_timestamp = strtotime( '2025-05-05 23:59:59' );
+			$expiry_timestamp = strtotime( '2025-05-30 23:59:59' );
 			$sale_notice->set_expiry( $expiry_timestamp );
 
 			$message = '
 					<div class="wc-affiliate-spring-deals-notice-content">
 						<img src="' . esc_url( $logo_url ) . '" alt="Thumbpress" class="wc-affiliate-notice-image" >
-						<p class="notice-title">Spring Deals in Full Bloom!</p>
+						<p class="notice-title">Spring into Mega Savings with WC Affiliate Pro</p>
 						<img src="' . esc_url( $discount_img_url ) . '" alt="Spring Deals" class="wc-affiliate-notice-image" >
 						<div class="tp-timer-wrapper">
 							<div class="tp-timer">
@@ -429,13 +429,13 @@ class Admin extends Base {
 							</div>
 						</div>
 						<a href="' . esc_url( $url ) . '" class="notice-cta-button" data-id="' . esc_attr( $notice_id ) . '" target="_blank">
-						' . __( 'Grab Now', 'wc-affiliate' ) . '
+						' . __( 'Save Now!', 'wc-affiliate' ) . '
 						</a>
 					</div>
 				';
 
 			$sale_notice->set_message( $message );
-			$sale_notice->set_screens( array( 'dashboard', 'toplevel_page_wc-affiliate' ) );
+			$sale_notice->set_screens( array( 'dashboard', 'toplevel_page_wc-affiliate', 'wc-affiliate_page_affiliates', 'wc-affiliate_page_visits', 'wc-affiliate_page_referrals', 'wc-affiliate_page_payables', 'wc-affiliate_page_transactions', 'wc-affiliate_page_banners', 'wc-affiliate_page_wc-affiliate-settings' ) );
 			$sale_notice->render();
 		}
 	}

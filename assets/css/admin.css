@@ -1554,22 +1554,23 @@ select.input-hero {
 }
 
 .wc-affiliate-spring-deals-notice-content .notice-cta-button {
-	font-size: 18px;
-    font-weight: 500;
-    line-height: 20px;
+	font-size: 16px;
+    font-weight: 600;
+    line-height: 100%;
     color: #000000;
     background-color: #FF873A;
-    padding: 7px 25px;
-    border-radius: 60px;
+    padding: 10px 22px;
+    border-radius: 100px;
     cursor: pointer;
-    border: 2px solid #FF873A;
     box-shadow: 0px 5px 0px 0px #C7682B;
 	text-decoration: none;
 	margin-bottom: 5px;
+	margin-right: 240px;
+	font-family: 'Inter';
 }
 
 .wc-affiliate-spring-deals-notice-content .tp-timer-wrapper {
-    display: flex;
+    display: none;
     gap: 70px;
 }
 
