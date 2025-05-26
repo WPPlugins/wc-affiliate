@@ -1543,6 +1543,11 @@ select.input-hero {
 	justify-content: space-around;
 }
 
+.wp-core-ui .notice.is-dismissible {
+	padding: unset !important;
+	border: none !important;
+}
+
 .wc-affiliate-spring-deals-notice-content .notice-title {
 	font-family: Inter;
 	font-weight: 700;

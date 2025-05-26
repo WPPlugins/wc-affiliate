@@ -389,12 +389,12 @@ class Admin extends Base {
 
 	public function wc_affiliate_sale_notice() {
 		if ( ! defined( 'WCAFFILIATE_PRO' ) ) {
-			$notice_id	= 'wc-affiliate-spring-deals-campaign';
+			$notice_id	= 'wc-affiliate-spring-deals-campaign-5-30';
 			$url        = 'https://codexpert.io/wc-affiliate/pricing/?utm_source=in+plugin&utm_medium=notice&utm_campaign=spring+2025';
 			$logo_url = WOOLEMENTOR_ASSETS . '/img/banner-section/logo.png';
 			$discount_img_url = WOOLEMENTOR_ASSETS . '/img/banner-section/discount.png';
 
-			if( get_option( 'wc-affiliate-spring-deals-campaign_dismissed' ) !== false ) {
+			if( get_option( 'wc-affiliate-spring-deals-campaign-5-30_dismissed' ) !== false ) {
 				return;
 			}
 
