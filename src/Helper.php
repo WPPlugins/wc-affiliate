@@ -192,7 +192,9 @@ class Helper extends Base {
 	 */
 	public static function has_pro() {
 		if ( in_array( 'wc-affiliate-pro/wc-affiliate-pro.php', get_option( 'active_plugins' ) ) ) {
-			return true;
+			if ( function_exists( 'wc_aff_is_pro_activated' ) && wc_aff_is_pro_activated() ) {
+				return true;
+			}
 		}
 		return false;
 	}
@@ -231,23 +233,27 @@ class Helper extends Base {
 	 */
 	public static function pro_preview_html( $title = '', $description = '', $redirect_url = '', $placeholder_img = '' ) {
 		$preview_html = "
-		<div class='woffiliate-section-preview'>
-			<div class='wsp-left'>
-				<img class='wsp-preview-img' src='{$placeholder_img}'>
-			</div>
-			<div class='wsp-right'>
-				<h2 class='wsp-title'>{$title}</h2>
-				<div class='wsp-feature-section'>
-					<div class='wsp-features'>{$description}</div>
+			<div class='woffiliate-section-preview'>
+				<div class='wsp-left'>
+					<img class='wsp-preview-img' src='{$placeholder_img}'>
 				</div>
-				<div class='wsp-footer'>
-					<a target='_blank' class='wsp-button button button-primary' href='" . esc_url( $redirect_url ) . "'>" . __( 'Learn More', 'wc-affiliate' ) . '</a>
+				<div class='wsp-right'>
+					<h2 class='wsp-title'>{$title}</h2>
+					<div class='wsp-feature-section'>
+						<div class='wsp-features'>{$description}</div>
+					</div>
+					<div class='wsp-footer'>
+						<a target='_blank' class='wsp-button button button-primary' href='" . esc_url( $redirect_url ) . "'>" . __( 'Learn More', 'wc-affiliate' ) . "</a>
+						<a target='_blank' href='" . esc_url( 'https://codexpert.io/wc-affiliate/pricing/' ) . "' class='wsp-button button button-primary wf-feature-unlock-btn'>
+							<span class='dashicons dashicons-lock'></span> " . esc_html__( 'Unlock This Feature', 'wc-affiliate' ) . "
+						</a>
+					</div>
 				</div>
 			</div>
-		</div>
-		';
+		";
 
 		return $preview_html;
+
 	}
 
 	/**

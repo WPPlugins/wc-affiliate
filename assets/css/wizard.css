@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
 .cx-wizard-progress-bar .step .bullet::after {
 	right: -198px !important;
 	width: 198px !important;
@@ -60,7 +62,10 @@ span.account_reject_enable,
 span.request_payout_enable, 
 span.add_credit_enable, 
 span.payout_process_enable, 
-span.affiliate_applied_enable {
+span.affiliate_applied_enable,
+span.affiliate_commission_based_enable,
+span.commission_rate_enable,
+span.cookie_expiry_enable {
 	background-color: #002151;
 	position: absolute;
     top: 0;
@@ -80,7 +85,10 @@ span.account_reject_enable::after,
 span.request_payout_enable::after, 
 span.add_credit_enable::after, 
 span.payout_process_enable::after, 
-span.affiliate_applied_enable::after {
+span.affiliate_applied_enable::after,
+span.affiliate_commission_based_enable::after,
+span.commission_rate_enable::after,
+span.cookie_expiry_enable::after {
 	content: ' ';
 	position: absolute;
 	top: 50%;
@@ -175,6 +183,7 @@ span.affiliate_applied_enable::after {
 	font-size: 20px;
 	line-height: 30px;
 	font-weight: 500;
+	font-family: 'Roboto', sans-serif;
 }
 .wc-affiliate-sw-panel p {
 	text-align: center;
@@ -183,7 +192,7 @@ span.affiliate_applied_enable::after {
 	line-height: 30px;
 	padding-left: 16px;
 	padding-right: 16px;
-	margin-bottom: 50px;
+	margin-bottom: 24px;
 	padding-left: 28px;
 	padding-right: 28px;
 }
@@ -231,6 +240,7 @@ span.affiliate_applied_enable::after {
 	display: flex;
 	align-items: flex-end;
 	justify-content: space-between;
+	position: relative;
 }
 .wc-configuration-column {
 	width: 48%;
@@ -304,40 +314,66 @@ span.affiliate_applied_enable::after {
 	grid-template-columns: repeat(1, 1fr);
 }
 .wc-affiliate-complete-column {
-	border: 1px solid #eeeeee;
+	/* border: 1px solid #eeeeee; */
 	padding: 24px;
-	border-radius: 8px;
+	border-radius: 12px;
 	margin-bottom: 24px;
 }
+.wc-affiliate-complete-column.documentation {
+	background: #E6DFF8;
+}
+.wc-affiliate-complete-column.upgrade-to-pro {
+	background: #FBF4E6;
+}
+.wc-affiliate-complete-actions-last.support {
+	background: #E7FAE8;
+	border-radius: 12px;
+}
 .wc-affiliate-complete-column img {
-	width: 40px;
-	height: 40px;
 	margin-bottom: 24px;
 }
 .wc-affiliate-complete-column h4 {
 	color:#002151;
-	font-size: 16px;
-	line-height: 26px;
-	font-weight: 600;
-	margin-bottom: 8px !important;
+	font-size: 20px;
+	line-height: 30px;
+	font-weight: 500;
+	margin: 0;
+	margin-bottom: 16px;
 }
 .wc-affiliate-complete-column p {
 	padding: 0 !important;
 	text-align: left;
 }
 .wc-affiliate-complete-column a {
-	color:#1F76F6;
-	padding: 8px 16px;
-	border-radius: 6px;
-	border: 1px solid #1F76F6;
+	color:#222D3D;
 	display: inline-block;
 	text-decoration: none;
 	transition: .3s all ease;
+	font-size: 16px;
+	line-height: 26px;
+	font-weight: 400;
 }
-.wc-affiliate-complete-column a:hover {
-	transition: .3s all ease;
-	background-color: #1F76F6;
-	color: #fff;
+.wc-affiliate-complete-column a.upgrade {
+	padding: 11px 10px;
+	background: #FFBA6C;
+	color: #222D3D;
+	border-radius: 8px;
+	box-sizing: border-box;
+	width: 156px;
+}
+.wc-affiliate-complete-column a.upgrade:hover {
+	background: #F48100;
+	color: #ffffff;
+}
+.wc-affiliate-complete-column a.upgrade:hover svg path {
+	fill: #ffffff;
+}
+.wc-affiliate-complete-column a.upgrade svg {
+	margin-right: 6px;
+}
+.wc-affiliate-complete-column a.documentation:hover svg,
+a.support:hover svg  {
+	margin-left: 2px;
 }
 #wc-affiliate-wizard-subs {
     border: 2px dashed #25b525;
@@ -348,4 +384,11 @@ span.affiliate_applied_enable::after {
     border: 1px solid #dbdbdb;
     border-radius: 4px;
     font-size: 16px;
+}
+.cx-wizard-btn.btn-primary {
+	background: #1F76F6 !important;
+	border: 1px solid #1F76F6;
+}
+.cx-wizard-btn.btn-hero.prev {
+	color: #1F76F6 !important;
 }

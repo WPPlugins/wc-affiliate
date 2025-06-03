@@ -91,7 +91,7 @@ class Admin extends Base {
 			'settings' => sprintf( '<a href="%1$s">' . __( 'Settings', 'cx-plugin' ) . '</a>', add_query_arg( 'page', $this->slug, $this->admin_url ) ),
 		);
 		if ( ! Helper::has_pro() ) {
-			$new_links['get-pro'] = '<a href="https://help.codexpert.io/docs/wc-affiliate/wc-affiliate-configuration/i-want-to-disable-commission-for-a-product-what-to-do/">' . __( 'Documentation', 'wc-affiliate' ) . '</a>';
+			$new_links['get-pro'] = '<a target="_blank" href="https://help.codexpert.io/docs/wc-affiliate/wc-affiliate-configuration/i-want-to-disable-commission-for-a-product-what-to-do/">' . __( 'Documentation', 'wc-affiliate' ) . '</a>';
 		}
 		return array_merge( $new_links, $links );
 	}
@@ -936,12 +936,12 @@ class Admin extends Base {
 
 	public function custom_button( $section ) {
 		if ( Helper::has_pro() ) {
-			return;
+			return; 
 		}
 		if ( in_array( $section['id'], array( 'wc_affiliate_mlc', 'wc_affiliate_xdomain', 'wc_affiliate_shortlinks' ) ) ) {
 			$text = __( 'Unlock Feature', 'wc-affiliate' );
 			$url  = 'https://codexpert.io/wc-affiliate/';
-			echo wp_kses_post( "<a href='{$url}' class='button button-primary wf-feature-unlock-btn'><span class='dashicons dashicons-lock'></span> {$text}</a>" );
+			echo wp_kses_post( "<a target='_blank' href='{$url}' class='button button-primary wf-feature-unlock-btn'><span class='dashicons dashicons-lock'></span> {$text}</a>" );
 		}
 	}
 

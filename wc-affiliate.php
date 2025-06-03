@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.9.2
+ * Version: 2.9.3
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  * WC Affiliate is free software: you can redistribute it and/or modify
@@ -76,7 +76,7 @@ final class Plugin {
 		$this->plugin['file']       = WCAFFILIATE;
 		$this->plugin['TextDomain'] = 'wc-affiliate';
 		$this->plugin['Name']       = 'WC Affiliate';
-		$this->plugin['Version']    = '2.9.2';
+		$this->plugin['Version']    = '2.9.3';
 		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://my.pluggable.io' );
 		$this->plugin['min_php']    = '7.4';
 		$this->plugin['min_wp']     = '5.0';
@@ -154,7 +154,7 @@ final class Plugin {
 			$widget      = new Widget( $this->plugin );
 			$survey      = new Survey( $this->plugin );
 			$notice      = new Notice( $this->plugin );
-			$feature	 = new Feature( $this->plugin, [ 'reserved' => [] ] );
+			// $feature	 = new Feature( $this->plugin, [ 'reserved' => [] ] );
 			$deactivator = new Deactivator( $this->plugin );
 
 		else : // !is_admin() ?

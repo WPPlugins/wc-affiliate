@@ -78,10 +78,10 @@ if ( isset( $_GET['affiliate'] ) && '' !== sanitize_text_field( $_GET['affiliate
     <div class="wf-summary-header">
         <p class="wf-summary-title"><?php esc_html_e( 'Summary', 'wc-affiliate' ); ?></p>
         <div>
-            <a href="https://help.codexpert.io/docs/wc-affiliate" class="wf-summary-button">
+            <a target="_blank" href="https://help.codexpert.io/docs/wc-affiliate" class="wf-summary-button">
                 <?php esc_html_e( 'Documentation', 'wc-affiliate' ); ?>
             </a>
-            <a href="https://help.codexpert.io/add-ticket/" class="wf-summary-button">
+            <a target="_blank" href="https://help.pluggable.io/new-ticket/" class="wf-summary-button">
                 <?php esc_html_e( 'Get Help', 'wc-affiliate' ); ?>
             </a>
         </div>

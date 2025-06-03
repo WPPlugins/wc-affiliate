@@ -11,14 +11,14 @@ $dummy_banners = array(
 		'desc'    => 'Banner Description goes here',
 		'img_url' => plugins_url( '/assets/img/logo.png', WCAFFILIATE ),
 		'size'    => '623x564px',
-		'code'    => "<a href='https://codexpert.io/wc-affiliate'><img src='" . plugins_url( '/assets/img/logo.png', WCAFFILIATE ) . "'>",
+		'code'    => "<a target='_blank' href='https://codexpert.io/wc-affiliate'><img src='" . plugins_url( '/assets/img/logo.png', WCAFFILIATE ) . "'>",
 	),
 	array(
 		'title'   => __( 'Dummy 2', 'wc-affiliate' ),
 		'desc'    => 'Banner Description goes here',
 		'img_url' => plugins_url( '/assets/img/logo.png', WCAFFILIATE ),
 		'size'    => '623x564px',
-		'code'    => "<a href='https://codexpert.io/wc-affiliate'><img src='" . plugins_url( '/assets/img/logo.png', WCAFFILIATE ) . "'>",
+		'code'    => "<a target='_blank' href='https://codexpert.io/wc-affiliate'><img src='" . plugins_url( '/assets/img/logo.png', WCAFFILIATE ) . "'>",
 	),
 );
 

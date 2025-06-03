@@ -30,7 +30,7 @@ $features = array(
 			</div>
 		</div>
 		<div class="wsp-footer">
-			<a class="wsp-button button" href="https://codexpert.io/wc-affiliate"><?php esc_html_e( 'Learn More', 'wc-affiliate' ); ?></a>
+			<a target="_blank" class="wsp-button button" href="https://codexpert.io/wc-affiliate"><?php esc_html_e( 'Learn More', 'wc-affiliate' ); ?></a>
 		</div>
 	</div>
 </div>

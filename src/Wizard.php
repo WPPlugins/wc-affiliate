@@ -102,7 +102,7 @@ class Wizard extends Base {
 					<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/wc-acffiliate-logo.png'; ?>" alt="">
 				</div> -->
 				<h2><?php _e( 'Welcome to WC Affiliate 👋', 'wc-affiliate' ); ?></h2>
-				<p><?php _e( 'Launch a full-fledged affiliate program with WC Affiliate for your store. <b>Track referrals, reward affiliates, and grow your business,</b> all seamlessly <b>integrated with WooCommerce.</b> Follow this <b>quick setup wizard</b> to get started in minutes.', 'wc-affiliate' ); ?></p>
+				<p><?php _e( '<b>Track referrals, reward affiliates, and grow your business,</b> all seamlessly <b>integrated with WooCommerce.</b> Follow this <b>quick setup wizard</b> to get started in minutes.', 'wc-affiliate' ); ?></p>
 				<div id="wc-affiliate-wizard-subs">
 					<p>
 						<label><?php _e( 'Get in touch: ', 'wc-affiliate' ); ?></label>
@@ -204,7 +204,10 @@ class Wizard extends Base {
 				</div>
 
 				<div class="wc-configuration-row wc-commission-type wc-affiliate-commission-base">
-					<label for=""><?php esc_html_e( 'Affiliate Commission Base', 'wc-affiliate' ); ?></label>
+					<label for="">
+						<?php esc_html_e( 'Affiliate Commission Base', 'wc-affiliate' ); ?>
+						<img class="affiliate_commission_base_icon" src="<?php echo esc_url( WOOLEMENTOR_ASSETS . '/img/icon.svg' ); ?>" alt="icon">
+					</label>
 					<select name="commission-base" id="commission-base" required>
 						<?php
 						foreach ( $base as $key => $commission ) {
@@ -212,34 +215,49 @@ class Wizard extends Base {
 						}
 						?>
 					</select>
+					<span class="affiliate_commission_based_enable" style="display: none;"><?php esc_html_e( 'Choose the type of affiliate commission base you will provide.', 'wc-affiliate' ); ?> </span>
 				</div>
 			</div>
 			<div class="wc-configuration-row wc-commission-type">
 				<div class="wc-configuration-column">
-					<div class="wc-affiliate-sw-panel wc-affiliate-sw-payout-amount">
-					<label for=""><?php esc_html_e( 'Commission Rate', 'wc-affiliate' ); ?></label>
-					<select name="commission-base" id="commission-base" required>
-						<?php
-						foreach ( $commissions_rate as $key => $commission ) {
-							echo wp_kses_post( "<option value='{$key}' " . selected( $key, $commission_base, false ) . ">{$commission}</option>" );
-						}
-						?>
-					</select>
-					</div>
-				</div>
-				<div class="wc-configuration-column">
+					<label for="">
+						<?php esc_html_e( 'Commission Rate ', 'wc-affiliate' ); ?>
+						<img class="commission_rate_icon" src="<?php echo esc_url( WOOLEMENTOR_ASSETS . '/img/icon.svg' ); ?>" alt="icon">
+					</label>
 					<div class="wc-affiliate-sw-panel wc-affiliate-sw-commission-amount">
 						<input type="number" name="commission-amount" placeholder="<?php esc_attr_e( 'Input commission amount', 'wc-affiliate' ); ?>" value="<?php echo esc_attr( $commission_amount ); ?>" required>
-					</div>
-		
+					</div>		
 				</div>
+				<div class="wc-configuration-column">
+					<div class="wc-affiliate-sw-panel wc-affiliate-sw-payout-amount">					
+						<select name="commission-base" id="commission-base" required>
+							<?php
+							foreach ( $commissions_rate as $key => $commission ) {
+								echo wp_kses_post( "<option value='{$key}' " . selected( $key, $commission_base, false ) . ">{$commission}</option>" );
+							}
+							?>
+						</select>
+					</div>
+				</div>
+				<span class="commission_rate_enable" style="display: none;"><?php esc_html_e( 'The rate of commission you want to give to your affiliates. Calculated based on quantities sold.' ); ?> </span>
 			</div>
 
 			<div class="wc-configuration-row wc-commission-type">
 				<div class="wc-configuration-column">
 					<div class="wc-affiliate-sw-panel-area">
+						<label for="">
+							<?php esc_html_e( 'Cookie Expiry ', 'wc-affiliate' ); ?>
+							<img class="cookie_expiry_icon" src="<?php echo esc_url( WOOLEMENTOR_ASSETS . '/img/icon.svg' ); ?>" alt="icon">
+						</label>
 						<div class="wc-affiliate-sw-panel wc-affiliate-sw-cookie-expiry-time">
-						<label for=""><?php esc_html_e( 'Cookie Expiry', 'wc-affiliate' ); ?></label>
+							<input type="number" name="cookie-expiry-time" placeholder="<?php esc_html_e( 'input time', 'wc-affiliate' ); ?>" value="<?php echo esc_attr( $expiry_time ); ?>" required>
+						</div>
+						<span class="cookie_expiry_enable" style="display: none;"><?php esc_html_e( 'Set the duration for which a referred visitor remains tracked. If they purchase within this period, the referring affiliate earns a commission.', 'wc-affiliate' ); ?></span>
+					</div>
+				</div>
+				<div class="wc-configuration-column">
+					<div class="wc-affiliate-sw-panel-area">
+						<div class="wc-affiliate-sw-panel wc-affiliate-sw-cookie-expiry-time">
 							<select name="cookie-expiry-time-unit" id="" required>
 								<?php
 									foreach ( $time_units as $key => $time_unit ) {
@@ -249,13 +267,6 @@ class Wizard extends Base {
 							</select>
 						</div>
 					</div>					
-				</div>
-				<div class="wc-configuration-column">
-					<div class="wc-affiliate-sw-panel-area">
-						<div class="wc-affiliate-sw-panel wc-affiliate-sw-cookie-expiry-time">
-							<input type="number" name="cookie-expiry-time" placeholder="<?php esc_html_e( 'input time', 'wc-affiliate' ); ?>" value="<?php echo esc_attr( $expiry_time ); ?>" required>
-						</div>
-					</div>
 				</div>
 			</div>
 			
@@ -482,25 +493,34 @@ class Wizard extends Base {
 						<p>WC Affiliate is set up and ready to track referrals, commissions, and payouts. Visit the settings page anytime to tweak your program.</p>
 					</div>
 					<div class="wc-affiliate-complete-actions">
-						<div class="wc-affiliate-complete-column">
-							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/documentation.png' ?>" alt="">
+						<div class="wc-affiliate-complete-column documentation">
+							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/documentation.svg' ?>" alt="">
 							<h4>Read Detailed Documentation</h4>
 							<p>Learn the ins and outs of WC Affiliate and set up your affiliate program exactly how you want it</p>
-							<a href="https://help.codexpert.io/docs/wc-affiliate/wc-affiliate-configuration/i-want-to-disable-commission-for-a-product-what-to-do/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=documentation">Documentation</a>
+							<a class="documentation" target="_blank" href="https://help.codexpert.io/docs/wc-affiliate/wc-affiliate-configuration/i-want-to-disable-commission-for-a-product-what-to-do/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=documentation">Documentation <svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none">
+							<path d="M10.6969 11.5C10.4811 11.5 10.2781 11.4266 10.1247 11.2934C9.97125 11.1594 9.88716 10.9822 9.88716 10.7934C9.88716 10.6045 9.97125 10.4273 10.1241 10.2938L14.2376 6.70298H0.809173C0.363097 6.70298 0 6.386 0 5.99658C0 5.60716 0.363376 5.29018 0.809173 5.29018H14.2379L10.1241 1.69935C9.97125 1.56589 9.88716 1.38868 9.88716 1.19981C9.88716 1.01093 9.97125 0.833724 10.1241 0.700271C10.4304 0.433122 10.9631 0.433365 11.2685 0.700271L16.7632 5.49729C17.0789 5.7727 17.0789 6.22095 16.7632 6.49612L11.2688 11.2931C11.1162 11.4266 10.9127 11.5 10.6969 11.5Z" fill="#222D3D"/>
+							</svg></a>
 						</div>
-						<div class="wc-affiliate-complete-column">
-							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/affiliate-program.png' ?>" alt="">
-							<h4>Upgrade to Pro at a Special Price</h4>
+						<div class="wc-affiliate-complete-column upgrade-to-pro">
+							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/affiliate-program.svg' ?>" alt="">
+							<h4>Upgrade to Pro & Get Exclusive Features</h4>
 							<p>Give your program the competitive edge it needs to stand out in a crowded market!</p>
-							<a href="https://codexpert.io/wc-affiliate/pricing/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=upgrade+to+pro">Upgrade to Pro</a>
+							<a class="upgrade" target="_blank" href="https://codexpert.io/wc-affiliate/pricing/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=upgrade+to+pro">
+								<svg xmlns="http://www.w3.org/2000/svg" width="15" height="16" viewBox="0 0 15 16" fill="none">
+									<path d="M14.3652 2.94772C14.1455 2.84065 13.896 2.81117 13.6574 2.86409C13.4187 2.917 13.205 3.04919 13.0512 3.23911L10.5201 6.37005L8.52044 0.728068C8.44478 0.515867 8.30533 0.332267 8.12121 0.202443C7.93709 0.0726195 7.71732 0.00292969 7.49203 0.00292969C7.26675 0.00292969 7.04698 0.0726195 6.86286 0.202443C6.67874 0.332267 6.53929 0.515867 6.46362 0.728068L4.46965 6.33862L1.9329 3.24196C1.77994 3.05095 1.56693 2.91721 1.32842 2.86246C1.08991 2.80771 0.839901 2.83516 0.618948 2.94034C0.397995 3.04553 0.219064 3.22228 0.111182 3.44193C0.00330105 3.66158 -0.0272008 3.91123 0.0246252 4.15039L1.71579 12.412H13.2683L14.9594 4.15039C15.012 3.91223 14.9818 3.66327 14.8737 3.44461C14.7657 3.22595 14.5863 3.05068 14.3652 2.94772Z" fill="#222D3D"/>
+									<path d="M2.99034 13.5518H1.84766V14.2488C1.84735 14.7116 2.03067 15.1556 2.35737 15.4833C2.68407 15.8111 3.12746 15.9959 3.59024 15.9971H11.3947C11.8575 15.9959 12.3009 15.8111 12.6276 15.4833C12.9543 15.1556 13.1376 14.7116 13.1373 14.2488V13.5518H2.99034Z" fill="#222D3D"/>
+								</svg>Upgrade to Pro
+							</a>
 						</div>
 					</div>
-					<div class="wc-affiliate-complete-actions wc-affiliate-complete-actions-last">
+					<div class="wc-affiliate-complete-actions wc-affiliate-complete-actions-last support">
 						<div class="wc-affiliate-complete-column">
-							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/affiliate-program.png' ?>" alt="">
+							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/support.svg' ?>" alt="">
 							<h4>Need a hand? We're here to help!</h4>
 							<p>Got questions or need assistance? Our support team is ready to help you every step of the way. Reach out anytime, and we’ll make sure you’re set up for success!</p>
-							<a href="https://help.pluggable.io/new-ticket/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=support">Get Support</a>
+							<a class="support" target="_blank" href="https://help.pluggable.io/new-ticket/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=support">Get Support <svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none">
+							<path d="M10.6969 11.5C10.4811 11.5 10.2781 11.4266 10.1247 11.2934C9.97125 11.1594 9.88716 10.9822 9.88716 10.7934C9.88716 10.6045 9.97125 10.4273 10.1241 10.2938L14.2376 6.70298H0.809173C0.363097 6.70298 0 6.386 0 5.99658C0 5.60716 0.363376 5.29018 0.809173 5.29018H14.2379L10.1241 1.69935C9.97125 1.56589 9.88716 1.38868 9.88716 1.19981C9.88716 1.01093 9.97125 0.833724 10.1241 0.700271C10.4304 0.433122 10.9631 0.433365 11.2685 0.700271L16.7632 5.49729C17.0789 5.7727 17.0789 6.22095 16.7632 6.49612L11.2688 11.2931C11.1162 11.4266 10.9127 11.5 10.6969 11.5Z" fill="#222D3D"/>
+							</svg></a>
 						</div>
 					</div>
 				</div>
