@@ -381,9 +381,8 @@ class Admin extends Base {
 		add_submenu_page( $this->slug, __( 'Payables', 'wc-affiliate' ), __( 'Payables', 'wc-affiliate' ) . $count_icon, 'manage_options', 'payables', array( $this, 'callback_eligible_affiliates' ) );
 		add_submenu_page( $this->slug, __( 'Transactions', 'wc-affiliate' ), __( 'Transactions', 'wc-affiliate' ), 'manage_options', 'transactions', array( $this, 'callback_transactions' ) );
 		// add_submenu_page( $this->slug, __( 'Help & Support', 'wc-affiliate' ), __( 'Help & Support', 'wc-affiliate' ), 'manage_options', 'wca_help', [ $this, 'callback_wca_help' ] );
-		if ( ! Helper::has_pro() ) {
+		if ( ! in_array( 'wc-affiliate-pro/wc-affiliate-pro.php', get_option( 'active_plugins' ) ) ) {
 			add_submenu_page( $this->slug, __( 'Banners', 'wc-affiliate' ), __( 'Banners', 'wc-affiliate' ), 'manage_options', 'banners', array( $this, 'callback_banners' ) );
-			// add_submenu_page( $this->slug, __( 'Get Pro (Up to 70% OFF)', 'wc-affiliate' ), __( 'Get Pro (Up to 70% OFF)', 'wc-affiliate' ), 'manage_options', 'get-pro', '__return_false' );
 		}
 	}
 
@@ -930,6 +929,12 @@ class Admin extends Base {
 			<?php endif; ?>
 			<input class="" type="number" name="per_page" value="<?php echo esc_attr( $per_page ); ?>" placeholder="<?php esc_attr_e( 'Per Page', 'wc-affiliate' ); ?>">
 			<input type="submit" value="<?php esc_attr_e( 'Filter', 'wc-affiliate' ); ?>" class="button button-submit wf-button">
+			<?php 
+			$active_plugins = get_option( 'active_plugins' );
+			if ( ! in_array( 'wc-affiliate-pro/wc-affiliate-pro.php', $active_plugins ) ) {
+			?>
+			<a class="pro-btn" target="_blank" href="<?php echo esc_url( 'https://codexpert.io/wc-affiliate/pricing/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=upgrade+to+pro' ); ?>"><?php esc_html_e( 'Enjoy Pro Features', 'wc-affiliate' ); ?></a>
+			<?php } ?>
 		</div>
 		<?php
 	}
@@ -937,11 +942,6 @@ class Admin extends Base {
 	public function custom_button( $section ) {
 		if ( Helper::has_pro() ) {
 			return; 
-		}
-		if ( in_array( $section['id'], array( 'wc_affiliate_mlc', 'wc_affiliate_xdomain', 'wc_affiliate_shortlinks' ) ) ) {
-			$text = __( 'Unlock Feature', 'wc-affiliate' );
-			$url  = 'https://codexpert.io/wc-affiliate/';
-			echo wp_kses_post( "<a target='_blank' href='{$url}' class='button button-primary wf-feature-unlock-btn'><span class='dashicons dashicons-lock'></span> {$text}</a>" );
 		}
 	}
 

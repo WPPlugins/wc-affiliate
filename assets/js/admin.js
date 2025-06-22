@@ -42,7 +42,6 @@ jQuery(function ($) {
 	});
 
 	//download csv report
-
 	function csv_download(filename, text) {
 		var element = document.createElement("a");
 		element.setAttribute(
@@ -56,98 +55,37 @@ jQuery(function ($) {
 		document.body.removeChild(element);
 	}
 
-	//  export all data ---- use this method if json file exportation is needed
-	// $(document).on("click", "#wca-export-button", function (e) {
-	// 	e.preventDefault();
-	// 	var $this = $(this);
-	// 	$(".wca-export-button-text", $this).hide();
-	// 	$(".wca-expo-ellipsis", $this).show();
-	// 	$.ajax({
-	// 		url: ajaxurl,
-	// 		data: { action: "wf-export-all" },
-	// 		type: "POST",
-	// 		dataType: "JSON",
-	// 		success: function (resp) {
-	// 			console.log(resp);
-	// 			$(".wca-expo-ellipsis", $this).hide();
-	// 			$(".wca-export-button-text", $this).show();
-	// 			let dataStr = JSON.stringify(resp);
-	// 			let dataUri =
-	// 				"data:application/json;charset=utf-8," +
-	// 				encodeURIComponent(dataStr);
-
-	// 			let exportFileDefaultName = "wc-affiliate.json";
-
-	// 			let linkElement = document.createElement("a");
-	// 			linkElement.setAttribute("href", dataUri);
-	// 			linkElement.setAttribute("download", exportFileDefaultName);
-	// 			linkElement.click();
-	// 		},
-	// 	});
-	// });
-
-	//  export all data in csv format
+	//  export all data
 	$(document).on("click", "#wca-export-button", function (e) {
 		e.preventDefault();
-	
 		var $this = $(this);
 		$(".wca-export-button-text", $this).hide();
 		$(".wca-expo-ellipsis", $this).show();
-	
 		$.ajax({
 			url: ajaxurl,
 			data: { action: "wf-export-all" },
 			type: "POST",
 			dataType: "JSON",
 			success: function (resp) {
+				console.log(resp);
 				$(".wca-expo-ellipsis", $this).hide();
 				$(".wca-export-button-text", $this).show();
-	
-				let rows = [["Key", "Value"]];
-	
-				function flatten(obj, prefix = "") {
-					return Object.keys(obj).reduce((acc, k) => {
-						let pre = prefix.length ? prefix + "." : "";
-						if (typeof obj[k] === "object" && obj[k] !== null && !Array.isArray(obj[k])) {
-							Object.assign(acc, flatten(obj[k], pre + k));
-						} else {
-							acc[pre + k] = obj[k];
-						}
-						return acc;
-					}, {});
-				}
-	
-				let flat = flatten(resp);
-	
-				for (let key in flat) {
-					rows.push([
-						`"${key.replace(/"/g, '""')}"`,
-						`"${String(flat[key]).replace(/"/g, '""')}"`
-					]);
-				}
-	
-				let csv = rows.map(row => row.join(",")).join("\n");
-	
-				let blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-				let url = URL.createObjectURL(blob);
-	
-				let a = document.createElement("a");
-				a.href = url;
-				a.download = "wc-affiliate-data.csv";
-				document.body.appendChild(a);
-				a.click();
-				document.body.removeChild(a);
-			},
-			error: function () {
-				$(".wca-expo-ellipsis", $this).hide();
-				$(".wca-export-button-text", $this).show();
-				alert("Failed to export data.");
+				let dataStr = JSON.stringify(resp);
+				let dataUri =
+					"data:application/json;charset=utf-8," +
+					encodeURIComponent(dataStr);
+
+				let exportFileDefaultName = "wc-affiliate.json";
+
+				let linkElement = document.createElement("a");
+				linkElement.setAttribute("href", dataUri);
+				linkElement.setAttribute("download", exportFileDefaultName);
+				linkElement.click();
 			},
 		});
 	});
-	
 
-	//csv rport generate event
+	//csv report generate event
 	$(document).on("click", "#wc-affiliate-export-report-btn", function (e) {
 		e.preventDefault();
 
@@ -172,43 +110,7 @@ jQuery(function ($) {
 		});
 	});
 
-	$(document).ready(function () {
-		// Set the date we're counting down to
-		var countDownDate = new Date("May 05, 2025 23:59:59").getTime();
-
-		// Update the countdown every 1 second
-		var x = setInterval(function () {
-			// Get today's date and time
-			var now = new Date().getTime();
-
-			// Find the distance between now and the countdown date
-			var distance = countDownDate - now;
-
-			// Time calculations for days, hours, minutes, and seconds
-			var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-			var hours = Math.floor(
-				(distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-			);
-			var minutes = Math.floor(
-				(distance % (1000 * 60 * 60)) / (1000 * 60)
-			);
-			var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-			// Output the result in the respective elements
-			$("#days").text(days);
-			$("#hours").text(hours);
-			$("#minutes").text(minutes);
-			$("#seconds").text(seconds);
-
-			// If the countdown is over, write some text
-			if (distance < 0) {
-				clearInterval(x);
-				$("#countdown").html("EXPIRED");
-			}
-		}, 1);
-	});
-
-	//csv rport generate event
+	//csv report generate event
 	$(document).on("click", ".wf-export-table-data-btn", function (e) {
 		e.preventDefault();
 
@@ -254,56 +156,124 @@ jQuery(function ($) {
 		$("#wca-" + tab + "-section").show();
 	});
 
-	$("#wca-import-file")
-		.on("change", function (e) {
-			if ($(this).val() == "")
-				$("#wca-import-submit").prop("disabled", true);
-			else $("#wca-import-submit").prop("disabled", false);
-		})
-		.change();
+
+	// $("#wca-import-file")
+	// 	.on("change", function (e) {
+	// 		if ($(this).val() == "")
+	// 			$("#wca-import-submit").prop("disabled", true);
+	// 		else $("#wca-import-submit").prop("disabled", false);
+	// 	})
+	// 	.change();
 
 	$(document).on("click", "#wca-import-submit", function (e) {
+
 		e.preventDefault();
-		var form = $("#wca-import-form");
-		var property = $("#wca-import-file").prop("files")[0];
-		var file_name = property.name;
-		var file_extension = file_name.split(".").pop().toLowerCase();
 
-		var $this = $(this);
-		$this.prop("disabled", true);
-		$(".wca-export-button-text", $this).hide();
-		$(".wca-expo-ellipsis", $this).show();
+		let affiliates = 0;
+		let referrals = 0;
+		let payouts = 0;
+		let visits = 0;
+		let property = 0;
 
-		if ($.inArray(file_extension, ["json"]) == -1) {
-			alert("Invalid file formate");
-			$this.prop("disabled", false);
-			$(".wca-export-button-text", $this).show();
-			$(".wca-expo-ellipsis", $this).hide();
-			return;
+		if( $('#wca-import-file')[0].files.length ) {
+
+			property = $("#wca-import-file").prop("files")[0];
+		
+			var file_name = property.name;
+			var file_extension = file_name.split(".").pop().toLowerCase();
+
+			var $this = $(this);
+			$this.prop("disabled", true);
+			$(".wca-export-button-text", $this).hide();
+			$(".wca-expo-ellipsis", $this).show();
+
+			if ( $.inArray(file_extension, [ 'json', 'csv' ] ) == -1) {
+				alert("Invalid file format");
+				$this.prop("disabled", false);
+				$(".wca-export-button-text", $this).show();
+				$(".wca-expo-ellipsis", $this).hide();
+				return;
+			}
+
+		} else {
+			affiliates = $("#wca-import-affiliates").prop("files")[0];
+			referrals  = $("#wca-import-referrals").prop("files")[0];
+
+			var $this = $(this);
+			$this.prop("disabled", true);
+			$(".wca-export-button-text", $this).hide();
+			$(".wca-expo-ellipsis", $this).show();
 		}
+		
+		var form = $("#wca-import-form");
 
 		var form_data = new FormData();
-		form_data.append("file", property);
+
+		if( property ) {
+			form_data.append("file", property);
+		}
+		if( affiliates ) {
+			form_data.append("affiliates", affiliates);
+		}
+		if( referrals ) {
+			form_data.append("referrals", referrals);
+		}
+		if( payouts ) {
+			form_data.append("payouts", payouts);
+		}
+		if( visits ) {
+			form_data.append("visits", visits);
+		}
+
 		form_data.append("_wpnonce", WCAFFILIATE.nonce);
 		form_data.append("action", "wca-import-data");
 		form_data.append("from", $("#wca-import-from", form).val());
+		form_data.append("file_type", $("#wca-import-file-type", form).val());
+
 		$.ajax({
 			url: ajaxurl,
-			dataType: "json", // what to expect back from the PHP script, if anything
+			dataType: "json",
 			cache: false,
 			contentType: false,
 			processData: false,
 			data: form_data,
 			type: "post",
 			success: function (data) {
-				console.log(data);
-				alert(data.message);
+				if( data.status ) {
+					alert(data.message);
+				}
+				else {
+					alert( data.data );
+				}
 				$this.prop("disabled", false);
 				$(".wca-export-button-text", $this).show();
 				$(".wca-expo-ellipsis", $this).hide();
 			},
 		});
 	});
+
+	// CSV importer for affiliate wp plugin.
+	$( '#wca-import-from' ).on( 'change', function ( e ) {
+
+		e.preventDefault();
+
+		$('#wca-import-file').show();
+		$('.file-inputs').slideUp();
+		$('#wca-import-file-type').prop('disabled', false);		
+
+		let val = $( this ).val();
+
+		if ( val == 'wp-affiliate' ) {
+
+			$('#wca-import-file').hide();
+			$('.file-inputs').slideDown();
+			$('#wca-import-file-type').val( 'wp-csv-file' );
+			$('#wca-import-file-type').prop('disabled', true);			
+
+		}	
+
+	});
+	
 
 	$(document).on("submit", "#wf-transaction-form", function (e) {
 		e.preventDefault();

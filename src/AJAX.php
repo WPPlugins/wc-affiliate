@@ -601,113 +601,113 @@ class AJAX extends Base {
 	}
 
 	public function export_table_report() {
-	    global $wpdb;
+		global $wpdb;
 
-	    // Sanitize and validate the table name
-	    $name = isset($_POST['name']) ? sanitize_text_field($_POST['name']) : '';
-	    $allowed_tables = ['transactions', 'shortlinks', 'visits', 'referrals']; // Specify allowed tables
-	    if ( ! in_array( $name, $allowed_tables, true ) ) {
-	        wp_die( __( 'Invalid table name.', 'wc-affiliate' ) );
-	    }
+		// Sanitize and validate the table name
+		$name           = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
+		$allowed_tables = array( 'transactions', 'shortlinks', 'visits', 'referrals' ); // Specify allowed tables
+		if ( ! in_array( $name, $allowed_tables, true ) ) {
+			wp_die( __( 'Invalid table name.', 'wc-affiliate' ) );
+		}
 
-	    // Define the table
-	    $table = "{$wpdb->prefix}wca_{$name}";
-	    if ( is_multisite() ) {
-	        $blog_id = get_current_blog_id();
-	        $table = "{$wpdb->base_prefix}{$blog_id}_wca_{$name}";
-	    }
+		// Define the table
+		$table = "{$wpdb->prefix}wca_{$name}";
+		if ( is_multisite() ) {
+			$blog_id = get_current_blog_id();
+			$table   = "{$wpdb->base_prefix}{$blog_id}_wca_{$name}";
+		}
 
-	    // Validate table existence
-	    $table_exists = $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $table ) );
-	    if ( $table_exists !== $table ) {
-	        wp_die( __( 'Table does not exist.', 'wc-affiliate' ) );
-	    }
+		// Validate table existence
+		$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
+		if ( $table_exists !== $table ) {
+			wp_die( __( 'Table does not exist.', 'wc-affiliate' ) );
+		}
 
-	    // Safely construct and execute the query
-	    $query = "SELECT * FROM " . esc_sql( $table );
-	    $results = $wpdb->get_results( $query );
+		// Safely construct and execute the query
+		$query   = 'SELECT * FROM ' . esc_sql( $table );
+		$results = $wpdb->get_results( $query );
 
-	    if ( empty( $results ) ) {
-	        wp_die( __( 'No data found for export.', 'wc-affiliate' ) );
-	    }
+		if ( empty( $results ) ) {
+			wp_die( __( 'No data found for export.', 'wc-affiliate' ) );
+		}
 
-	    $data = [];
-	    $headings = [];
+		$data     = array();
+		$headings = array();
 
-	    // Map results based on the table name
-	    switch ( $name ) {
-	        case 'transactions':
-	            $headings = [ 'affiliate', 'amount', 'payment_method', 'txn_id', 'request_at', 'process_at', 'status' ];
-	            foreach ( $results as $result ) {
-	                $data[] = [
-	                    'affiliate'      => $result->affiliate,
-	                    'amount'         => $result->amount,
-	                    'payment_method' => $result->payment_method,
-	                    'txn_id'         => $result->txn_id,
-	                    'request_at'     => date( 'Y-m-d H:i:s', $result->request_at ),
-	                    'process_at'     => date( 'Y-m-d H:i:s', $result->process_at ),
-	                    'status'         => $result->status,
-	                ];
-	            }
-	            break;
+		// Map results based on the table name
+		switch ( $name ) {
+			case 'transactions':
+				$headings = array( 'affiliate', 'amount', 'payment_method', 'txn_id', 'request_at', 'process_at', 'status' );
+				foreach ( $results as $result ) {
+					$data[] = array(
+						'affiliate'      => $result->affiliate,
+						'amount'         => $result->amount,
+						'payment_method' => $result->payment_method,
+						'txn_id'         => $result->txn_id,
+						'request_at'     => date( 'Y-m-d H:i:s', $result->request_at ),
+						'process_at'     => date( 'Y-m-d H:i:s', $result->process_at ),
+						'status'         => $result->status,
+					);
+				}
+				break;
 
-	        case 'shortlinks':
-	            $headings = [ 'affiliate', 'page_url', 'campaign', 'identifier', 'time' ];
-	            foreach ( $results as $result ) {
-	                $data[] = [
-	                    'affiliate'  => $result->affiliate,
-	                    'page_url'   => $result->page_url,
-	                    'campaign'   => $result->campaign,
-	                    'identifier' => $result->identifier,
-	                    'time'       => date( 'Y-m-d H:i:s', $result->time ),
-	                ];
-	            }
-	            break;
+			case 'shortlinks':
+				$headings = array( 'affiliate', 'page_url', 'campaign', 'identifier', 'time' );
+				foreach ( $results as $result ) {
+					$data[] = array(
+						'affiliate'  => $result->affiliate,
+						'page_url'   => $result->page_url,
+						'campaign'   => $result->campaign,
+						'identifier' => $result->identifier,
+						'time'       => date( 'Y-m-d H:i:s', $result->time ),
+					);
+				}
+				break;
 
-	        case 'visits':
-	            $headings = [ 'referral', 'page_url', 'referrer_url', 'campaign', 'ip', 'time' ];
-	            foreach ( $results as $result ) {
-	                $data[] = [
-	                    'referral'     => $result->referral,
-	                    'page_url'     => $result->page_url,
-	                    'referrer_url' => $result->referrer_url,
-	                    'campaign'     => $result->campaign,
-	                    'ip'           => $result->ip,
-	                    'time'         => date( 'Y-m-d H:i:s', $result->time ),
-	                ];
-	            }
-	            break;
+			case 'visits':
+				$headings = array( 'referral', 'page_url', 'referrer_url', 'campaign', 'ip', 'time' );
+				foreach ( $results as $result ) {
+					$data[] = array(
+						'referral'     => $result->referral,
+						'page_url'     => $result->page_url,
+						'referrer_url' => $result->referrer_url,
+						'campaign'     => $result->campaign,
+						'ip'           => $result->ip,
+						'time'         => date( 'Y-m-d H:i:s', $result->time ),
+					);
+				}
+				break;
 
-	        case 'referrals':
-	            $headings = [ 'affiliate', 'visit', 'order_id', 'products', 'order_total', 'commission', 'payment_status', 'time' ];
-	            foreach ( $results as $result ) {
-	                $data[] = [
-	                    'affiliate'      => $result->affiliate,
-	                    'visit'          => $result->visit,
-	                    'order_id'       => $result->order_id,
-	                    'products'       => maybe_unserialize( $result->products ),
-	                    'order_total'    => $result->order_total,
-	                    'commission'     => $result->commission,
-	                    'payment_status' => $result->payment_status,
-	                    'time'           => date( 'Y-m-d H:i:s', $result->time ),
-	                ];
-	            }
-	            break;
-	    }
+			case 'referrals':
+				$headings = array( 'affiliate', 'visit', 'order_id', 'products', 'order_total', 'commission', 'payment_status', 'time' );
+				foreach ( $results as $result ) {
+					$data[] = array(
+						'affiliate'      => $result->affiliate,
+						'visit'          => $result->visit,
+						'order_id'       => $result->order_id,
+						'products'       => maybe_unserialize( $result->products ),
+						'order_total'    => $result->order_total,
+						'commission'     => $result->commission,
+						'payment_status' => $result->payment_status,
+						'time'           => date( 'Y-m-d H:i:s', $result->time ),
+					);
+				}
+				break;
+		}
 
-	    // Set headers for CSV download
-	    header( 'Content-Type: text/csv' );
-	    header( 'Content-Disposition: attachment;filename=' . esc_attr( $name ) . '-export.csv' );
+		// Set headers for CSV download
+		header( 'Content-Type: text/csv' );
+		header( 'Content-Disposition: attachment;filename=' . esc_attr( $name ) . '-export.csv' );
 
-	    // Output the CSV data
-	    $output = fopen( 'php://output', 'w' );
-	    fputcsv( $output, $headings );
-	    foreach ( $data as $row ) {
-	        fputcsv( $output, $row );
-	    }
-	    fclose( $output );
+		// Output the CSV data
+		$output = fopen( 'php://output', 'w' );
+		fputcsv( $output, $headings );
+		foreach ( $data as $row ) {
+			fputcsv( $output, $row );
+		}
+		fclose( $output );
 
-	    wp_die();
+		wp_die();
 	}
 
 	/**
@@ -933,7 +933,7 @@ class AJAX extends Base {
 	 */
 	public function export_all_data() {
 
-		if( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( __( 'You are not allowed to access this page.', 'wc-affiliate' ) );
 		}
 
@@ -1100,7 +1100,271 @@ class AJAX extends Base {
 			$response['message'] = sprintf( __( '%d row inserted', 'wc-affiliate' ), $inserted );
 		}
 
+		if ( $_POST['from'] === 'wp-affiliate' && $_POST['file_type'] === 'wp-csv-file' ) {
+
+			$inserted            = $this->import_data_from_affiliatewp( $_FILES );
+			$response['status']  = 1;
+			$response['message'] = sprintf( __( '%d row inserted', 'wc-affiliate' ), $inserted );
+		}
+
 		wp_send_json( $response );
+	}
+
+	/**
+	 * Imports data from AffiliateWP.
+	 *
+	 * @param array $data The data to be imported.
+	 * @return int The number of rows inserted.
+	 */
+	public function import_data_from_affiliatewp( $data ) {
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( __( 'You are not allowed to access this page.', 'wc-affiliate' ) );
+		}
+
+		if ( empty( $data ) ) {
+			return;
+		}
+
+		global $wpdb;
+		$row_inserted    = 0;
+		$affiliate_items = $this->get_affiliate_items( $data );
+		$visit_items     = $this->get_visit_items( $data );
+		$referral_items  = $this->get_referral_items( $data );
+		$payout_items    = $this->get_payout_items( $data );
+
+		if ( ! empty( $affiliate_items ) ) {
+			$row_inserted += $this->insert_affiliate_items( $affiliate_items, $row_inserted );
+		}
+
+		if ( ! empty( $referral_items ) ) {
+			$row_inserted += $this->insert_referral_items( $referral_items, $row_inserted );
+		}
+
+		return $row_inserted;
+	}
+
+	/**
+	 * Inserts affiliate items into the database.
+	 *
+	 * @param array $affiliate_items The array of affiliate items to insert.
+	 * @param int   $row_inserted    The number of rows already inserted.
+	 * @return int|false The updated number of rows inserted, or false on failure.
+	 */
+	public function insert_affiliate_items( $affiliate_items, $row_inserted ) {
+
+		if ( ! empty( $affiliate_items ) ) {
+
+			foreach ( $affiliate_items as $item ) {
+
+				$user_data = array(
+					'user_login'   => sanitize_text_field( $item['username'] ),
+					'user_email'   => sanitize_email( $item['email'] ),
+					'display_name' => sanitize_text_field( $item['username'] ),
+				);
+
+				if ( email_exists( $item['email'] ) ) {
+					$user = get_user_by( 'email', $item['email'] );
+				} else {
+					$user_id = wp_insert_user( $user_data );
+					$user    = get_user_by( 'ID', $user_id );
+				}
+
+				$payout_method     = '';
+				$paypal_email      = '';
+				$mannual_payment   = '';
+				$commission_amount = $item['rate'] ?? '';
+				$commission_type   = $item['rate_type'] ?? '';
+				$status            = $item['status'] ?? '';
+				$time_applied      = $item['date_registered'] ?? '';
+				$city              = '';
+				$state             = '';
+				$country           = '';
+				$avatar            = '';
+
+				if ( $commission_amount ) {
+					update_user_meta( $user->ID, 'commission_amount', sanitize_text_field( $commission_amount ) );
+				}
+
+				if ( $commission_type ) {
+					update_user_meta( $user->ID, 'commission_type', sanitize_text_field( $commission_type ) );
+				}
+
+				if ( $status ) {
+					update_user_meta( $user->ID, '_wc_affiliate_status', sanitize_text_field( $status ) );
+				}
+
+				if ( $time_applied ) {
+					update_user_meta( $user->ID, '_wc_affiliate_time_applied', strtotime( $time_applied ) );
+				}
+
+				++$row_inserted;
+			}
+
+			return $row_inserted;
+		}
+
+		return false;
+	}
+
+	public function insert_referral_items( $referral_items ) {
+
+		global $wpdb;
+		$referrals_table = "{$wpdb->prefix}wca_referrals";
+
+		if ( ! empty( $referral_items ) ) {
+			foreach ( $referral_items as $data ) {
+
+				$user = get_user_by( 'email', $data['email'] );
+
+				if ( ! $user ) {
+					continue;
+				}
+
+				$wpdb->insert(
+					$referrals_table,
+					array(
+						'affiliate'      => intval( $user->ID ),
+						'visit'          => (int) sanitize_text_field( $data['visit_id'] ),
+						'order_id'       => (int) 0,
+						'products'       => '0',
+						'order_total'    => (float) 0.00,
+						'commission'     => (float) intval( $data['amount'] ),
+						'payment_status' => sanitize_text_field( $data['status'] ),
+						'time'           => (int) strtotime( $data['date'] ),
+					),
+					array(
+						'%d',
+						'%d',
+						'%d',
+						'%s',
+						'%f',
+						'%f',
+						'%s',
+						'%d',
+					)
+				);
+
+				++$row_inserted;
+			}
+
+			return $row_inserted;
+		}
+
+		return false;
+	}
+
+	public function get_affiliate_items( $data ) {
+
+		if ( isset( $data['affiliates']['tmp_name'] ) && ! empty( $data['affiliates']['tmp_name'] ) ) {
+
+			$affiliates    = fopen( $data['affiliates']['tmp_name'], 'r' );
+			$affiliate_csv = array();
+			$affiliate_row = fgetcsv( $affiliates );
+
+			// Get Affiliate Items from CSV.
+			$affiliate_items = array_map(
+				function ( $item ) {
+					return str_replace( ' ', '_', strtolower( $item ) );
+				},
+				$affiliate_row
+			);
+
+			while ( ( $row = fgetcsv( $affiliates ) ) !== false ) {
+				$affiliate_csv[] = array_combine( $affiliate_items, $row );
+			}
+
+			fclose( $affiliates );
+
+			return $affiliate_csv;
+		}
+
+		return false;
+	}
+
+	public function get_referral_items( $data ) {
+
+		if ( isset( $data['referrals']['tmp_name'] ) && ! empty( $data['referrals']['tmp_name'] ) ) {
+
+			$referrals    = fopen( $data['referrals']['tmp_name'], 'r' );
+			$referral_csv = array();
+			$referral_row = fgetcsv( $referrals );
+
+			// Get Referral Items from CSV.
+			$referral_items = array_map(
+				function ( $item ) {
+					return str_replace( ' ', '_', strtolower( $item ) );
+				},
+				$referral_row
+			);
+
+			while ( ( $row = fgetcsv( $referrals ) ) !== false ) {
+				$referral_csv[] = array_combine( $referral_items, $row );
+			}
+
+			fclose( $referrals );
+
+			return $referral_csv;
+
+		}
+
+		return false;
+	}
+
+	public function get_payout_items( $data ) {
+
+		if ( isset( $data['payouts']['tmp_name'] ) && ! empty( $data['payouts']['tmp_name'] ) ) {
+
+			$payouts    = fopen( $data['payouts']['tmp_name'], 'r' );
+			$payout_csv = array();
+			$payout_row = fgetcsv( $payouts );
+
+			// Get Payout Items from CSV
+			$payout_items = array_map(
+				function ( $item ) {
+					return str_replace( ' ', '_', strtolower( $item ) );
+				},
+				$payout_row
+			);
+
+			while ( ( $row = fgetcsv( $payouts ) ) !== false ) {
+				$payout_csv[] = array_combine( $payout_items, $row );
+			}
+
+			fclose( $payouts );
+
+			return $payout_csv;
+		}
+
+		return false;
+	}
+
+	public function get_visit_items( $data ) {
+
+		if ( isset( $data['visits']['tmp_name'] ) && ! empty( $data['visits']['tmp_name'] ) ) {
+
+			$visit_csv = array();
+			$visits    = fopen( $data['visits']['tmp_name'], 'r' );
+			$visit_row = fgetcsv( $visits );
+
+			// Get Visit Items from CSV.
+			$visit_items = array_map(
+				function ( $item ) {
+					return str_replace( ' ', '_', strtolower( $item ) );
+				},
+				$visit_row
+			);
+
+			while ( ( $row = fgetcsv( $visits ) ) !== false ) {
+				$visit_csv[] = array_combine( $visit_items, $row );
+			}
+
+			fclose( $visits );
+
+			return $visit_csv;
+		}
+
+		return false;
 	}
 
 	public function import_data_from_wcaffiliate( $data ) {
@@ -1147,6 +1411,7 @@ class AJAX extends Base {
 			if ( $affiliate->commission_type ) {
 				update_user_meta( $user->ID, 'commission_type', sanitize_text_field( $affiliate->commission_type ) );
 			}
+
 			if ( $affiliate->commission_amount ) {
 				update_user_meta( $user->ID, 'commission_amount', sanitize_text_field( $affiliate->commission_amount ) );
 			}
@@ -1272,6 +1537,7 @@ class AJAX extends Base {
 
 		return $row_inserted;
 	}
+
 	public function wc_affiliate_dismiss_callback() {
 		if ( ! wp_verify_nonce( $_POST['_wpnonce'], $this->slug ) ) {
 			$response['status']  = 0;

@@ -191,13 +191,13 @@ class Helper extends Base {
 	 * @since 1.0
 	 */
 	public static function has_pro() {
-		if ( in_array( 'wc-affiliate-pro/wc-affiliate-pro.php', get_option( 'active_plugins' ) ) ) {
-			if ( function_exists( 'wc_aff_is_pro_activated' ) && wc_aff_is_pro_activated() ) {
-				return true;
-			}
-		}
-		return false;
-	}
+        if ( in_array( 'wc-affiliate-pro/wc-affiliate-pro.php', get_option( 'active_plugins' ) ) ) {
+            if ( function_exists( 'wc_aff_is_pro_activated' ) && wc_aff_is_pro_activated() ) {
+                return true;
+            }
+        }
+        return false;
+    }
 
 	/**
 	 * Return pro notice

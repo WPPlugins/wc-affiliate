@@ -297,6 +297,33 @@
 	text-decoration: none;
 	transition: background-color 0.3s;
 }
+.wf-summary-button.pro-btn,
+.wf-admin-data-filter .pro-btn {
+	background-color: #F67300;
+}
+.wf-admin-data-filter .pro-btn {
+	border: none;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 2.15384615;
+	padding: 10px 40px;
+	text-decoration: none;
+	color: #ffffff;
+	min-height: 48px;
+	max-width: 210px;
+	box-sizing: border-box;
+	display: block;
+	border-radius: 3px;
+	position: absolute;
+	right: 0	;
+}
+.wf-wrap .tablenav.top {
+	position: relative;
+}
+.wf-summary-button.pro-btn:hover,
+.wf-admin-data-filter .pro-btn:hover {
+	background-color: #ff5c00;
+}
 .wf-summary-button:hover,
 .wf-summary-button:focus {
 	background-color: #00a8cc;
@@ -1217,6 +1244,14 @@ select.input-hero {
 	background: #5873d4;
 	border-radius: 4px;
 	font-weight: 600;
+	padding: 10px 12px;
+}
+.wf-banner-preview-header .button {
+	background-color: #F67300;
+	border: none;
+}
+.wf-banner-preview-header .button:hover {
+	background-color: #ff5c00;
 }
 .woffiliate-section-preview.wf-banner-preview-header {
 	display: block;
@@ -1339,21 +1374,68 @@ select.input-hero {
 	margin-top: 25px;
 }
 #wca-import-file,
-#wca-import-from {
+#wca-import-from,
+#wca-import-file-type {
 	border: 1px solid #ccc;
 	padding: 10px;
 	width: 204px;
 	border-radius: 4px;
 	height: 50px;
 }
-#wca-import-file,
-#wca-import-from {
+.wca-affiliates,
+.wca-referrals,
+.wca-payouts,
+.wca-visits {
 	border: 1px solid #ccc;
-	padding: 12px;
+	padding: 10px !important;
 	width: 204px;
 	border-radius: 4px;
 	height: 50px;
 }
+
+.file-inputs div {
+	margin-bottom: 5px;
+}
+
+.file-inputs div label {
+	min-width: 15px;
+}
+
+.wca-import-affiliates,
+.wca-import-referrals,
+.wca-import-payouts,
+.wca-import-visits {
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    max-width: 400px;
+    font-family: Arial, sans-serif;
+}
+
+.wca-import-affiliates label,
+.wca-import-referrals label,
+.wca-import-payouts label,
+.wca-import-visits label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: #333;
+}
+
+.wca-import-affiliates input[type="file"],
+.wca-import-referrals input[type="file"],
+.wca-import-payouts input[type="file"],
+.wca-import-visits input[type="file"] {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    cursor: pointer;
+    width: 100%;
+}
+
 #wca-import-submit {
 	border: 1px solid #ccc;
 	padding: 12px;
@@ -1543,10 +1625,10 @@ select.input-hero {
 	justify-content: space-around;
 }
 
-.wp-core-ui .notice.is-dismissible {
+/* .wp-core-ui .notice.is-dismissible {
 	padding: unset !important;
 	border: none !important;
-}
+} */
 
 .wc-affiliate-spring-deals-notice-content .notice-title {
 	font-family: Inter;
@@ -1632,4 +1714,21 @@ select.input-hero {
     height: 100%;
     padding-right: 0 !important;
     border: none;
+}
+.wsp-footer {
+	display: flex;
+	gap: 15px;
+}
+.wsp-footer .wf-feature-unlock-btn {
+	background-color: #F67300 !important;
+	border-color: #F67300;
+	font-weight: 600;
+}
+.wsp-right .wf-feature-unlock-btn {
+	right: 26%;
+}
+.wsp-footer .wf-feature-unlock-btn:hover,
+.wsp-footer .wf-feature-unlock-btn:active {
+	background-color: #ff5c00 !important;
+	border-color: #F67300;
 }

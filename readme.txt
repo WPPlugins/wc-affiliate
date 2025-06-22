@@ -4,7 +4,7 @@ Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
 Tags: affiliate marketing plugin, woocommerce affiliate plugin, Affiliate program, woocommerce commission plugin, Affiliate Management
 Requires at least: 6.0
 Tested up to: 6.8.1
-Stable tag: 2.9.3
+Stable tag: 2.9.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -190,6 +190,9 @@ Absolutely not. WC Affiliate- the leading affiliate marketing software offers fr
 18. Affiliate - Profile Settings
 
 == Changelog ==
+
+= v2.9.4 - 2025-06-22 =
+- [imp] Version compatibility tested
 
 = v2.9.3 - 2025-06-03 =
 - [imp] Setup wizard revamped

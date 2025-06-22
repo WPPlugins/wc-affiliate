@@ -34,7 +34,7 @@ if ( $_GET['transaction'] != 'new' && sanitize_text_field( $_GET['transaction'] 
 		<input type="hidden" name="action" value="wf-transaction-form-action">
 		<?php
 			wp_nonce_field();
-			echo esc_html( $row_id );
+			echo wp_kses_post( $row_id );
 		?>
 		<div class="wf-tr-form-row">
 			<label for="affiliate"><?php esc_html_e( 'Affiliate name', 'wc-affiliate' ); ?></label>

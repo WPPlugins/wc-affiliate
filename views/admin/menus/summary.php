@@ -78,6 +78,14 @@ if ( isset( $_GET['affiliate'] ) && '' !== sanitize_text_field( $_GET['affiliate
     <div class="wf-summary-header">
         <p class="wf-summary-title"><?php esc_html_e( 'Summary', 'wc-affiliate' ); ?></p>
         <div>
+            <?php 
+			$active_plugins = get_option( 'active_plugins' );
+			if ( ! in_array( 'wc-affiliate-pro/wc-affiliate-pro.php', $active_plugins ) ) {
+			?>
+            <a target="_blank" href="<?php echo esc_url( 'https://codexpert.io/wc-affiliate/pricing/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=upgrade+to+pro' ); ?>" class="wf-summary-button pro-btn">
+                <?php esc_html_e( 'Enjoy Pro Features', 'wc-affiliate' ); ?>
+            </a>
+            <?php } ?>
             <a target="_blank" href="https://help.codexpert.io/docs/wc-affiliate" class="wf-summary-button">
                 <?php esc_html_e( 'Documentation', 'wc-affiliate' ); ?>
             </a>
