@@ -59,14 +59,12 @@ $countries = class_exists( 'WC_Countries' ) ? ( new \WC_Countries() )->get_count
 			<label for=""><?php esc_html_e( 'Country', 'wc-affiliate' ); ?></label>
 			<select name="country" id="">
 				<option value=""><?php esc_html_e( 'Select a country', 'wc-affiliate' ); ?></option>
-				<?php
-				foreach ( $countries as $key => $country ) {
-					echo wp_kses( "<option value='{$key}' " . selected( $key, $_country, false ) . " >{$country}</option>", [
-						'select' => ['name' => [], 'id' => []],
-						'option' => ['value' => []],
-					] );
-				}
-				?>
+				<?php foreach ( $countries as $key => $country ) : ?>
+					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $key, $_country ); ?>>
+						<?php echo esc_html( $country ); ?>
+					</option>
+				<?php endforeach; ?>
+
 			</select>
 		</div>
 		<div class="wf-setting-panel-content wca-email">
@@ -81,13 +79,14 @@ $countries = class_exists( 'WC_Countries' ) ? ( new \WC_Countries() )->get_count
 				if ( $payout_methods ) {
 					foreach ( $payout_methods as $payout_method ) {
 						$method = ucwords( $payout_method );
-						echo wp_kses( "<option value='{$payout_method}' " . selected( $payout_method, $_payout_method, false ) . ">{$method}</option>", [
-							'select' => ['name' => [], 'id' => []],
-							'option' => ['value' => []],
-						] );
+						?>
+						<option value="<?php echo esc_attr( $payout_method ); ?>" <?php selected( $payout_method, $_payout_method ); ?>>
+							<?php echo esc_html( $method ); ?>
+						</option>
+						<?php
 					}
 				}
-				?>
+				?>				
 			</select>
 		</div>
 		<div class="wf-setting-panel-content wca-mannual-payment">

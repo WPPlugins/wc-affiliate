@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.9.4
+ * Version: 2.9.5
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  * WC Affiliate is free software: you can redistribute it and/or modify
@@ -76,7 +76,7 @@ final class Plugin {
 		$this->plugin['file']       = WCAFFILIATE;
 		$this->plugin['TextDomain'] = 'wc-affiliate';
 		$this->plugin['Name']       = 'WC Affiliate';
-		$this->plugin['Version']    = '2.9.4';
+		$this->plugin['Version']    = '2.9.5';
 		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://my.pluggable.io' );
 		$this->plugin['min_php']    = '7.4';
 		$this->plugin['min_wp']     = '5.0';
@@ -138,6 +138,7 @@ final class Plugin {
 			$admin->action( 'woocommerce_subscription_renewal_payment_complete', 'reorder_subscription', 10, 2 );
 			$admin->filter( 'wp_kses_allowed_html', 'allow_extra_html_tags' );
 			$admin->action( 'init', 'wc_affiliate_sale_notice', 9 );
+			$admin->action( 'admin_init', 'restrict_admin_access_by_affiliates' );
 
 			/**
 			 * Settings related hooks
@@ -179,6 +180,7 @@ final class Plugin {
 			// $front->action( 'woocommerce_thankyou', 'pay_with_credit_transaction' );
 			$front->filter( 'wc-affiliate-dashboard_navigation', 'remove_banner_tab' );
 			$front->action( 'wp_footer', 'loader_html' );
+			$front->action( 'init', 'hide_admin_bar_for_affiliates' );
 
 			/**
 			 * Shortcode hooks

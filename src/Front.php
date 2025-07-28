@@ -406,4 +406,16 @@ class Front extends Base {
 	public function loader_html() {		
 		Helper::get_template( 'loader', 'views', null, false );
 	}
+
+	/**
+	 * Hides the WordPress admin bar for users with the 'affiliate' role.
+	 *
+	 * @return void
+	 */
+	public function hide_admin_bar_for_affiliates() {
+		if( current_user_can( 'affiliate' ) ){
+			show_admin_bar( false );
+		}
+	}
+
 }

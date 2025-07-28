@@ -1073,4 +1073,18 @@ class Admin extends Base {
 
 		wc_affiliate_insert_credit( $affiliate_id, $total_commission, $type = 'sale', $visit = 0, $order_id, $products, $order_total, $payment_status );
 	}
+
+	/**
+	 * Restricts admin area access for users with the 'affiliate' role.
+	 * Redirects them to the homepage
+	 *
+	 * @return void
+	 */
+	public function restrict_admin_access_by_affiliates() {
+		if ( is_admin() && !defined('DOING_AJAX') && current_user_can('affiliate') ) {
+			wp_redirect( home_url() );
+			exit;
+		}
+	}
+
 }
