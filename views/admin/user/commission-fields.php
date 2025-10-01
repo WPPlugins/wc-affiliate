@@ -38,3 +38,5 @@ $commission_amount    = get_user_meta( $user->ID, 'commission_amount', true );
 		</td>
 	</tr>
 </table>
+
+<?php echo apply_filters( 'wc_affiliate_extra_affiliate_infos', '', $user->ID ); ?>

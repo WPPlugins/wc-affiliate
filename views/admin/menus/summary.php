@@ -15,9 +15,7 @@ $affiliates_count = Helper::item_count( 'affiliates' );
 $visits_count     = Helper::item_count( 'visits' );
 $referrals_count  = Helper::item_count( 'referrals' );
 $referral_amounts = Helper::get_transactions_amount();
-$currency         = function_exists( 'get_woocommerce_currency_symbol' ) 
-    ? get_woocommerce_currency_symbol() 
-    : '[currency]';
+$currency         = get_wc_currency_symbol();
 
 $amounts = array(
     'paid'   => 0,

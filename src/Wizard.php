@@ -96,6 +96,9 @@ class Wizard extends Base {
 	}
 
 	public function welcome() {
+		$settings  = get_option( 'wc_affiliate_basic', array() );
+		$platform  = isset( $settings['platform'] ) ? $settings['platform'] : 'woocommerce';
+
 		?>
 			<div class="wc-affiliate-wizard-first-wrapper">
 				<!-- <div class="wc-affiliate-wizard-logo">
@@ -103,6 +106,12 @@ class Wizard extends Base {
 				</div> -->
 				<h2><?php _e( 'Welcome to WC Affiliate 👋', 'wc-affiliate' ); ?></h2>
 				<p><?php _e( '<b>Track referrals, reward affiliates, and grow your business,</b> all seamlessly <b>integrated with WooCommerce.</b> Follow this <b>quick setup wizard</b> to get started in minutes.', 'wc-affiliate' ); ?></p>
+				<div class="wc-affiliate-wizard-platform-wrap">
+					<select id="wc-wizard-select" name="platform">
+						<option value="woocommerce" <?php selected( $platform, 'woocommerce' ); ?>><?php _e( 'Woocommerce', 'wc-affiliate' ); ?></option>
+						<option value="easycommerce" <?php selected( $platform, 'easycommerce' ); ?>><?php _e( 'Easycommerce', 'wc-affiliate' ); ?></option>
+					</select>
+				</div>
 				<div id="wc-affiliate-wizard-subs">
 					<p>
 						<label><?php _e( 'Get in touch: ', 'wc-affiliate' ); ?></label>
@@ -406,9 +415,9 @@ class Wizard extends Base {
 	}
 
 	public function save_page_selection() {
-		// save one to DB
 		$settings = get_option( 'wc_affiliate_basic', array() );
-
+	
+		// Save dashboard page
 		if ( isset( $_POST['dashboard-create-new-page'] ) && $_POST['dashboard-create-new-page'] != '' ) {
 			$args = array(
 				'post_type'    => 'page',
@@ -416,15 +425,21 @@ class Wizard extends Base {
 				'post_title'   => sanitize_text_field( $_POST['dashboard-create-new-page'] ),
 				'post_content' => '[wc-affiliate-dashboard]',
 			);
-
+	
 			$page_id               = wp_insert_post( $args );
 			$settings['dashboard'] = $page_id;
 		} elseif ( isset( $_POST['dashboard'] ) ) {
-				$settings['dashboard'] = sanitize_text_field( $_POST['dashboard'] );
+			$settings['dashboard'] = sanitize_text_field( $_POST['dashboard'] );
 		}
-
+	
+		// ✅ Save platform selection
+		if ( isset( $_POST['platform'] ) ) {
+			$settings['platform'] = sanitize_text_field( $_POST['platform'] );
+		}
+	
 		update_option( 'wc_affiliate_basic', $settings );
 	}
+	
 
 	public function save_configuration() {
 		// save two to DB
@@ -501,8 +516,11 @@ class Wizard extends Base {
 							<path d="M10.6969 11.5C10.4811 11.5 10.2781 11.4266 10.1247 11.2934C9.97125 11.1594 9.88716 10.9822 9.88716 10.7934C9.88716 10.6045 9.97125 10.4273 10.1241 10.2938L14.2376 6.70298H0.809173C0.363097 6.70298 0 6.386 0 5.99658C0 5.60716 0.363376 5.29018 0.809173 5.29018H14.2379L10.1241 1.69935C9.97125 1.56589 9.88716 1.38868 9.88716 1.19981C9.88716 1.01093 9.97125 0.833724 10.1241 0.700271C10.4304 0.433122 10.9631 0.433365 11.2685 0.700271L16.7632 5.49729C17.0789 5.7727 17.0789 6.22095 16.7632 6.49612L11.2688 11.2931C11.1162 11.4266 10.9127 11.5 10.6969 11.5Z" fill="#222D3D"/>
 							</svg></a>
 						</div>
+						<?php
+						ob_start();
+						?>
 						<div class="wc-affiliate-complete-column upgrade-to-pro">
-							<img src="<?php echo WOOLEMENTOR_ASSETS . '/img/affiliate-program.svg' ?>" alt="">
+							<img src="<?php echo WOOLEMENTOR_ASSETS; ?>/img/affiliate-program.svg" alt="">
 							<h4>Upgrade to Pro & Get Exclusive Features</h4>
 							<p>Give your program the competitive edge it needs to stand out in a crowded market!</p>
 							<a class="upgrade" target="_blank" href="https://codexpert.io/wc-affiliate/pricing/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=upgrade+to+pro">
@@ -512,6 +530,10 @@ class Wizard extends Base {
 								</svg>Upgrade to Pro
 							</a>
 						</div>
+						<?php
+						echo apply_filters( 'wc_affiliate_setup_wizard_upgrade_to_pro', ob_get_clean() );
+						?>
+						
 					</div>
 					<div class="wc-affiliate-complete-actions wc-affiliate-complete-actions-last support">
 						<div class="wc-affiliate-complete-column">

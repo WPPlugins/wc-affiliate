@@ -6,6 +6,8 @@ namespace Codexpert\WC_Affiliate;
 
 use Codexpert\Plugin\Base;
 use mukto90\Ncrypt;
+use EasyCommerce\Models\Coupon;
+use EasyCommerce\Models\Order;
 
 /**
  * if accessed directly, exit.
@@ -445,6 +447,88 @@ class Helper extends Base {
 	}
 
 	/**
+	 * Calculate commission based on the order total
+	 *
+	 * @var int|obj $order EasyCommerce object or the order_id
+	 *
+	 * @return int|float
+	 */
+	public static function ec_calculate_commissions( $order_id ) {
+		$order = new Order( $order_id );
+		$order_subtotal = $order->get_subtotal();
+		$users          = self::get_ec_affiliate_for_credit( $order );
+	
+		if ( ! $users ) {
+			return [];
+		}
+	
+		$enable_mlc       = self::get_option( 'wc_affiliate_mlc', 'enable_mlc' );
+		$commission_level = self::get_option( 'wc_affiliate_mlc', 'commission_level' );
+	
+		$referrers = [];
+	
+		foreach ( $users as $user ) {
+			$user_id = $user->ID;
+	
+			// Get user-specific commission or fall back to global
+			$commission_type   = get_user_meta( $user_id, 'commission_type', true );
+			$commission_amount = get_user_meta( $user_id, 'commission_amount', true );
+	
+			if ( $commission_type === 'default' || $commission_type === '' ) {
+				$commission_type   = self::get_option( 'wc_affiliate_basic', 'commission_type', 'percent' );
+				$commission_amount = self::get_option( 'wc_affiliate_basic', 'commission_amount', 20 );
+			}
+	
+			$commission_type   = $commission_type ?: 'percent';
+			$commission_amount = (float) $commission_amount;
+	
+			$total_commission = 0;
+			$base_type        = self::get_option( 'wc_affiliate_basic', 'commission_base', 'product_price' );
+	
+			if ( $base_type === 'payable_amount' ) {
+				$order_total      = $order->get_total();
+				$shipping         = $order->get_shipping_total();
+				$commissionable   = $order_total - $shipping;
+				$total_commission = $commission_type === 'fixed'
+					? $commission_amount
+					: $commissionable * $commission_amount * 0.01;
+	
+			} elseif ( $base_type === 'product_price' ) {
+				foreach ( $order->get_items() as $item ) {
+					$item_price = $item->subtotal;
+	
+					$commission = $commission_type === 'fixed'
+						? $commission_amount
+						: $item_price * $commission_amount * 0.01;
+	
+					$total_commission += $commission;
+				}
+			}
+	
+			$referrers[ $user_id ] = round( $total_commission, 2 );
+		}
+	
+		// Process multilevel commissions AFTER main loop
+		if ( ! empty( $enable_mlc ) && $enable_mlc === 'on' ) {
+			foreach ( $users as $user ) {
+				$user_id = $user->ID;
+	
+				$mlc_commissions = self::get_multilevel_commissions( $user_id, $commission_level, $order_subtotal );
+	
+				foreach ( $mlc_commissions as $mlc_user_id => $mlc_amount ) {
+					if ( isset( $referrers[ $mlc_user_id ] ) ) {
+						$referrers[ $mlc_user_id ] += $mlc_amount;
+					} else {
+						$referrers[ $mlc_user_id ] = $mlc_amount;
+					}
+				}
+			}
+		}
+	
+		return $referrers;
+	}	
+	
+	/**
 	 * Return affiliate user
 	 *
 	 * @var obj $order \WC_Order object or the order_id
@@ -460,6 +544,46 @@ class Helper extends Base {
 				return $users;
 			}
 		}
+
+		$_cookie_name  = wc_affiliate_get_cookie_name();
+		$_cookie_visit = wc_affiliate_get_visit_cookie_name();
+
+		// has the key?
+		if ( ! isset( $_COOKIE[ $_cookie_name ] ) || ( $affiliate = sanitize_text_field( $_COOKIE[ $_cookie_name ] ) ) == '' ) {
+			return false;
+		}
+		if ( ! isset( $_COOKIE[ $_cookie_visit ] ) || ( $visit = sanitize_text_field( $_COOKIE[ $_cookie_visit ] ) ) == '' ) {
+			return false;
+		}
+
+		// invalid ref value?
+		if ( ( $user = get_user_by( wc_affiliate_token_type(), $affiliate ) ) == false ) {
+			return false;
+		}
+		$users[] = $user;
+		return $users;
+	}
+
+
+	/**
+	 * Return affiliate user
+	 *
+	 * @var obj $order Easycommerce Order object or the order_id
+	 *
+	 * @since 4.0.2
+	 * @return array
+	 */
+	public static function get_ec_affiliate_for_credit( $order ) {
+
+		$coupon = new Coupon();
+		$coupon_code = $coupon->get_code();
+
+		// if ( count( $order->get_coupon_codes() ) > 0 ) {
+			$users = apply_filters( 'wc-affiliates-coupon_affiliates', array(), $order );
+			if ( count( $users ) > 0 ) {
+				return $users;
+			}
+		// }
 
 		$_cookie_name  = wc_affiliate_get_cookie_name();
 		$_cookie_visit = wc_affiliate_get_visit_cookie_name();
@@ -840,7 +964,7 @@ class Helper extends Base {
 		/**
 		 * Affiliates table
 		 */
-		$curreny = get_woocommerce_currency();
+		$curreny = get_wc_currency_symbol();
 		$_visits = $_referrals = array();
 		foreach ( $queried_visits as $visit ) {
 			if ( ! isset( $_visits[ $visit->affiliate ] ) ) {
@@ -932,7 +1056,7 @@ class Helper extends Base {
 		$charts['stats'] = array(
 			'visits'    => count( $queried_visits ),
 			'referrals' => count( $queried_referrals ),
-			'earnings'  => get_woocommerce_currency_symbol() . number_format( $earnings, 2 ),
+			'earnings'  => get_wc_currency_symbol() . number_format( $earnings, 2 ),
 		);
 
 		return apply_filters( 'wc-affiliate-chart_items', $charts, $args );
@@ -1356,7 +1480,5 @@ class Helper extends Base {
 		if ( ( ! $status && $promotion_method ) || ( ! $status && ! $promotion_method ) ) {
 			return false;
 		}
-
-		return true;
 	}
 }

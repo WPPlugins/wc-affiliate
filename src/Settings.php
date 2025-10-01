@@ -48,7 +48,7 @@ class Settings extends Base {
 
 	public function init_menu() {
 
-		$currency = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '[currency]';
+		$currency = get_wc_currency_symbol();
 
 		$settings = array(
 			'id'         => "{$this->slug}-settings",
@@ -72,6 +72,16 @@ class Settings extends Base {
 							'id'    => 'affiliate-commission-divider',
 							'label' => __( 'Affiliate Commission', 'wc-affiliate' ),
 							'type'  => 'divider',
+						),
+						'platform' => array(
+							'id'      => 'platform',
+							'label'   => __( 'Platform', 'wc-affiliate' ),
+							'type'    => 'select',
+							'options' => array(
+								'woocommerce'  => __( 'WooCommerce', 'wc-affiliate' ),
+								'easycommerce' => __( 'EasyCommerce', 'wc-affiliate' ),
+							),
+							'default' => 'woocommerce',
 						),
 						'commission_base'              => array(
 							'id'      => 'commission_base',
@@ -796,6 +806,14 @@ class Settings extends Base {
 					// 'color'      => '#4c3f93',
 					'hide_form' => true,
 					'content'   => Helper::get_template( 'export-import', 'views/admin/export-import' ),
+					'fields'    => array(),
+				),
+				'affiliate_registration_dynamic_form'  => array(
+					'id'        => 'affiliate_registration_dynamic_form',
+					'label'     => __( 'Affiliate Registration Form', 'wc-affiliate' ),
+					'icon'      => 'dashicons-forms',
+					'hide_form' => true,
+					'content'   => Helper::get_template( 'affiliate-reg-form', 'views/admin/affiliate-reg-form' ),
 					'fields'    => array(),
 				),
 			),

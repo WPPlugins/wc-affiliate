@@ -392,3 +392,52 @@ a.support:hover svg  {
 .cx-wizard-btn.btn-hero.prev {
 	color: #1F76F6 !important;
 }
+.wc-affiliate-wizard-platform-wrap {
+    text-align: center;
+    margin-bottom: 20px;
+}
+#wc-wizard-select {
+	padding: 13px;
+    border: 1px solid #2271b1;
+    border-radius: 3px;
+}
+.wizard-social-link {
+	display: flex;
+    gap: 16px;
+    justify-content: start;
+	margin-bottom: 20px;
+}
+
+.wizard-social-link a {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #EAEAEA;
+    border-radius: 100px;
+    box-shadow: 0px 12px 18.3px 0px #8F8F8F40;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wizard-social-link img {
+	margin-bottom: 0;
+}
+
+.wizard-social-link {
+	color: #002151;
+    font-size: 20px;
+    line-height: 30px;
+    font-weight: 500;
+    margin: 0;
+    margin-bottom: 16px;
+}
+.upgrade.community {
+	color: #000 !important;
+}
+
+.upgrade.community img {
+	width: 15px;
+	margin-bottom: 0;
+	vertical-align: text-top;
+	margin-right: 5px;
+}

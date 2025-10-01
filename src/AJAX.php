@@ -845,72 +845,6 @@ class AJAX extends Base {
 		wp_send_json( $response );
 	}
 
-	public function register_new_affiliate() {
-		$response = array(
-			'status'  => 0,
-			'message' => __( 'Something is wrong!', 'wc-affiliate' ),
-		);
-
-		$_nonce           = isset( $_POST['_nonce'] ) ? sanitize_text_field( $_POST['_nonce'] ) : '';
-		$first_name       = isset( $_POST['first_name'] ) ? sanitize_text_field( $_POST['first_name'] ) : '';
-		$last_name        = isset( $_POST['last_name'] ) ? sanitize_text_field( $_POST['last_name'] ) : '';
-		$user_name        = isset( $_POST['user_name'] ) ? sanitize_text_field( $_POST['user_name'] ) : '';
-		$email            = isset( $_POST['email'] ) ? sanitize_email( $_POST['email'] ) : '';
-		$website_url      = isset( $_POST['website_url'] ) ? sanitize_text_field( $_POST['website_url'] ) : '';
-		$promotion_method = isset( $_POST['promotion_method'] ) ? sanitize_text_field( $_POST['promotion_method'] ) : '';
-		$password         = isset( $_POST['password'] ) ? sanitize_text_field( $_POST['password'] ) : '';
-		$password2        = isset( $_POST['password2'] ) ? sanitize_text_field( $_POST['password2'] ) : '';
-		$terms_agree      = isset( $_POST['terms_agree'] ) ? sanitize_text_field( $_POST['terms_agree'] ) : '';
-		$affiliate_status = isset( $_POST['status'] ) ? sanitize_text_field( $_POST['status'] ) : '';
-
-		if ( ! wp_verify_nonce( $_POST['_wpnonce'], 'wc-affiliate' ) ) {
-			$response['message'] = __( 'Unauthorized!', 'wc-affiliate' );
-			wp_send_json( $response );
-		}
-
-		if ( isset( $_POST['email'] ) ) {
-			if ( email_exists( $email ) ) {
-				$response['message'] = __( 'Email already exists!', 'wc-affiliate' );
-				wp_send_json( $response );
-			} else {
-				$user_data = array(
-					'user_login'   => $email,
-					'user_pass'    => $password,
-					'user_email'   => $email,
-					'first_name'   => $first_name,
-					'last_name'    => $last_name,
-					'display_name' => $first_name . ' ' . $last_name,
-				);
-
-				$user_id = wp_insert_user( $user_data );
-
-				$user = new \WP_User( $user_id );
-				$user->remove_role( 'subscriber' );
-				$user->add_role( 'affiliate' );
-			}
-		} elseif ( $_POST['affiliate'] ) {
-			$user_id = (int) sanitize_text_field( $_POST['affiliate'] );
-			if ( get_user_meta( $user_id, '_wc_affiliate_status' ) ) {
-				$response['message'] = __( 'Already an affiliate!', 'wc-affiliate' );
-				wp_send_json( $response );
-			}
-		} else {
-			wp_send_json( $response );
-		}
-			update_user_meta( $user_id, '_wc_affiliate_status', $affiliate_status );
-			update_user_meta( $user_id, '_wc_affiliate_time_applied', time() );
-
-		if ( isset( $_POST['commission_amount'] ) && $_POST['commission_amount'] != '' ) {
-			update_user_meta( $user_id, 'commission_type', sanitize_text_field( $commission_type ) );
-			update_user_meta( $user_id, 'commission_amount', sanitize_text_field( $commission_amount ) );
-		}
-
-		$response['status']  = 1;
-		$response['message'] = Helper::get_option( 'wc_affiliate_messages', 'register_new_affiliate_message', __( 'Congratulation! New affiliates has been created successfully.', 'wc-affiliate' ) );
-
-		wp_send_json( $response );
-	}
-
 	/**
 	 * Resend Varify email to
 	 * */
@@ -1161,6 +1095,7 @@ class AJAX extends Base {
 					'user_login'   => sanitize_text_field( $item['username'] ),
 					'user_email'   => sanitize_email( $item['email'] ),
 					'display_name' => sanitize_text_field( $item['username'] ),
+					'role'		   => 'affiliate'
 				);
 
 				if ( email_exists( $item['email'] ) ) {
@@ -1187,6 +1122,9 @@ class AJAX extends Base {
 				}
 
 				if ( $commission_type ) {
+					if( 'flat' === $commission_type  ) {
+						$commission_type = 'fixed';
+					}
 					update_user_meta( $user->ID, 'commission_type', sanitize_text_field( $commission_type ) );
 				}
 

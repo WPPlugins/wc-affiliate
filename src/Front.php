@@ -5,6 +5,7 @@
 namespace Codexpert\WC_Affiliate;
 
 use Codexpert\Plugin\Base;
+use EasyCommerce\Models\Order;
 
 /**
  * if accessed directly, exit.
@@ -89,7 +90,10 @@ class Front extends Base {
 	/**
 	 * Add some script to head
 	 */
-	public function head() {}
+	public function head() {
+		// $order = new Order( 175 );
+		// Helper::pri( $order );
+	}
 
 	/**
 	 * Set affiliate token
@@ -210,6 +214,7 @@ class Front extends Base {
 	/**
 	 * Set referrals
 	 */
+
 	public function add_credit( $order_id ) {
 		if ( get_post_meta( $order_id, '_wc_affiliate_credited', true ) != '' ) {
 			return;
@@ -287,6 +292,90 @@ class Front extends Base {
 	}
 
 	/**
+	 * Set referrals for easycommerce orders
+	 */
+
+	public function add_credit_ec( $order_id, $params, $status ) {
+
+		if ( get_post_meta( $order_id, '_wc_affiliate_credited', true ) != '' ) {
+			return;
+		}
+
+		global $wpdb;
+		$order = new Order( $order_id );
+
+		$users = Helper::get_ec_affiliate_for_credit( $order );
+
+		if ( ! $users ) {
+			return;
+		}
+
+		$user_ids = array();
+		foreach ( $users as $_user ) {
+			$user_ids[] = $_user->ID;
+		}
+
+		$_cookie_name  = wc_affiliate_get_cookie_name();
+		$_cookie_visit = wc_affiliate_get_visit_cookie_name();
+		$visit         = isset( $_COOKIE[ $_cookie_visit ] ) ? sanitize_text_field( $_COOKIE[ $_cookie_visit ] ) : 0;
+
+		$order->get_status();
+
+		$order_total  = $order->get_total();
+		$order_status = $order->get_status();
+		// $products        = serialize( $order->get_items() );
+		$payment_status = Helper::get_option( 'wc_affiliate_basic', "rf-status-for-{$order_status}", 'pending' );
+
+		$products = array();
+		$items    = $order->get_items();
+		foreach ( $items as $item ) {
+			$product_id = $item->product_id;
+			$product_name = get_the_title( $product_id );
+			$products[ $product_id ] = $product_name;
+		}
+		
+
+		$commissions = Helper::ec_calculate_commissions( $order_id );
+
+		foreach ( $commissions as $user_id => $commission ) {
+
+			wc_affiliate_insert_credit( $user_id, $commission, 'sale', $visit, $order_id, $products, $order_total, $payment_status );
+
+			$admin_url    = admin_url( 'admin.php?page=referrals' );
+			$referral_url = add_query_arg( 'referral', $wpdb->insert_id, $admin_url );
+			if ( in_array( $user_id, $user_ids ) ) {
+
+				/**
+				 * update referral data
+				 */
+				$wpdb->update(
+					$wpdb->prefix . 'wca_visits',
+					array(
+						'referral' => $wpdb->insert_id,
+					),
+					array(
+						'id' => $visit,
+					)
+				);
+			}
+
+			// update the order
+			update_post_meta( $order_id, '_wc_affiliate_credited', $commission );
+
+			$affiliate = get_user_by( 'ID', $user_id );
+			// $order->add_order_note( sprintf( '%s affiliate commission assigned to <a href="%s">%s</a>!', wc_price( $commission, array( 'decimals' => 2 ) ), $referral_url, $affiliate->display_name ) );
+
+			do_action( 'wc-affiliate-add_credit', $affiliate, $order_id );
+		}
+
+		// should we remove cookies once the order is placed?
+		if ( wc_affiliate_credit_once() ) {
+			setcookie( $_cookie_name, 0, time() - 1, COOKIEPATH, COOKIE_DOMAIN );
+			setcookie( $_cookie_visit, 0, time() - 1, COOKIEPATH, COOKIE_DOMAIN );
+		}
+	}
+
+	/**
 	 * paged query_vars set null
 	 */
 	public function alter_query_vars( $query ) {
@@ -299,26 +388,41 @@ class Front extends Base {
 
 	public function generate_charts_data( $charts ) {
 		global $post;
+	
+		$platform = function_exists( 'wc_get_platform' ) ? wc_get_platform() : 'woocommerce';
 
-		if ( ! function_exists( 'WC' ) || ( is_object( $post ) && ! has_shortcode( $post->post_content, 'wc-affiliate-dashboard' ) ) && ! is_account_page() ) {
+		if (
+			( $platform === 'woocommerce' && ! function_exists( 'WC' ) ) ||
+			(
+				is_object( $post ) &&
+				! has_shortcode( $post->post_content, 'wc-affiliate-dashboard' ) &&
+				( $platform !== 'woocommerce' || ( $platform === 'woocommerce' && function_exists( 'is_account_page' ) && ! is_account_page() ) )
+			)
+		) {
 			return $charts;
 		}
 
-		if ( isset( $_GET['tab'] ) && $_GET['tab'] != 'summary' ) {
+	
+		if ( isset( $_GET['tab'] ) && $_GET['tab'] !== 'summary' ) {
 			return $charts;
 		}
-
-		$from = isset( $_GET['from'] ) && $_GET['from'] != '' ? sanitize_text_field( $_GET['from'] ) : date( 'F d, Y', current_time( 'timestamp' ) - Helper::date_range_diff() );
-		$to   = isset( $_GET['to'] ) && $_GET['to'] != '' ? sanitize_text_field( $_GET['to'] ) : date( 'F d, Y' );
-
+	
+		$from = isset( $_GET['from'] ) && $_GET['from'] !== ''
+			? sanitize_text_field( $_GET['from'] )
+			: date( 'F d, Y', current_time( 'timestamp' ) - Helper::date_range_diff() );
+	
+		$to = isset( $_GET['to'] ) && $_GET['to'] !== ''
+			? sanitize_text_field( $_GET['to'] )
+			: date( 'F d, Y' );
+	
 		$args = array(
 			'from'    => $from,
 			'to'      => $to,
 			'user_id' => get_current_user_id(),
 		);
-
+	
 		return Helper::generate_charts_data( $args );
-	}
+	}	
 
 	public function avatar_url( $url, $id_or_email, $args ) {
 		// $current_user_id = get_current_user_id();

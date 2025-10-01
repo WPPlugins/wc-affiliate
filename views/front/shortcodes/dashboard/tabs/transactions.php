@@ -27,7 +27,7 @@ foreach ( $referrals as $key => $referral ) {
 }
 
 $user_id  = get_current_user_id();
-$currency = function_exists( 'get_woocommerce_currency_symbol' ) ? get_woocommerce_currency_symbol() : '';
+$currency = get_wc_currency_symbol();
 
 global $wpdb;
 

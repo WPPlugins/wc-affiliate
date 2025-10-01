@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.9.5
+ * Version: 2.9.6
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  * WC Affiliate is free software: you can redistribute it and/or modify
@@ -64,7 +64,6 @@ final class Plugin {
 	 * Define variables and constants
 	 */
 	public function define() {
-		// constants.
 		define( 'WCAFFILIATE', __FILE__ );
 		define( 'WCAFFILIATE_DIR', dirname( WCAFFILIATE ) );
 		define( 'WOOLEMENTOR_ASSETS', plugins_url( 'assets', WCAFFILIATE ) );
@@ -76,17 +75,24 @@ final class Plugin {
 		$this->plugin['file']       = WCAFFILIATE;
 		$this->plugin['TextDomain'] = 'wc-affiliate';
 		$this->plugin['Name']       = 'WC Affiliate';
-		$this->plugin['Version']    = '2.9.5';
+		$this->plugin['Version']    = '2.9.6';
 		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://my.pluggable.io' );
 		$this->plugin['min_php']    = '7.4';
 		$this->plugin['min_wp']     = '5.0';
 		$this->plugin['doc_id']     = 11009;
-		$this->plugin['depends']    = array( 'woocommerce/woocommerce.php' => 'WooCommerce' );
-
+	
+		$platform = wc_get_platform();
+	
+		if ( $platform === 'easycommerce' ) {
+			$this->plugin['depends'] = array( 'easycommerce/easycommerce.php' => 'Easycommerce' );
+		} else {
+			$this->plugin['depends'] = array( 'woocommerce/woocommerce.php' => 'WooCommerce' );
+		}
+	
 		$this->plugin['hash_deactivator'] = '2b22ec78-14a5-4920-9a23-eba610850fe6';
 		$this->plugin['hash_survey']      = '6baa92ba-2e82-47af-a5de-36681446267b';
 		$this->plugin['hash_wizard']      = '5ae65e96-4523-4c70-9781-67fc7de918ba';
-	}
+	}	
 
 	/**
 	 * Hooks
@@ -172,6 +178,7 @@ final class Plugin {
 			$front->action( 'init', 'set_token' );
 			$front->action( 'init', 'verify_email' );
 			$front->action( 'woocommerce_thankyou', 'add_credit' );
+			$front->action( 'easycommerce_after_order', 'add_credit_ec', 10, 3 );
 			$front->action( 'pre_get_posts', 'alter_query_vars' );
 			$front->filter( 'wc-affiliate-front_charts', 'generate_charts_data' );
 			$front->filter( 'get_avatar_url', 'avatar_url', 10, 3 );
@@ -216,7 +223,9 @@ final class Plugin {
 		 * To add a hook for non-logged in users, use $ajax->nopriv()
 		 */
 		$ajax = new AJAX( $this->plugin );
-		$ajax->nopriv( 'wf-register-user', 'apply' );
+		if ( ! Helper::has_pro() ) :
+			$ajax->nopriv( 'wf-register-user', 'apply' );
+		endif; 
 		$ajax->priv( 'wf-register-user', 'apply' );
 		$ajax->priv( 'wf-remove-affiliate', 'remove_affiliate' );
 		$ajax->priv( 'wf-update-user', 'update_user' );
@@ -228,7 +237,6 @@ final class Plugin {
 		$ajax->priv( 'wf-payout', 'payout' );
 		$ajax->priv( 'wf-export-table-report', 'export_table_report' );
 		// $ajax->priv( 'wf-pay-with-credit', 'pay_with_credit' );
-		$ajax->all( 'wf-register-affiliate', 'register_new_affiliate' );
 		$ajax->priv( 'wca-resend-varify-url', 'resend_varify_url' );
 		$ajax->priv( 'wf-export-all', 'export_all_data' );
 		$ajax->priv( 'wca-import-data', 'import_data' );

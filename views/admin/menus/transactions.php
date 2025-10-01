@@ -12,9 +12,7 @@ $to = isset( $_GET['to'] ) && '' !== $_GET['to']
 $txn_id    = isset( $_GET['txn'] ) ? sanitize_text_field( $_GET['txn'] ) : '';
 $affiliate = isset( $_GET['affiliate'] ) ? absint( $_GET['affiliate'] ) : '';
 $per_page  = isset( $_GET['per_page'] ) ? absint( $_GET['per_page'] ) : '';
-$currency  = function_exists( 'get_woocommerce_currency_symbol' ) 
-    ? get_woocommerce_currency_symbol() 
-    : '[currency]';
+$currency  = get_wc_currency_symbol();
 
 $statuses  = Helper::get_transactions_statuses();
 $admin_url = admin_url( 'admin.php' );

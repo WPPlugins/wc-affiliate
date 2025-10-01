@@ -48,6 +48,7 @@ class Admin extends Base {
 
 		wp_enqueue_style( 'jquery-ui-datepicker', plugins_url( "/assets/css/jquery-ui{$min}.css", WCAFFILIATE ) );
 		wp_enqueue_script( 'jquery-ui-datepicker' );
+		wp_enqueue_script( 'jquery-ui-sortable' );
 
 		wp_enqueue_style( 'google-fonts', 'https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swa' );
 
@@ -506,10 +507,9 @@ class Admin extends Base {
 
 	public function save_commission_fields( $user_id ) {
 
+		// Save Affiliate Status + Time
 		if ( isset( $_POST['_wc_affiliate_status'] ) ) {
-
-			if ( $_POST['_wc_affiliate_status'] == 'active' ) {
-
+			if ( $_POST['_wc_affiliate_status'] === 'active' ) {
 				update_user_meta( $user_id, '_wc_affiliate_status', sanitize_text_field( $_POST['_wc_affiliate_status'] ) );
 				update_user_meta( $user_id, '_wc_affiliate_time_applied', time() );
 			} else {
@@ -517,14 +517,26 @@ class Admin extends Base {
 			}
 		}
 
+		// Save Commission Type
 		if ( isset( $_POST['commission_type'] ) ) {
 			update_user_meta( $user_id, 'commission_type', sanitize_text_field( $_POST['commission_type'] ) );
 		}
 
+		// Save Commission Amount
 		if ( isset( $_POST['commission_amount'] ) ) {
 			update_user_meta( $user_id, 'commission_amount', sanitize_text_field( $_POST['commission_amount'] ) );
 		}
+
+		// Save Extra Affiliate Infos
+		foreach ( $_POST as $key => $value ) {
+			if ( strpos( $key, '_wc_affiliate_' ) === 0 
+				&& ! in_array( $key, [ '_wc_affiliate_status', '_wc_affiliate_time_applied' ], true ) ) {
+				
+				update_user_meta( $user_id, $key, sanitize_text_field( $value ) );
+			}
+		}
 	}
+
 
 	public function personal_show_commission_fields( $user ) {
 		if ( ! current_user_can( 'administrator' ) ) {

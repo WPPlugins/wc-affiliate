@@ -1,5 +1,6 @@
 <?php
 use Codexpert\WC_Affiliate\Helper;
+use EasyCommerce\Helpers\Email as EasyEmail;
 
 if ( ! function_exists( 'get_plugin_data' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -213,6 +214,41 @@ if ( ! function_exists( 'wc_affiliate_insert_credit' ) ) :
 		);
 	}
 endif;
+
+/**
+ * Get the platform
+ *
+ * @since 1.0
+ */
+if ( ! function_exists( 'wc_get_platform' ) ) :
+
+	function wc_get_platform() {
+		$settings = get_option( 'wc_affiliate_basic', array() );
+		return isset( $settings['platform'] ) ? $settings['platform'] : 'woocommerce';
+	}
+endif;
+
+/**
+ * Get the currency symbol
+ *
+ * @since 1.0
+ */
+if ( ! function_exists( 'get_wc_currency_symbol' ) ) :
+ function get_wc_currency_symbol() {
+	$platform = wc_get_platform();
+
+	if ( $platform === 'easycommerce' && function_exists( 'easycommerce_currency_symbol' ) ) {
+		return easycommerce_currency_symbol();
+	}
+
+	if ( $platform === 'woocommerce' && function_exists( 'get_woocommerce_currency_symbol' ) ) {
+		return get_woocommerce_currency_symbol();
+	}
+
+	return '[currency]';
+}
+endif;
+
 /**
  * Determines if the pro version is installed
  *

@@ -8,7 +8,7 @@ $affiliate = isset( $_GET['affiliate'] ) ? absint( $_GET['affiliate'] ) : '';
 $per_page  = isset( $_GET['per_page'] ) ? absint( $_GET['per_page'] ) : '';
 $product   = isset( $_GET['product'] ) ? sanitize_text_field( $_GET['product'] ) : '';
 $visit     = isset( $_GET['visit'] ) ? sanitize_text_field( $_GET['visit'] ) : '';
-$currency  = function_exists( 'get_woocommerce_currency_symbol' ) ? get_woocommerce_currency_symbol() : '[currency]';
+$currency  = get_wc_currency_symbol();
 
 $statuses  = Helper::get_referral_statuses();
 $admin_url = wp_nonce_url( add_query_arg( 'page', 'referrals', admin_url( 'admin.php' ) ) );

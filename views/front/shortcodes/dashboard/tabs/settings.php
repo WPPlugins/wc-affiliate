@@ -17,7 +17,15 @@ $_payout_method  = get_user_meta( $user_id, '_wc_affiliate_payout_method', true 
 $payout_methods  = Helper::get_option( 'wc_affiliate_payout', 'enable_payout_methods', array( 'manual' ) );
 $mannual_payment = get_user_meta( $user_id, '_wc_affiliate_mannual_payment', true );
 
-$countries = class_exists( 'WC_Countries' ) ? ( new \WC_Countries() )->get_countries() : array();
+$countries = array();
+$platform  = function_exists( 'wc_get_platform' ) ? wc_get_platform() : 'woocommerce';
+
+if ( $platform === 'woocommerce' && class_exists( 'WC_Countries' ) ) {
+	$countries = ( new \WC_Countries() )->get_countries();
+} elseif ( $platform === 'easycommerce' && function_exists( 'easycommerce_countries' ) ) {
+	$countries = easycommerce_countries();
+}
+
 
 ?>
 <div class="wf-dashboard-panel-head wf-dashboard-settings-header">

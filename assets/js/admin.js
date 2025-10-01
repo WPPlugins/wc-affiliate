@@ -5,15 +5,15 @@ jQuery(function ($) {
 	function wf_show_alert(message, className) {
 		$("#wpwrap").addClass("wf-alert-container");
 		$(".wf-alert-container").prepend(
-			'\
-									<div id="wf-alert-overlay">\
+			'
+									<div id="wf-alert-overlay">
 										<div id="wf-alert-popup" class="' +
 				className +
-				'">\
-											<span class="wf-alert-dismiss">&times;</span>\
-											<div class="wf-alert-content"></div>\
-										</div>\
-									</div>\
+				'">
+											<span class="wf-alert-dismiss">&times;</span>
+											<div class="wf-alert-content"></div>
+										</div>
+									</div>
 									'
 		);
 		$(".wf-alert-content", "#wf-alert-popup").text(message);

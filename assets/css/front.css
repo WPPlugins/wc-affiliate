@@ -49,12 +49,16 @@
 	width: 500px;
 	margin: auto;
 }
+.wf-application-form-panel-content {
+	margin: 8px 0 8px 0;
+}
 #wf-application-form label,
 #wf-login-form label{
 	display: block;
 	font-size: 16px;
 	font-weight: 400;
 	font-family: "DM Sans";
+	line-height: 2;
 }
 #wf-login-form label.woocommerce-form-login__rememberme{
 	display: contents;
@@ -140,6 +144,7 @@
 	border-radius: 4px;
 	font-size: 16px;
 	padding: 17px 50px;
+	margin: 24px 0 0 0;
 }
 /*Registration form styling end*/
 
@@ -377,6 +382,7 @@
 .wfd-list-table .wp-list-table {
 	border: none;
 	border-bottom: 1px solid #f6f6ff;
+	position: relative !important;
 }
 .wfd-list-table .wp-list-table th,
 .wfd-list-table .wp-list-table th a,
@@ -934,3 +940,27 @@
 	}
 }
 /*Dashboard tab content design start end*/
+
+.wf-application-form-panel-content.front input[type="checkbox"],
+.wf-application-form-panel-content.front input[type="radio"] {
+	width: unset !important;
+}
+
+#wf-application-form .wf-col-2 {
+    display: inline-block;
+    width: calc(50% - 15px); 
+    margin-right: 25px;
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 425px) {
+    #wf-login-form .woocommerce-form-login__submit {
+		float: unset;
+		display: block;
+	}
+	.mobile .lost_password {
+		margin-top: 20px;
+	}
+}
+
+

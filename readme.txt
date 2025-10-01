@@ -4,7 +4,7 @@ Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
 Tags: affiliate marketing plugin, woocommerce affiliate plugin, Affiliate program, woocommerce commission plugin, Affiliate Management
 Requires at least: 6.0
 Tested up to: 6.8.2
-Stable tag: 2.9.5
+Stable tag: 2.9.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -191,10 +191,13 @@ Absolutely not. WC Affiliate- the leading affiliate marketing software offers fr
 
 == Changelog ==
 
-= v2.9.5 - 2025-07-28 =
+= v2.9.6 - 2025-09-30 =
 
-- [fix] Fixed select field issue in affiliate dashboard settings page
-- [fix] Add mechanism to hide admin bar and restrict affiliates from access to admin dashboard
+- [fix] Fixed login redirection after registration
+- [fix] Fixed affiliate creation issues during registration
+- [fix] Fixed duplicate and unnecessary password fields
+- [fix] Fixed button not displaying on mobile in affiliate login page
+- [fix] Fixed required field and CSS issues for radio/checkbox fields
 
 = v2.9.4 - 2025-06-22 =
 - [imp] Version compatibility tested

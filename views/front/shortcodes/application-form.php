@@ -1,5 +1,8 @@
 <?php
 use Codexpert\WC_Affiliate\Helper;
+
+ob_start();
+
 if ( is_user_logged_in() ) {
 	// authenticate.
 	$_status = Helper::get_affiliate_status();
@@ -31,7 +34,6 @@ $site_key         = Helper::get_option( 'wc_affiliate_advanced', 'wc_affiliate_s
 $enable_recaptcha = Helper::get_option( 'wc_affiliate_advanced', 'wc_affiliate_enable_recaptcha' );
 
 ?>
-
 <div class="wf-application-form-panel">
 	<form id="wf-application-form" class="wf-form" action="">
 		<input type="hidden" name="action" value="wf-register-user">
@@ -95,3 +97,8 @@ $enable_recaptcha = Helper::get_option( 'wc_affiliate_advanced', 'wc_affiliate_e
 		</div>
 	</form>
 </div>
+
+<?php 
+$content = ob_get_clean();
+
+echo apply_filters( 'wc_affiliate_dynamic_registration_form', $content );
