@@ -434,10 +434,10 @@ class AJAX extends Base {
 
 		$headings = sanitize_text_field( $_POST['headings'] );
 		$headings = stripslashes( $headings );
-		$headings = unserialize( $headings );
+		$headings = maybe_unserialize( $headings );
 		$wf_data  = sanitize_text_field( $_POST['data'] );
 		$wf_data  = stripslashes( $wf_data );
-		$wf_data  = unserialize( $wf_data );
+		$wf_data  = maybe_unserialize( $wf_data );
 		$format   = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 		$data     = array();
 
@@ -1491,5 +1491,81 @@ class AJAX extends Base {
 		$response['message'] = __( 'Notice Removed!', 'wc-affiliate' );
 		$response['url']     = $url;
 		wp_send_json( $response );
+	}
+
+	public function handle_affiliation_assignment() {
+		// Verify nonce (common to both)
+		wp_verify_nonce( $_POST['nonce'], 'wc-affiliate' );
+
+		// Sanitize common fields
+		$status            = sanitize_text_field( $_POST['status'] ?? '' );
+		$commission_type   = sanitize_text_field( $_POST['commission_type'] ?? '' );
+		$commission_amount = floatval( $_POST['commission_amount'] ?? 0 );
+
+		if ( isset( $_POST['affiliate'] ) && absint( $_POST['affiliate'] ) > 0 ) {
+			// Existing user logic
+			$user_id = absint( $_POST['affiliate'] );
+			Helper::save_commission_fields( $user_id, $status, $commission_type, $commission_amount );
+
+			// Send success response for existing user
+			wp_send_json_success( 
+				array(
+					'message'                       => __( 'Affiliate Data Saved Successfully!', 'wc-affiliate' ),
+					'status'                        => 1,
+					'user_id'                       => $user_id,
+					'affiliate_status'              => $status,
+					'commission_type'               => $commission_type,
+					'commission_amount'             => $commission_amount,
+					'_wc_affiliate_time_applied'    => time(),
+				) 
+			);
+		} else {
+			// New user logic
+			$first_name        = sanitize_text_field( $_POST['first_name'] ?? '' );
+			$last_name         = sanitize_text_field( $_POST['last_name'] ?? '' );
+			$email             = sanitize_email( $_POST['email'] ?? '' );
+			$password          = sanitize_text_field( $_POST['password'] ?? '' );
+
+			if ( empty( $email ) || empty( $password ) ) {
+				wp_send_json_error( [ 'message' => __( 'Email and password are required.', 'wc-affiliate' ) ] );
+			}
+
+			if ( email_exists( $email ) ) {
+				wp_send_json_error( [ 'message' => __( 'Email already registered.', 'wc-affiliate' ) ] );
+			}
+			
+			// Prepare user data
+			$user_data = array(
+				'user_login'    => $email,
+				'user_pass'     => $password,
+				'user_email'    => $email,
+				'first_name'    => $first_name,
+				'last_name'     => $last_name,
+				'user_nicename' => $first_name,
+				'display_name'  => trim( $first_name . ' ' . $last_name ),
+				'role'          => 'customer',
+			);
+
+			$user_id = wp_insert_user( $user_data );
+
+			if ( is_wp_error( $user_id ) ) {
+				wp_send_json_error( array(
+					'message' => $user_id->get_error_message(),
+				) );
+			}
+
+			Helper::save_commission_fields( $user_id, $status, $commission_type, $commission_amount );
+
+			// Send success response for new user
+			wp_send_json_success( array(
+				'message'                       => __( 'New Affiliate Registered!', 'wc-affiliate' ),
+				'status'                        => 1,
+				'user_id'                       => $user_id,
+				'affiliate_status'              => $status,
+				'commission_type'               => $commission_type,
+				'commission_amount'             => $commission_amount,
+				'_wc_affiliate_time_applied'    => time(),
+			) );
+		}
 	}
 }

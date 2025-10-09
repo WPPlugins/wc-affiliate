@@ -527,6 +527,68 @@ class Helper extends Base {
 	
 		return $referrers;
 	}	
+
+	/**
+	 * Save affiliate commission-related fields for a specific user.
+	 *
+	 * This function saves or updates user meta fields related to affiliate status, 
+	 * commission type, commission amount, and additional affiliate information.
+	 * It supports both direct arguments and POST-based form submissions.
+	 *
+	 * @param int   $user_id User ID whose commission data will be saved.
+	 * @param mixed ...$args Optional. When provided, expects:
+	 *                      [0] => string $status (e.g., 'active', 'pending')
+	 *                      [1] => string $commission_type (e.g., 'percentage', 'fixed')
+	 *                      [2] => float|string $commission_amount
+	 *
+	 * @return void
+	 */
+	public static function save_commission_fields( $user_id, ...$args ) {
+		if( is_array( $args ) ) {
+			if ( ! empty( $args[0] ) ) {
+				update_user_meta( $user_id, '_wc_affiliate_status', sanitize_text_field( $args[0] ) );
+				update_user_meta( $user_id, '_wc_affiliate_time_applied', wp_date( 'U' ) );
+				update_user_meta( $user_id, 'commission_type', sanitize_text_field( $args[1] ) );
+				update_user_meta( $user_id, 'commission_amount', floatval( $args[2] ) );
+			}
+		} else {
+			if ( isset( $_POST['_wc_affiliate_status'] ) ) {
+				if ( $_POST['_wc_affiliate_status'] == 'active' ) {
+					update_user_meta( $user_id, '_wc_affiliate_status', sanitize_text_field( $_POST['_wc_affiliate_status'] ) );
+					update_user_meta( $user_id, '_wc_affiliate_time_applied', time() );
+				} else {
+					update_user_meta( $user_id, '_wc_affiliate_status', sanitize_text_field( $_POST['_wc_affiliate_status'] ) );
+				}
+			}
+
+			if ( isset( $_POST['commission_type'] ) ) {
+				update_user_meta( $user_id, 'commission_type', sanitize_text_field( $_POST['commission_type'] ) );
+			}
+
+			if ( isset( $_POST['commission_amount'] ) ) {
+				update_user_meta( $user_id, 'commission_amount', sanitize_text_field( $_POST['commission_amount'] ) );
+			}
+		}
+		
+		// Save Commission Type
+		if ( isset( $_POST['commission_type'] ) ) {
+			update_user_meta( $user_id, 'commission_type', sanitize_text_field( $_POST['commission_type'] ) );
+		}
+
+		// Save Commission Amount
+		if ( isset( $_POST['commission_amount'] ) ) {
+			update_user_meta( $user_id, 'commission_amount', sanitize_text_field( $_POST['commission_amount'] ) );
+		}
+
+		// Save Extra Affiliate Infos
+		foreach ( $_POST as $key => $value ) {
+			if ( strpos( $key, '_wc_affiliate_' ) === 0 
+				&& ! in_array( $key, [ '_wc_affiliate_status', '_wc_affiliate_time_applied' ], true ) ) {
+				
+				update_user_meta( $user_id, $key, sanitize_text_field( $value ) );
+			}
+		}
+	}
 	
 	/**
 	 * Return affiliate user
@@ -951,7 +1013,7 @@ class Helper extends Base {
 		 */
 		$charts['products'][] = array( 'Product', 'Sold' );
 		foreach ( $queried_referrals as $referral ) {
-			foreach ( unserialize( $referral->products ) as $item_id => $item_name ) {
+			foreach ( maybe_unserialize( $referral->products ) as $item_id => $item_name ) {
 				if ( ! is_bool( $item_id ) ) {
 					if ( ! isset( $charts['products'][ $item_name ] ) ) {
 						$charts['products'][ $item_name ] = 0;
@@ -1229,7 +1291,7 @@ class Helper extends Base {
 	 * @return int
 	 */
 	public static function date_range_diff() {
-		return apply_filters( 'wc-affiliate-date_range_diff', MONTH_IN_SECONDS * 5 );
+		return apply_filters( 'wc-affiliate-date_range_diff', MONTH_IN_SECONDS * 12 * 26 );
 	}
 
 	public static function closest_set( $array, $target ) {
@@ -1481,4 +1543,27 @@ class Helper extends Base {
 			return false;
 		}
 	}
+
+	/**
+	 * get the URL of 'affiliate dashboard page'
+	 */
+	public static function get_url_of_affiliate_dashboard_page() {
+		global $wpdb;
+
+		$page = $wpdb->get_row("
+			SELECT ID
+			FROM {$wpdb->posts}
+			WHERE post_content LIKE '%[wc-affiliate-dashboard]%'
+			AND post_type = 'page'
+			AND post_status = 'publish'
+			LIMIT 1
+		");
+
+		if ( $page ) {
+			$url = get_permalink( $page->ID );
+		}
+
+		return $url;
+	}
+
 }

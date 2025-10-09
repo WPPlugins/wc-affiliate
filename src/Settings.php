@@ -48,7 +48,11 @@ class Settings extends Base {
 
 	public function init_menu() {
 
-		$currency = get_wc_currency_symbol();
+		$currency 				 = get_wc_currency_symbol();
+
+		$affiliate_dashboard_url = Helper::get_url_of_affiliate_dashboard_page();
+
+		$affiliate_dashboard_url = wc_get_url_of_affiliate_dashboard_page();
 
 		$settings = array(
 			'id'         => "{$this->slug}-settings",
@@ -569,9 +573,10 @@ class Settings extends Base {
 											'required' => true,
 											'default'  => sprintf(
 												// Translators: %s is the first name of the user. The second %s is a message about the approval.
-												__( 'Hi %1$s, Your affiliate application was approved. %2$s', 'wc-affiliate' ),
+												__( 'Hi %1$s, Your affiliate application was approved. %2$s <br>Visit your dashboard: %3$s', 'wc-affiliate' ),
 												'%%first_name%%',
-												'%%message%%'
+												'%%message%%',
+												$affiliate_dashboard_url,
 											),
 										),
 										'account_reject_divider' => array(

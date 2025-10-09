@@ -4,18 +4,14 @@ jQuery(function ($) {
 
 	function wf_show_alert(message, className) {
 		$("#wpwrap").addClass("wf-alert-container");
-		$(".wf-alert-container").prepend(
-			'
-									<div id="wf-alert-overlay">
-										<div id="wf-alert-popup" class="' +
-				className +
-				'">
-											<span class="wf-alert-dismiss">&times;</span>
-											<div class="wf-alert-content"></div>
-										</div>
-									</div>
-									'
-		);
+		$(".wf-alert-container").prepend(`
+			<div id="wf-alert-overlay">
+				<div id="wf-alert-popup" class="${className}">
+					<span class="wf-alert-dismiss">&times;</span>
+					<div class="wf-alert-content"></div>
+				</div>
+			</div>
+		`);
 		$(".wf-alert-content", "#wf-alert-popup").text(message);
 		$("#wf-alert-popup").show();
 	}
@@ -301,6 +297,95 @@ jQuery(function ($) {
 		});
 	});
 
+	$(document).on("click", "button#wf-register-user-btn", function (e) {
+		e.preventDefault();
+
+		// detect selected type
+		var type = $("#wf-register-user-type .wf-register-user-type-btn.button-primary").attr("data-type");
+
+		if (type === "existing") {
+			// for existing user
+			var affiliate = $("select[name='affiliate']").val();
+			var status = $("select[name='status']").val();
+			var commissionType = $("select[name='commission_type']").val();
+			var commissionAmount = $("input[name='commission_amount']").val();
+			
+			$.ajax({
+				url: WCAFFILIATE.ajaxurl,
+				type: "POST",
+				dataType: "json",
+				data: {
+					action: "assign_affiliate",
+					nonce: WCAFFILIATE.nonce,
+					affiliate: affiliate,
+					status: status,
+					commission_type: commissionType,
+					commission_amount: commissionAmount,
+				},
+				success: function (resp) {
+					if (resp && resp.success) {
+						wf_show_alert(resp.data.message || 'Saved (existing)', 'success');
+					} else {
+						var msg = (resp && resp.data && resp.data.message) ? resp.data.message : 'Something went wrong.';
+						wf_show_alert(msg, 'error');
+					}
+
+					setTimeout(function() {
+						location.reload();
+					}, 1500);
+				},
+				error: function (xhr, status, error) {
+					console.error("AJAX Error:", status, error, xhr.responseText);
+					wf_show_alert("Request failed: " + (error || status), 'error');
+				}
+			});
+
+		} else if (type === "new") {
+			// for new user
+			var fname = $("#first_name").val();
+			var lname = $("#last_name").val();
+			var email = $("#email").val();
+			var password = $("#password").val();
+			var status = $("select[name='status']").val();
+			var commissionType = $("select[name='commission_type']").val();
+			var commissionAmount = $("input[name='commission_amount']").val();
+
+			$.ajax({
+				url: WCAFFILIATE.ajaxurl,
+				type: "POST",
+				dataType: "json",
+				data: {
+					action: "assign_affiliate",
+					nonce: WCAFFILIATE.nonce,
+					first_name: fname,
+					last_name: lname,
+					email: email,
+					password: password,
+					status: status,
+					commission_type: commissionType,
+					commission_amount: commissionAmount,
+				},
+				success: function (resp) {
+					if (resp && resp.success) {
+						wf_show_alert(resp.data.message || 'New Affiliate Registered', 'success');
+					} else {
+						var msg = (resp && resp.data && resp.data.message) ? resp.data.message : 'Something went wrong.';
+						wf_show_alert(msg, 'error');
+					}
+
+					setTimeout(function() {
+						location.reload();
+					}, 1500);
+				},
+				error: function (xhr, status, error) {
+					console.error("AJAX Error:", status, error, xhr.responseText);
+					wf_show_alert("Request failed: " + (error || status), 'error');
+				}
+			});
+		}
+	});
+
+
 	$(document).on("click", ".wf-review-action", function (e) {
 		e.preventDefault();
 		var action = $(this).data("action");
@@ -394,6 +479,10 @@ jQuery(function ($) {
 			$(pass).attr("type", "password");
 		}
 	});
+
+	// Add data-type attribute
+	$("#wf-register-user-type .wf-register-user-type-btn").eq(0).attr("data-type", "existing");
+	$("#wf-register-user-type .wf-register-user-type-btn").eq(1).attr("data-type", "new");
 
 	$("#wf-register-user-type .wf-register-user-type-btn").click(function (e) {
 		e.preventDefault();

@@ -263,3 +263,27 @@ if ( ! function_exists( 'wca_is_pro' ) ) :
 		}
 	}
 endif;
+
+/**
+ * get the URL of 'affiliate dashboard page'
+ */
+if ( ! function_exists( 'wc_get_url_of_affiliate_dashboard_page' ) ) :
+	function wc_get_url_of_affiliate_dashboard_page() {
+		global $wpdb;
+
+		$page = $wpdb->get_row("
+			SELECT ID
+			FROM {$wpdb->posts}
+			WHERE post_content LIKE '%[wc-affiliate-dashboard]%'
+			AND post_type = 'page'
+			AND post_status = 'publish'
+			LIMIT 1
+		");
+
+		if ( $page ) {
+			$url = get_permalink( $page->ID );
+		}
+
+		return $url;
+	}
+endif;

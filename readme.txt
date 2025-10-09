@@ -3,8 +3,8 @@ Contributors: codexpert, mukto90
 Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
 Tags: affiliate marketing plugin, woocommerce affiliate plugin, Affiliate program, woocommerce commission plugin, Affiliate Management
 Requires at least: 6.0
-Tested up to: 6.8.2
-Stable tag: 2.9.6
+Tested up to: 6.8.3
+Stable tag: 2.10
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -190,6 +190,22 @@ Absolutely not. WC Affiliate- the leading affiliate marketing software offers fr
 18. Affiliate - Profile Settings
 
 == Changelog ==
+
+= v2.10 - 2025-10-09 =
+
+- [fix] Fixed unable-to-assign-affiliate issue during registration
+- [fix] Resolved multiple merge conflicts and code standard/indentation issues
+- [enhancement] Added affiliate confirmation email with Affiliate Dashboard URL
+- [fix] Replaced php time() with wp_date('U') for proper WP date handling
+- [fix] Prevent affiliates from creating external affiliate shortlinks
+- [security] Replaced unserialize() with maybe_unserialize() to mitigate authenticated-subscriber PHP object vulnerability
+- [fix] Fixed affiliate list date-range issue (expanded range starting from year 2000)
+- [improvement] Send full affiliate registration input values and store '_wc_affiliate_time_applied' in options
+- [fix] Save/update affiliate values for existing users correctly
+- [ui] Fixed UI for affiliate registration form and mobile button display; improved datepicker icons/styles
+- [optimize] Removed duplicate/unnecessary code and optimized admin.js and affiliate creation logic
+- [fix] Added missing data-type attribute to buttons
+- [chore] Updated image paths and minor housekeeping
 
 = v2.9.6 - 2025-09-30 =
 

@@ -18,7 +18,7 @@ $format         = get_option( 'date_format' );
 
 foreach ( $referrals as $referral ) {
 	$products  = '';
-	$_products = unserialize( $referral->products );
+	$_products = maybe_unserialize( $referral->products );
 
 	if ( $_products != '' ) {
 		foreach ( $_products as $key => $product_name ) {

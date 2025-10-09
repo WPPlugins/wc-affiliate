@@ -5,7 +5,7 @@
  * Plugin URI: https://codexpert.io/wc-affiliate/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.9.6
+ * Version: 2.10
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  * WC Affiliate is free software: you can redistribute it and/or modify
@@ -75,7 +75,7 @@ final class Plugin {
 		$this->plugin['file']       = WCAFFILIATE;
 		$this->plugin['TextDomain'] = 'wc-affiliate';
 		$this->plugin['Name']       = 'WC Affiliate';
-		$this->plugin['Version']    = '2.9.6';
+		$this->plugin['Version']    = '2.10';
 		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://my.pluggable.io' );
 		$this->plugin['min_php']    = '7.4';
 		$this->plugin['min_wp']     = '5.0';
@@ -226,7 +226,6 @@ final class Plugin {
 		if ( ! Helper::has_pro() ) :
 			$ajax->nopriv( 'wf-register-user', 'apply' );
 		endif; 
-		$ajax->priv( 'wf-register-user', 'apply' );
 		$ajax->priv( 'wf-remove-affiliate', 'remove_affiliate' );
 		$ajax->priv( 'wf-update-user', 'update_user' );
 		$ajax->priv( 'wf-request-payout', 'request_payout' );
@@ -241,6 +240,7 @@ final class Plugin {
 		$ajax->priv( 'wf-export-all', 'export_all_data' );
 		$ajax->priv( 'wca-import-data', 'import_data' );
 		$ajax->all( 'wc_affiliate_dismiss_notice', 'wc_affiliate_dismiss_callback' );
+		$ajax->all( 'assign_affiliate', 'handle_affiliation_assignment' );
 
 		/**
 		 * Email hooks

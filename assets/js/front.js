@@ -19,6 +19,18 @@ jQuery(function($){
 		$('#wf-alert-popup').removeClass();
 	}
 
+	// Function to check if URL belongs to current site
+	function isUrlFromCurrentSite(url) {
+		try {
+			var inputUrl = new URL(url);
+			var siteUrl = new URL(WCAFFILIATE.ajaxurl);
+			return inputUrl.hostname === siteUrl.hostname;
+		} catch (e) {
+			// If URL is malformed, return false
+			return false;
+		}
+	}
+
 	$('.wf-tab-btn').on('click', function(e){
 		e.preventDefault();
 		var tab = $(this).attr('data-tab');
@@ -124,6 +136,17 @@ jQuery(function($){
 	//generate affiliate url and shortlink
 	$('#wf-url-generator-form').submit(function(e) {
 	    e.preventDefault();
+	    
+	    // Get the URL input value
+	    var urlInput = $('input[name="url"]', this).val().trim();
+	    
+	    // Validate if the URL belongs to the current site
+	    if (!isUrlFromCurrentSite(urlInput)) {
+	        loader('hide');
+	        wf_show_alert('Please enter a URL from your own site.', 'danger');
+	        return false;
+	    }
+	    
 	    loader('show');
 	    $('.wf-long-affiliate-url, .wf-short-affiliate-url').slideUp();
 		var $form = $(this);
@@ -151,7 +174,8 @@ jQuery(function($){
 				}
 			},
 			error: function(err) {
-
+				loader('hide');
+				wf_show_alert('An error occurred while processing your request.', 'danger');
 			}
 		})
 	});
