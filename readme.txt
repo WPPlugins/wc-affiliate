@@ -1,10 +1,10 @@
 === WC Affiliate – A Complete WooCommerce Affiliate Plugin ===
 Contributors: codexpert, mukto90
-Donate link: https://codexpert.io/wc-affiliate/?utm_campaign=wporg
-Tags: affiliate marketing plugin, woocommerce affiliate plugin, Affiliate program, woocommerce commission plugin, Affiliate Management
+Donate link: https://wcaffiliate.com/?utm_campaign=wporg
+Tags: woocommerce affiliate, affiliate management, woocommerce commission, affiliate marketing, affiliate program
 Requires at least: 6.0
 Tested up to: 6.8.3
-Stable tag: 2.10
+Stable tag: 2.11
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -35,11 +35,11 @@ WC Affiliate isn’t just another WordPress affiliate marketing plugin. It compi
 - Friendly and dedicated [customer support team](https://help.codexpert.io/?utm_campaign=wporg)on standby 24/7.
 - Automated payout system using PayPal and Stripe for easy payment to the affiliates.
 
-Have any confusion? Feel free to [contact our support](https://help.codexpert.io/tickets/) or [visit our website.](https://codexpert.io/wc-affiliate/)
+Have any confusion? Feel free to [contact our support](https://help.codexpert.io/tickets/) or [visit our website.](https://wcaffiliate.com/)
 
 ### 👉 **WC Affiliate Features - Maximize Your Growth Potential**
 
-[WC Affiliate](https://codexpert.io/wc-affiliate/?utm_campaign=wporg) is a cleanly coded, powerful plugin aimed at easy affiliate management for your WooCommerce store. It has all the necessary features such as affiliate performance tracking, short link generation, email message customization, cross-domain cookie sharing, banner building, multi-level commission setting, excellent graphical presentation, automatic payout to affiliates, etc. Detailed overview in 👇-
+[WC Affiliate](https://wcaffiliate.com/?utm_campaign=wporg) is a cleanly coded, powerful plugin aimed at easy affiliate management for your WooCommerce store. It has all the necessary features such as affiliate performance tracking, short link generation, email message customization, cross-domain cookie sharing, banner building, multi-level commission setting, excellent graphical presentation, automatic payout to affiliates, etc. Detailed overview in 👇-
 
 ### ✔️ Referral Marketing
 
@@ -87,8 +87,8 @@ As a business owner, you need to run sales promotions or discount offers often o
 
 WC Affiliate makes affiliate management easier by giving you control to allow affiliates to generate short links so that they can share a smart, likable link with their audience. Affiliates, in that case, can generate an unlimited number of short links and can use custom strings during affiliate marketing. Here is an example:
 
-- Long link: [https://codexpert.io/wc-affiliate/?ref=123](https://codexpert.io/wc-affiliate/)
-- Shortlink: [https://codexpert.io/go/wca](https://codexpert.io/wc-affiliate/)
+- Long link: [https://wcaffiliate.com/?ref=123](https://wcaffiliate.com/)
+- Shortlink: [https://codexpert.io/go/wca](https://wcaffiliate.com/)
 
 ### ✔️ Cross-Domain Cookie Sharing (PRO)
 
@@ -105,7 +105,7 @@ Admin can set as many levels as they want with different commission amounts/perc
 💰 Grow with us by joining our [affiliate program](https://codexpert.io/affiliates/) and earn up to 25% commission on your sales. 💸
 
 #### **Get In Touch!**
-🌐 Website: **https://codexpert.io/wc-affiliate/**
+🌐 Website: **https://wcaffiliate.com/**
 📩 Contact Us: **https://codexpert.io/contact**
 
 **Grow your business using our other** [**fantastic plugins**](https://codexpert.io/products/) 🔔🔔
@@ -190,6 +190,10 @@ Absolutely not. WC Affiliate- the leading affiliate marketing software offers fr
 18. Affiliate - Profile Settings
 
 == Changelog ==
+
+= v2.11 - 2025-10-13 =
+- [imp] Version compatibility tested
+- [fix] fix undefined variable issue
 
 = v2.10 - 2025-10-09 =
 

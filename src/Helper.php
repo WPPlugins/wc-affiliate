@@ -1559,6 +1559,7 @@ class Helper extends Base {
 			LIMIT 1
 		");
 
+		$url = '';
 		if ( $page ) {
 			$url = get_permalink( $page->ID );
 		}

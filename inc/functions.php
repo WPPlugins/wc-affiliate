@@ -280,6 +280,7 @@ if ( ! function_exists( 'wc_get_url_of_affiliate_dashboard_page' ) ) :
 			LIMIT 1
 		");
 
+		$url = '';
 		if ( $page ) {
 			$url = get_permalink( $page->ID );
 		}
