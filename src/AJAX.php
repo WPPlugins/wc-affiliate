@@ -117,10 +117,10 @@ class AJAX extends Base {
 
 		if ( ! is_user_logged_in() ) {
 			if ( email_exists( $email ) ) {
-				$response['email'] = __( 'Email already exists!', 'wc-affiliate' );
+				$response['email'] = __( 'Email already exists! Please log in first to apply for an affiliation.', 'wc-affiliate' );
 				wp_send_json( $response );
 			} elseif ( username_exists( $user_name ) ) {
-				$response['user_name'] = __( 'User Name already exists!', 'wc-affiliate' );
+				$response['user_name'] = __( 'User Name already exists! Please log in first to apply for an affiliation.', 'wc-affiliate' );
 				wp_send_json( $response );
 			} else {
 
@@ -375,6 +375,10 @@ class AJAX extends Base {
 
 		if ( $review_action == 'approve' ) {
 			update_user_meta( $user_id, '_wc_affiliate_status', 'active' );
+
+			$user 				 = new \WP_User( $user_id );
+			$user->remove_role( 'subscriber' );
+			$user->add_role( 'affiliate' );
 
 			$response['message'] = __( 'User Approved', 'wc-affiliate' );
 			$response['status']  = 1;
