@@ -1616,98 +1616,20 @@ select.input-hero {
 	padding-right: 50px;
 }
 
-.wc-affiliate-spring-deals-notice-content {
-	background: linear-gradient(90deg, #FFF4DB 0%, #FFF0E6 49%, #FFF4DB 100%);
-	padding: 3px;
-	border: none;
-	display: flex;
-	align-items: center;
-	justify-content: space-around;
-}
+
 
 /* .wp-core-ui .notice.is-dismissible {
 	padding: unset !important;
 	border: none !important;
 } */
 
-.wc-affiliate-spring-deals-notice-content .notice-title {
-	font-family: Inter;
-	font-weight: 700;
-	font-size: 20px;
-	line-height: 30px;
-	letter-spacing: 0%;
-	text-align: center;
-	color: #411900;
-}
 
-.wc-affiliate-spring-deals-notice-content .notice-cta-button {
-	font-size: 16px;
-    font-weight: 600;
-    line-height: 100%;
-    color: #000000;
-    background-color: #FF873A;
-    padding: 10px 22px;
-    border-radius: 100px;
-    cursor: pointer;
-    box-shadow: 0px 5px 0px 0px #C7682B;
-	text-decoration: none;
-	margin-bottom: 5px;
-	margin-right: 240px;
-	font-family: 'Inter';
-}
 
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper {
-    display: none;
-    gap: 70px;
-}
 
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper .tp-timer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
 
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper .tp-count {
-	width: 48px;
-    height: 42px;
-	background-color: #fff;
-	border-radius: 5px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	position: relative;
-}
 
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper .tp-count::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	padding: 1px;
-	border-radius: 5px;
-	background: linear-gradient(180deg, #FFCEAE 0%, rgba(255, 255, 255, 0) 100%);
-	-webkit-mask:
-		linear-gradient(#fff 0 0) content-box, 
-		linear-gradient(#fff 0 0);
-	-webkit-mask-composite: xor;
-	mask-composite: exclude;
-	pointer-events: none;
-}
 
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper .tp-count span {
-	font-size: 18px;
-    font-weight: 700;
-    line-height: 21px;
-    color: #411900;
-}
 
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper .tp-count label {
-	font-size: 10px;
-    font-weight: 400;
-    line-height: 12px;
-    color: #411900;
-}
 
 .notice[data-notice-id="wc-affiliate-spring-deals-campaign"] {
     padding: 0;
@@ -3619,98 +3541,10 @@ select.input-hero {
 	padding-right: 50px;
 }
 
-.wc-affiliate-spring-deals-notice-content {
-	background: linear-gradient(90deg, #FFF4DB 0%, #FFF0E6 49%, #FFF4DB 100%);
-	padding: 3px;
-	border: none;
-	display: flex;
-	align-items: center;
-	justify-content: space-around;
-}
-
 /* .wp-core-ui .notice.is-dismissible {
 	padding: unset !important;
 	border: none !important;
 } */
-
-.wc-affiliate-spring-deals-notice-content .notice-title {
-	font-family: Inter;
-	font-weight: 700;
-	font-size: 20px;
-	line-height: 30px;
-	letter-spacing: 0%;
-	text-align: center;
-	color: #411900;
-}
-
-.wc-affiliate-spring-deals-notice-content .notice-cta-button {
-	font-size: 16px;
-    font-weight: 600;
-    line-height: 100%;
-    color: #000000;
-    background-color: #FF873A;
-    padding: 10px 22px;
-    border-radius: 100px;
-    cursor: pointer;
-    box-shadow: 0px 5px 0px 0px #C7682B;
-	text-decoration: none;
-	margin-bottom: 5px;
-	margin-right: 240px;
-	font-family: 'Inter';
-}
-
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper {
-    display: none;
-    gap: 70px;
-}
-
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper .tp-timer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper .tp-count {
-	width: 48px;
-    height: 42px;
-	background-color: #fff;
-	border-radius: 5px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	position: relative;
-}
-
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper .tp-count::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	padding: 1px;
-	border-radius: 5px;
-	background: linear-gradient(180deg, #FFCEAE 0%, rgba(255, 255, 255, 0) 100%);
-	-webkit-mask:
-		linear-gradient(#fff 0 0) content-box, 
-		linear-gradient(#fff 0 0);
-	-webkit-mask-composite: xor;
-	mask-composite: exclude;
-	pointer-events: none;
-}
-
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper .tp-count span {
-	font-size: 18px;
-    font-weight: 700;
-    line-height: 21px;
-    color: #411900;
-}
-
-.wc-affiliate-spring-deals-notice-content .tp-timer-wrapper .tp-count label {
-	font-size: 10px;
-    font-weight: 400;
-    line-height: 12px;
-    color: #411900;
-}
 
 .notice[data-notice-id="wc-affiliate-spring-deals-campaign"] {
     padding: 0;
@@ -4044,4 +3878,44 @@ select.input-hero {
 @media (max-width:480px) {
     .wc-affiliate-pro-card { padding: 18px; border-radius: 10px; }
     .wc-affiliate-pro-btn { width: 100%; margin-right: 0; margin-bottom: 8px; }
+}
+
+
+/* BFCM deals notice */
+[data-notice-id="wc-affiliate-bfcm-deals-campaign-7-dec"] {
+  border-left-color: #438ffe;
+}
+
+.wc-affiliate-bfcm-deals-notice {
+	display: flex;
+	gap: 30px;
+	padding: 10px;
+}
+
+.wc-affiliate-bfcm-deals-notice .bfcm-content .title {
+	color: #3c434a;
+	font-size: 20px;
+	font-weight: 600;
+	margin: 0;
+}
+
+.wc-affiliate-bfcm-deals-notice .bfcm-content .description {
+	color: #3c434a;
+	font-size: 14px;
+	margin: 0;
+}
+
+.wc-affiliate-bfcm-deals-notice .bfcm-content a {
+	display: inline-block;
+	color: #2271b1;
+	font-size: 14px;
+	padding: 8px 16px;
+	text-decoration: none;
+	border: 1px solid #2271b1;
+	border-radius: 4px;	
+	margin-top: 12px;
+}
+
+.wc-affiliate-bfcm-deals-notice .bfcm-content a:hover {
+	text-decoration: underline;
 }

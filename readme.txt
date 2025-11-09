@@ -4,7 +4,7 @@ Donate link: https://wcaffiliate.com/?utm_campaign=wporg
 Tags: woocommerce affiliate, affiliate management, woocommerce commission, affiliate marketing, affiliate program
 Requires at least: 6.0
 Tested up to: 6.8.3
-Stable tag: 2.12
+Stable tag: 2.13
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -19,13 +19,13 @@ You’ve come to the right place and are probably looking at the best solution a
 
 ### 💡 **WooCommerce Affiliate Plugin**
 
-Launching an affiliate program alongside your traditional marketing efforts is likely to give you extraordinary sales growth if done properly. Using WC Affiliate, you can launch a WordPress affiliate program on your WooCommerce-based store within minutes without hiring a developer or marketer! 
+Launching an affiliate program alongside your traditional marketing efforts is likely to give you extraordinary sales growth if done properly. Using WC Affiliate, you can launch a WordPress affiliate program on your WooCommerce-based store within minutes without hiring a developer or marketer!
 
 So onboard an infinite number of affiliates, let them do marketing for you, and enjoy boosted sales with WC Affiliate.
 
 ### 🤗 **Why Use WC Affiliate?**
 
-WC Affiliate isn’t just another WordPress affiliate marketing plugin. It compiles everything you need to run a profitable WooCommerce affiliate marketing programme. 
+WC Affiliate isn’t just another WordPress affiliate marketing plugin. It compiles everything you need to run a profitable WooCommerce affiliate marketing programme.
 
 - Exclusively built for running full-featured WooCommerce affiliate programs.
 - Powerful, accurate, and bug-free WooCommerce affiliate management solution.
@@ -43,7 +43,7 @@ Have any confusion? Feel free to [contact our support](https://help.codexpert.io
 
 ### ✔️ Referral Marketing
 
-WC Affiliate accurately tracks affiliate referrals on your WooCommerce store. You can set any length of cookie/ banner/ coupons validity duration using this affiliate management plugin. A longer cookie expiry length is likely to inspire affiliates to sign up for your affiliate marketing program. 
+WC Affiliate accurately tracks affiliate referrals on your WooCommerce store. You can set any length of cookie/ banner/ coupons validity duration using this affiliate management plugin. A longer cookie expiry length is likely to inspire affiliates to sign up for your affiliate marketing program.
 
 This referral marketing software lets you choose if a new referral should replace the old one. It also helps turn visits into sales more often and grows your store's traffic and profits.
 
@@ -53,7 +53,7 @@ You can onboard as many affiliates as you want using this WooCommerce affiliate 
 
 ### ✔️ Excellent Reporting
 
-Real-time reporting of referred visits will inform you what’s happening with the affiliate marketing programme, including top affiliates. The report includes detailed information on visits, referrals, affiliates, transactions, and much more. 
+Real-time reporting of referred visits will inform you what’s happening with the affiliate marketing programme, including top affiliates. The report includes detailed information on visits, referrals, affiliates, transactions, and much more.
 
 WC Affiliate reporting uses clear graphs, charts, and tables, making it easy to understand and compare data at a glance. From the summary view, both the Admin and the affiliates can view visits, referrals, conversions, earnings, and top-performing affiliates and web links in a colorful histogram, pie charts, linear graphs, and tables.
 
@@ -61,7 +61,7 @@ WC Affiliate reporting uses clear graphs, charts, and tables, making it easy to 
 
 Not all the affiliates are willing to accept the same type of affiliate commission set by you. That's why you may need to set different types (e.g., fixed or percentage) of commission as per the business strategy. WC Affiliate offers settings for both of these types for maximum convenience.
 
-On top of these, it also allows you to set different amounts of commissions for different affiliates.  This way, you can structure your whole WC affiliate programme to meet your specific needs. 
+On top of these, it also allows you to set different amounts of commissions for different affiliates.  This way, you can structure your whole WC affiliate programme to meet your specific needs.
 
 ### ✔️ Personalized Email Messages
 
@@ -92,7 +92,7 @@ WC Affiliate makes affiliate management easier by giving you control to allow af
 
 ### ✔️ Cross-Domain Cookie Sharing (PRO)
 
-WC Affiliate enables the affiliates to share the affiliate URL of one site and track it on another, allowing them to use one nice URL instead of many long URLs. It helps the admins better manage affiliates by connecting multiple sites and bringing them all into a single affiliate solution. 
+WC Affiliate enables the affiliates to share the affiliate URL of one site and track it on another, allowing them to use one nice URL instead of many long URLs. It helps the admins better manage affiliates by connecting multiple sites and bringing them all into a single affiliate solution.
 
 ### ✔️ Multilevel Affiliates (PRO)
 
@@ -165,7 +165,7 @@ Yes, WC Affiliate has the option to customize all the emails to keep your users 
 
 = Is WC Affiliate Costly? =
 
-Absolutely not. WC Affiliate- the leading affiliate marketing software offers free affiliate program management through its free version. Some advanced features require availing the pro version. 
+Absolutely not. WC Affiliate- the leading affiliate marketing software offers free affiliate program management through its free version. Some advanced features require availing the pro version.
 
 
 == Screenshots ==
@@ -190,6 +190,10 @@ Absolutely not. WC Affiliate- the leading affiliate marketing software offers fr
 18. Affiliate - Profile Settings
 
 == Changelog ==
+
+= v2.13 - 2025-11-09 =
+
+- [added] Added a new notice for the upcoming BFCM campaign.
 
 = v2.12 - 2025-10-13 =
 
@@ -281,14 +285,14 @@ Absolutely not. WC Affiliate- the leading affiliate marketing software offers fr
 
 - [fix] Compatibility issue with PHP 8.2 fixed
 
-= v2.6 - 2025-03-16 
+= v2.6 - 2025-03-16
 * [security] Security Vulnerability fixed
 
 = v2.5.3 - 2025-02-11 =
-* [remove] Removed Placeholder %%site_url%% 
-* [fix] Stripped Tags from Email Subject 
-* [fix] Allowed HTML in Email Body 
-* [add] Added Placeholder %%site_title%% 
+* [remove] Removed Placeholder %%site_url%%
+* [fix] Stripped Tags from Email Subject
+* [fix] Allowed HTML in Email Body
+* [add] Added Placeholder %%site_title%%
 
 = v2.5.2 - 2025-01-26 =
 * [fix] Upgraded `pluggable/marketing` and `pluggable/plugin` packages version to dev-master
@@ -334,14 +338,14 @@ Absolutely not. WC Affiliate- the leading affiliate marketing software offers fr
 
 = v2.3.1 — 2024-09-12 =
 * [add] added comments for translators
-* [imp] tested WordPress v6.6.2 compatibility 
+* [imp] tested WordPress v6.6.2 compatibility
 
 = v2.3 — 2024-09-09 =
 * [fix] fixed critical error
 * [add] added escaping functions
 * [imp] corrected data type formats
 * [add] added comments for translators
-* [imp] tested WordPress v6.6.1 compatibility 
+* [imp] tested WordPress v6.6.1 compatibility
 
 = v2.2.3.3 — 2023-09-13 =
 * [imp] Notice removed

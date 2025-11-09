@@ -291,7 +291,7 @@ class Admin extends Base {
 			'value'    => true,
 			'selected' => true,
 		);
-		
+
 		$tags['table'] = array(
 			'value'    => true,
 			'selected' => true,
@@ -388,56 +388,54 @@ class Admin extends Base {
 		}
 	}
 
-	public function wc_affiliate_sale_notice() {
-		if ( ! defined( 'WCAFFILIATE_PRO' ) ) {
-			$notice_id	= 'wc-affiliate-spring-deals-campaign-5-30';
-			$url        = 'https://codexpert.io/wc-affiliate/pricing/?utm_source=in+plugin&utm_medium=notice&utm_campaign=spring+2025';
-			$logo_url = WOOLEMENTOR_ASSETS . '/img/banner-section/logo.png';
-			$discount_img_url = WOOLEMENTOR_ASSETS . '/img/banner-section/discount.png';
 
-			if( get_option( 'wc-affiliate-spring-deals-campaign-5-30_dismissed' ) !== false ) {
+	public function wc_affiliate_sale_notice() {
+		$is_bfcm_campaign_active = apply_filters( 'is_bfcm_campaign_active', false );
+
+		if ( $is_bfcm_campaign_active ) {
+			return;
+		}
+
+		if ( ! defined( 'WCAFFILIATE_PRO' ) ) {
+			$notice_id			= 'wc-affiliate-bfcm-deals-campaign-7-dec';
+			$discount_img 		= WOOLEMENTOR_ASSETS . '/img/banner-section/discount.gif';	
+			$url				= 'https://wcaffiliate.com/pricing/?utm_source=wpdashboard&utm_medium=banner&utm_campaign=bfcm';
+
+			$dismissed_time 	= get_option( 'wc-affiliate-bfcm-deals-campaign-7-dec_dismissed' );
+			$current_time 		= date_i18n( 'U' );
+			$seven_days    		= 7 * DAY_IN_SECONDS;
+
+			if( $dismissed_time !== false && $current_time <= ( $dismissed_time + $seven_days ) ) {
 				return;
 			}
 
 			$sale_notice = new Notice( $notice_id );
-			$expiry_timestamp = strtotime( '2025-05-30 23:59:59' );
+			$start_timestamp  = strtotime( '2025-11-9 23:59:59' );
+			$expiry_timestamp = strtotime( '2025-12-7 23:59:59' );
+			$sale_notice->set_start_time( $start_timestamp );
 			$sale_notice->set_expiry( $expiry_timestamp );
 
 			$message = '
-					<div class="wc-affiliate-spring-deals-notice-content">
-						<img src="' . esc_url( $logo_url ) . '" alt="Thumbpress" class="wc-affiliate-notice-image" >
-						<p class="notice-title">Spring into Mega Savings with WC Affiliate Pro</p>
-						<img src="' . esc_url( $discount_img_url ) . '" alt="Spring Deals" class="wc-affiliate-notice-image" >
-						<div class="tp-timer-wrapper">
-							<div class="tp-timer">
-								<div class="tp-count">
-									<span id="days"></span>
-									<label>DAYS</label>
-								</div>
-			
-								<div class="tp-count">
-									<span id="hours"></span>
-									<label>HRS</label>
-								</div>
-								<div class="tp-count">
-									<span id="minutes"></span>
-									<label>MINS</label>
-								</div>
-								<div class="tp-count">
-									<span id="seconds"></span>
-									<label>SEC</label>
-								</div>
-							</div>
-						</div>
+				<div class="wc-affiliate-bfcm-deals-notice">
+					<div class="discount-image">
+						<img src="' . esc_url( $discount_img ) . '" alt="WC-Affiliate" class="wc-affiliate-notice-image" >
+					</div>
+
+					<div class="bfcm-content">
+						<p class="title">' . __( 'WC Affiliate BFCM Sale is Live!', 'wc-affiliate' ) . '</p>
+						<p class="description">' . __( 'Enjoy up to 70% off WC Affiliate Pro and grow your revenue by running your own high-converting affiliate program!', 'wc-affiliate' ) . '</p>
 						<a href="' . esc_url( $url ) . '" class="notice-cta-button" data-id="' . esc_attr( $notice_id ) . '" target="_blank">
-						' . __( 'Save Now!', 'wc-affiliate' ) . '
+						' . __( 'Save 70% Now', 'wc-affiliate' ) . '
 						</a>
 					</div>
-				';
+				</div>
+			';
 
 			$sale_notice->set_message( $message );
-			$sale_notice->set_screens( array( 'dashboard', 'toplevel_page_wc-affiliate', 'wc-affiliate_page_affiliates', 'wc-affiliate_page_visits', 'wc-affiliate_page_referrals', 'wc-affiliate_page_payables', 'wc-affiliate_page_transactions', 'wc-affiliate_page_banners', 'wc-affiliate_page_wc-affiliate-settings' ) );
+			$sale_notice->set_screens( array( 'dashboard', 'toplevel_page_wc-affiliate' ) );
 			$sale_notice->render();
+
+			add_filter( 'is_bfcm_campaign_active', '__return_true');
 		}
 	}
 
@@ -886,7 +884,7 @@ class Admin extends Base {
 							echo wp_kses_post( '<option value="' . esc_attr( $user_id ) . '" ' . selected( $user_id, $affiliate, false ) . '>' . esc_attr( $name ) . '</option>' );
 						}
 						?>
-					</select>				
+					</select>
 					<?php
 				endif; // $config['id'] != 'affiliate' ):
 				if ( count( $statuses ) > 0 ) :
@@ -906,19 +904,19 @@ class Admin extends Base {
 			?>
 			<input class="datepicker" type="text" name="from" value="<?php echo esc_attr( $from ); ?>">
 			<input class="datepicker" type="text" name="to" value="<?php echo esc_attr( $to ); ?>">
-			<?php if ( $config['id'] == 'transaction' ) : ?>		
+			<?php if ( $config['id'] == 'transaction' ) : ?>
 				<input type="text" name="txn" value="<?php echo esc_attr( $txn_id ); ?>" placeholder="<?php esc_attr_e( 'Transaction ID', 'wc-affiliate' ); ?>">
 			<?php endif; ?>
-			<?php if ( $config['id'] == 'referral' ) : ?>	
+			<?php if ( $config['id'] == 'referral' ) : ?>
 				<input class="" type="text" name="product" value="<?php echo esc_attr( $product ); ?>" placeholder="<?php esc_attr_e( 'Product', 'wc-affiliate' ); ?>">
 			<?php endif; ?>
 			<input class="" type="number" name="per_page" value="<?php echo esc_attr( $per_page ); ?>" placeholder="<?php esc_attr_e( 'Per Page', 'wc-affiliate' ); ?>">
 			<input type="submit" value="<?php esc_attr_e( 'Filter', 'wc-affiliate' ); ?>" class="button button-submit wf-button">
-			<?php 
+			<?php
 			$active_plugins = get_option( 'active_plugins' );
 			if ( ! in_array( 'wc-affiliate-pro/wc-affiliate-pro.php', $active_plugins ) ) {
 			?>
-			<a class="pro-btn" target="_blank" href="<?php echo esc_url( 'https://codexpert.io/wc-affiliate/pricing/?utm_source=wp+repository&utm_medium=setup+wizard&utm_campaign=upgrade+to+pro' ); ?>"><?php esc_html_e( 'Enjoy Pro Features', 'wc-affiliate' ); ?></a>
+			<a class="pro-btn" target="_blank" href="<?php echo esc_url( 'https://wcaffiliate.com/pricing/?utm_source=inplugin&utm_medium=button&utm_campaign=bfcm' ); ?>"><?php esc_html_e( 'Enjoy Pro Features', 'wc-affiliate' ); ?></a>
 			<?php } ?>
 		</div>
 		<?php
@@ -926,7 +924,7 @@ class Admin extends Base {
 
 	public function custom_button( $section ) {
 		if ( Helper::has_pro() ) {
-			return; 
+			return;
 		}
 	}
 

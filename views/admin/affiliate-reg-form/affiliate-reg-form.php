@@ -15,7 +15,7 @@ use Codexpert\WC_Affiliate\Helper;
         <p><?php esc_html_e( 'Unlock form builder features and more.', 'wc-affiliate' ); ?></p>
         <div class="wsp-footer">
             <a target="_blank" class="wsp-button button button-primary" href="<?php echo esc_url( 'https://codexpert.io/wc-affiliate/' ); ?>"><?php esc_html_e( 'Learn More', 'wc-affiliate' ); ?></a>
-            <a target="_blank" href="<?php echo esc_url( 'https://codexpert.io/wc-affiliate/pricing/' ); ?>" class="wsp-button button button-primary wf-feature-unlock-btn">
+            <a target="_blank" href="<?php echo esc_url( 'https://wcaffiliate.com/pricing/?utm_source=inplugin&utm_medium=button&utm_campaign=bfcm' ); ?>" class="wsp-button button button-primary wf-feature-unlock-btn">
                 <span class="dashicons dashicons-lock"></span> <?php esc_html_e( 'Unlock This Feature', 'wc-affiliate' ); ?>
             </a>
         </div>

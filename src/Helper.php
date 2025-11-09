@@ -209,7 +209,7 @@ class Helper extends Base {
 	 */
 	public static function pro_notice( $preview = '', $text = '', $show_note = true ) {
 		// Translators: %s is the URL to the WC Affiliate Pro upgrade page.
-		$text = $text != '' ? esc_html( $text ) : sprintf( __( 'This is a premium feature. Upgrade to <a href="%s" target="_blank">WC Affiliate Pro</a> to unlock this feature.', 'wc-affiliate' ), 'https://codexpert.io/wc-affiliate/?utm_campaign=upgrade-link' );
+		$text = $text != '' ? esc_html( $text ) : sprintf( __( 'This is a premium feature. Upgrade to <a href="%s" target="_blank">WC Affiliate Pro</a> to unlock this feature.', 'wc-affiliate' ), 'https://wcaffiliate.com/pricing/?utm_source=inplugin&utm_medium=button&utm_campaign=bfcm' );
 
 		$title = __( 'Admin Notice', 'wc-affiliate' );
 
@@ -246,7 +246,7 @@ class Helper extends Base {
 					</div>
 					<div class='wsp-footer'>
 						<a target='_blank' class='wsp-button button button-primary' href='" . esc_url( $redirect_url ) . "'>" . __( 'Learn More', 'wc-affiliate' ) . "</a>
-						<a target='_blank' href='" . esc_url( 'https://codexpert.io/wc-affiliate/pricing/' ) . "' class='wsp-button button button-primary wf-feature-unlock-btn'>
+						<a target='_blank' href='" . esc_url( 'https://wcaffiliate.com/pricing/?utm_source=inplugin&utm_medium=button&utm_campaign=bfcm' ) . "' class='wsp-button button button-primary wf-feature-unlock-btn'>
 							<span class='dashicons dashicons-lock'></span> " . esc_html__( 'Unlock This Feature', 'wc-affiliate' ) . "
 						</a>
 					</div>

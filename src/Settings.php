@@ -831,7 +831,7 @@ class Settings extends Base {
 			$pro_settings = array(
 				'id'       => "{$this->slug}-pro",
 				'parent'   => $this->slug,
-				'label'    => __( '<span style="font-weight: bold;">Sale - Flat 50% OFF</span>', 'wc-affiliate' ),
+				'label'    => __( '<span style="font-weight: bold;">BFCM - Save up to 70%</span>', 'wc-affiliate' ),
 				'title'    => __( 'Sale - Flat 50% OFF', 'wc-affiliate' ),
 				'icon'     => 'dashicons-chart-line',
 				'header'   => __( 'Sale - Flat 50% OFF', 'wc-affiliate' ),
@@ -852,7 +852,7 @@ class Settings extends Base {
 	public function redirect_get_pro() {
 		global $pagenow;
 		if ( $pagenow == 'admin.php' && isset( $_GET['page'] ) && $_GET['page'] == 'wc-affiliate-pro' ) {
-			exit( esc_url( wp_redirect( 'https://codexpert.io/wc-affiliate/pricing/?utm_source=in+plugin&utm_medium=menu+bar&utm_campaign=8dec24' ) ) );
+			exit( esc_url( wp_redirect( 'https://wcaffiliate.com/pricing/?utm_source=inplugin&utm_medium=button&utm_campaign=bfcm' ) ) );
 		}
 	}
 }

@@ -5,7 +5,7 @@
  * Plugin URI: https://wcaffiliate.com/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.12
+ * Version: 2.13
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  * WC Affiliate is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@
  * WC Affiliate is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details. 
+ * GNU General Public License for more details.
  */
 
 namespace Codexpert\WC_Affiliate;
@@ -80,19 +80,19 @@ final class Plugin {
 		$this->plugin['min_php']    = '7.4';
 		$this->plugin['min_wp']     = '5.0';
 		$this->plugin['doc_id']     = 11009;
-	
+
 		$platform = wc_get_platform();
-	
+
 		if ( $platform === 'easycommerce' ) {
 			$this->plugin['depends'] = array( 'easycommerce/easycommerce.php' => 'Easycommerce' );
 		} else {
 			$this->plugin['depends'] = array( 'woocommerce/woocommerce.php' => 'WooCommerce' );
 		}
-	
+
 		$this->plugin['hash_deactivator'] = '2b22ec78-14a5-4920-9a23-eba610850fe6';
 		$this->plugin['hash_survey']      = '6baa92ba-2e82-47af-a5de-36681446267b';
 		$this->plugin['hash_wizard']      = '5ae65e96-4523-4c70-9781-67fc7de918ba';
-	}	
+	}
 
 	/**
 	 * Hooks
@@ -225,7 +225,7 @@ final class Plugin {
 		$ajax = new AJAX( $this->plugin );
 		if ( ! Helper::has_pro() ) :
 			$ajax->all( 'wf-register-user', 'apply' );
-		endif; 
+		endif;
 		$ajax->priv( 'wf-remove-affiliate', 'remove_affiliate' );
 		$ajax->priv( 'wf-update-user', 'update_user' );
 		$ajax->priv( 'wf-request-payout', 'request_payout' );
