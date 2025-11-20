@@ -5,7 +5,7 @@
 	</div>
 	<div>
 		<div id="wf-login-form" class="wf-tab-content active">
-			<?php woocommerce_login_form(); ?>
+			<?php wc_affiliate_login_form(); ?>
 		</div>
 	</div>
 

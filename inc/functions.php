@@ -288,3 +288,29 @@ if ( ! function_exists( 'wc_get_url_of_affiliate_dashboard_page' ) ) :
 		return $url;
 	}
 endif;
+
+if ( ! function_exists( 'wc_get_platform' ) ) :
+	function wc_get_platform() {
+		$wc_affiliate_basic = get_option( 'wc_affiliate_basic', array() );
+		$platform 			= $wc_affiliate_basic['platform'];
+
+		return $platform;
+	}
+endif;
+
+/**
+ * Display login form based on platform
+ *
+ * @since 1.0
+ */
+if ( ! function_exists( 'wc_affiliate_login_form' ) ) :
+	function wc_affiliate_login_form() {
+		$platform = wc_get_platform();
+
+		if ( $platform === 'woocommerce' && function_exists( 'woocommerce_login_form' ) ) {
+			woocommerce_login_form();
+		} else {
+			wp_login_form();
+		}
+	}
+endif;

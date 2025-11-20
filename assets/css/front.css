@@ -34,6 +34,7 @@
 	border: 1px solid #2c00d5;
 	margin-bottom: -1px;
 	border-right: none;
+	padding: .5rem 1rem;
 }
 .wf-login-tabs .wf-tab-btn:first-child{
 	border-top-left-radius: 4px;
