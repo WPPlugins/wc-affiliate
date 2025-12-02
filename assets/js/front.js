@@ -140,12 +140,16 @@ jQuery(function($){
 	    // Get the URL input value
 	    var urlInput = $('input[name="url"]', this).val().trim();
 	    
-	    // Validate if the URL belongs to the current site
-	    if (!isUrlFromCurrentSite(urlInput)) {
-	        loader('hide');
-	        wf_show_alert('Please enter a URL from your own site.', 'danger');
-	        return false;
-	    }
+		// Get external url generation settings value. (on || off)
+		const allowExternalUrlGeneration= WCAFFILIATE.allow_external_url_generation;
+		if (allowExternalUrlGeneration != 'on') { 
+			// Validate if the URL belongs to the current site
+			if (!isUrlFromCurrentSite(urlInput)) {
+				loader('hide');
+				wf_show_alert('Please enter a URL from your own site.', 'danger');
+				return false;
+			}
+		}
 	    
 	    loader('show');
 	    $('.wf-long-affiliate-url, .wf-short-affiliate-url').slideUp();

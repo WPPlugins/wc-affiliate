@@ -371,6 +371,12 @@ class Settings extends Base {
 							'type'  => 'checkbox',
 							'desc'  => __( 'Should we show reCAPTCHA in ragistration form?', 'wc-affiliate' ),
 						),
+						'allow_external_url_generation'  => array(
+							'id'    => 'allow_external_url_generation',
+							'label' => __( 'Allow External URl Generation', 'wc-affiliate' ),
+							'type'  => 'checkbox',
+							'desc'  => __( 'Allow external URL generation for visitor tracking.', 'wc-affiliate' ),
+						),
 						'wc_affiliate_sitekey_recaptcha' => array(
 							'id'        => 'wc_affiliate_sitekey_recaptcha',
 							'label'     => __( 'Site Key', 'wc-affiliate' ),

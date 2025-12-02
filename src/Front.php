@@ -74,15 +74,17 @@ class Front extends Base {
 		wp_enqueue_script( $this->slug, plugins_url( "/assets/js/front{$min}.js", WCAFFILIATE ), array( 'jquery' ), $this->version, true );
 
 		$localized = array(
-			'nonce'             => wp_create_nonce( $this->slug ),
-			'ajaxurl'           => admin_url( 'admin-ajax.php' ),
-			'charts'            => apply_filters( "{$this->slug}-front_charts", array() ),
-			'token'             => Helper::get_token(),
-			'ref_key'           => wc_affiliate_get_ref_key(),
-			'_nonce'            => wp_create_nonce( $this->slug ),
-			'has_pro'           => Helper::has_pro(),
-			'enable_recaptcha'  => Helper::get_option( 'wc_affiliate_advanced', 'wc_affiliate_enable_recaptcha' ),
-			'recaptcha_message' => __( 'Please verify you are humann!', 'wc-affiliate' ),
+			'nonce'             			=> wp_create_nonce( $this->slug ),
+			'ajaxurl'           			=> admin_url( 'admin-ajax.php' ),
+			'charts'            			=> apply_filters( "{$this->slug}-front_charts", array() ),
+			'token'             			=> Helper::get_token(),
+			'ref_key'           			=> wc_affiliate_get_ref_key(),
+			'_nonce'            			=> wp_create_nonce( $this->slug ),
+			'has_pro'           			=> Helper::has_pro(),
+			'enable_recaptcha'  			=> Helper::get_option( 'wc_affiliate_advanced', 'wc_affiliate_enable_recaptcha' ),
+			'recaptcha_message' 			=> __( 'Please verify you are humann!', 'wc-affiliate' ),
+			'allow_external_url_generation' => Helper::get_option( 'wc_affiliate_advanced', 'allow_external_url_generation', 'no' ),
+
 		);
 		wp_localize_script( $this->slug, 'WCAFFILIATE', apply_filters( "{$this->slug}-localized", $localized ) );
 	}
