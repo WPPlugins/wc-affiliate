@@ -6,15 +6,18 @@ if ( ! $user ) {
 	return;
 }
 
-	$first_name       = $user->first_name;
-	$last_name        = $user->last_name;
-	$email            = $user->user_email;
-	$status           = get_user_meta( $user_id, '_wc_affiliate_status', true );
-	$website          = get_user_meta( $user_id, '_wc_affiliate_website_url', true );
-	$promotion_method = get_user_meta( $user_id, '_wc_affiliate_promotion_method', true );
-	$time_applied     = get_user_meta( $user_id, '_wc_affiliate_time_applied', true );
-	$format           = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
-	$applied_time     = date( $format, $time_applied );
+	$first_name       		= $user->first_name;
+	$last_name        		= $user->last_name;
+	$email            		= $user->user_email;
+	$status           		= get_user_meta( $user_id, '_wc_affiliate_status', true );
+	$website          		= get_user_meta( $user_id, '_wc_affiliate_website_url', true );
+	$promotion_method 		= get_user_meta( $user_id, '_wc_affiliate_promotion_method', true );
+	$time_applied     		= get_user_meta( $user_id, '_wc_affiliate_time_applied', true );
+	$format           		= get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+	$applied_time     		= date( $format, $time_applied );
+	$referrer_id			= get_user_meta( $user_id, '_wc_affiliate_referrer', true ) ?? '';
+	$referred_name 	  		= get_userdata( $referrer_id )->display_name ?? 'Added by Admin';
+	$referrer_profile_link	= get_edit_user_link( get_user_meta( $user_id, '_wc_affiliate_referrer', true ) );
 ?>
 
 <form action="">	
@@ -53,6 +56,14 @@ if ( ! $user ) {
 			<td>
 				<textarea id="wf-affiliate-message" name="affiliate-message" cols="4"></textarea>
 			</td>
+		</tr>
+		<tr>
+			<td><?php esc_html_e( 'Referred by: ', 'wc-affiliate' ); ?></td>
+			<?php if( empty( $referrer_id ) ) : ?>
+				<td><?php printf( esc_html__( '%s', 'wc-affiliate' ), esc_html( $referred_name ) ) ?></td>
+			<?php else: ?>
+			<td><a href="<?php echo esc_url( $referrer_profile_link ); ?>"><?php printf( esc_html__( '%s', 'wc-affiliate' ), esc_html( $referred_name ) ) ?></a></td>
+			<?php endif; ?>
 		</tr>
 		<tr class="wc-affiliate-user-review-actions">
 			<td></td>

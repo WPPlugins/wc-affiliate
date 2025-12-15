@@ -5,7 +5,7 @@
  * Plugin URI: https://wcaffiliate.com/?utm_campaign=plugin-uri
  * Author: Codexpert
  * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.14.1
+ * Version: 2.15
  * Text Domain: wc-affiliate
  * Domain Path: /languages
  * WC Affiliate is free software: you can redistribute it and/or modify
@@ -75,7 +75,7 @@ final class Plugin {
 		$this->plugin['file']       = WCAFFILIATE;
 		$this->plugin['TextDomain'] = 'wc-affiliate';
 		$this->plugin['Name']       = 'WC Affiliate';
-		$this->plugin['Version']    = '2.14.1';
+		$this->plugin['Version']    = '2.12';
 		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://my.pluggable.io' );
 		$this->plugin['min_php']    = '7.4';
 		$this->plugin['min_wp']     = '5.0';
