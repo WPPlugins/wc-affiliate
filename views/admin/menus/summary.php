@@ -80,11 +80,11 @@ if ( isset( $_GET['affiliate'] ) && '' !== sanitize_text_field( $_GET['affiliate
 			$active_plugins = get_option( 'active_plugins' );
 			if ( ! in_array( 'wc-affiliate-pro/wc-affiliate-pro.php', $active_plugins ) ) {
 			?>
-            <a target="_blank" href="<?php echo esc_url( 'https://wcaffiliate.com/pricing/?utm_source=inplugin&utm_medium=button&utm_campaign=bfcm' ); ?>" class="wf-summary-button pro-btn">
+            <a target="_blank" href="<?php echo esc_url( 'https://wcaffiliate.com/pricing/?utm_source=inplugin&utm_medium=button&utm_campaign=year-end' ); ?>" class="wf-summary-button pro-btn">
                 <?php esc_html_e( 'Enjoy Pro Features', 'wc-affiliate' ); ?>
             </a>
             <?php } ?>
-            <a target="_blank" href="https://help.codexpert.io/docs/wc-affiliate" class="wf-summary-button">
+            <a target="_blank" href="https://wcaffiliate.com/docs/" class="wf-summary-button">
                 <?php esc_html_e( 'Documentation', 'wc-affiliate' ); ?>
             </a>
             <a target="_blank" href="https://help.pluggable.io/new-ticket/" class="wf-summary-button">

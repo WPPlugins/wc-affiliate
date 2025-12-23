@@ -3881,7 +3881,7 @@ select.input-hero {
 }
 
 
-/* BFCM deals notice */
+/* Year End deals notice */
 [data-notice-id="wc-affiliate-bfcm-deals-campaign-7-dec"] {
   border-left-color: #438ffe;
 }
@@ -3892,20 +3892,20 @@ select.input-hero {
 	padding: 10px;
 }
 
-.wc-affiliate-bfcm-deals-notice .bfcm-content .title {
+.wc-affiliate-bfcm-deals-notice .year-end-content .title {
 	color: #3c434a;
 	font-size: 20px;
 	font-weight: 600;
 	margin: 0;
 }
 
-.wc-affiliate-bfcm-deals-notice .bfcm-content .description {
+.wc-affiliate-bfcm-deals-notice .year-end-content .description {
 	color: #3c434a;
 	font-size: 14px;
 	margin: 0;
 }
 
-.wc-affiliate-bfcm-deals-notice .bfcm-content a {
+.wc-affiliate-bfcm-deals-notice .year-end-content a {
 	display: inline-block;
 	color: #2271b1;
 	font-size: 14px;
@@ -3916,6 +3916,6 @@ select.input-hero {
 	margin-top: 12px;
 }
 
-.wc-affiliate-bfcm-deals-notice .bfcm-content a:hover {
+.wc-affiliate-bfcm-deals-notice .year-end-content a:hover {
 	text-decoration: underline;
 }

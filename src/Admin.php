@@ -390,28 +390,29 @@ class Admin extends Base {
 
 
 	public function wc_affiliate_sale_notice() {
-		$is_bfcm_campaign_active = apply_filters( 'is_bfcm_campaign_active', false );
+		$is_year_end_campaign_active = apply_filters( 'is_year_end_campaign_active', false );
+		$is_wp_dashboard 			 = is_admin() && basename( $_SERVER['PHP_SELF'] ) === 'index.php';
 
-		if ( $is_bfcm_campaign_active ) {
+		if ( $is_year_end_campaign_active ) {
 			return;
 		}
 
 		if ( ! defined( 'WCAFFILIATE_PRO' ) ) {
-			$notice_id			= 'wc-affiliate-bfcm-deals-campaign-7-dec';
+			$notice_id			= 'wc-affiliate-year-end-deals-campaign-21-dec';
 			$discount_img 		= WOOLEMENTOR_ASSETS . '/img/banner-section/discount.gif';	
-			$url				= 'https://wcaffiliate.com/pricing/?utm_source=wpdashboard&utm_medium=banner&utm_campaign=bfcm';
+			$url				= $is_wp_dashboard ? 'https://wcaffiliate.com/pricing/?utm_source=wpdashboard&utm_medium=banner&utm_campaign=year-end' : 'https://wcaffiliate.com/pricing/?utm_source=inplugin&utm_medium=dashboard&utm_campaign=year-end';
 
-			$dismissed_time 	= get_option( 'wc-affiliate-bfcm-deals-campaign-7-dec_dismissed' );
+			$dismissed_time 	= get_option( 'wc-affiliate-year-end-deals-campaign-21-dec_dismissed' );
 			$current_time 		= date_i18n( 'U' );
-			$seven_days    		= 7 * DAY_IN_SECONDS;
+			$five_days    		= 5 * DAY_IN_SECONDS;
 
-			if( $dismissed_time !== false && $current_time <= ( $dismissed_time + $seven_days ) ) {
+			if( $dismissed_time !== false && $current_time <= ( $dismissed_time + $five_days ) ) {
 				return;
 			}
 
 			$sale_notice = new Notice( $notice_id );
-			$start_timestamp  = strtotime( '2025-11-9 23:59:59' );
-			$expiry_timestamp = strtotime( '2025-12-7 23:59:59' );
+			$start_timestamp  = strtotime( '2025-12-20 23:59:59' );
+			$expiry_timestamp = strtotime( '2026-1-10 23:59:59' );
 			$sale_notice->set_start_time( $start_timestamp );
 			$sale_notice->set_expiry( $expiry_timestamp );
 
@@ -421,11 +422,11 @@ class Admin extends Base {
 						<img src="' . esc_url( $discount_img ) . '" alt="WC-Affiliate" class="wc-affiliate-notice-image" >
 					</div>
 
-					<div class="bfcm-content">
-						<p class="title">' . __( 'WC Affiliate BFCM Sale is Live!', 'wc-affiliate' ) . '</p>
-						<p class="description">' . __( 'Enjoy up to 70% off WC Affiliate Pro and grow your revenue by running your own high-converting affiliate program!', 'wc-affiliate' ) . '</p>
+					<div class="year-end-content">
+						<p class="title">' . __( 'Celebrate the Year-End with WC Affiliate!', 'wc-affiliate' ) . '</p>
+						<p class="description">' . __( 'Enjoy a flat 50% off WC Affiliate Pro and set up a smarter affiliate program to grow your revenue.', 'wc-affiliate' ) . '</p>
 						<a href="' . esc_url( $url ) . '" class="notice-cta-button" data-id="' . esc_attr( $notice_id ) . '" target="_blank">
-						' . __( 'Save 70% Now', 'wc-affiliate' ) . '
+						' . __( 'Save 50% Now', 'wc-affiliate' ) . '
 						</a>
 					</div>
 				</div>
@@ -435,7 +436,7 @@ class Admin extends Base {
 			$sale_notice->set_screens( array( 'dashboard', 'toplevel_page_wc-affiliate' ) );
 			$sale_notice->render();
 
-			add_filter( 'is_bfcm_campaign_active', '__return_true');
+			add_filter( 'is_year_end_campaign_active', '__return_true');
 		}
 	}
 
@@ -916,7 +917,7 @@ class Admin extends Base {
 			$active_plugins = get_option( 'active_plugins' );
 			if ( ! in_array( 'wc-affiliate-pro/wc-affiliate-pro.php', $active_plugins ) ) {
 			?>
-			<a class="pro-btn" target="_blank" href="<?php echo esc_url( 'https://wcaffiliate.com/pricing/?utm_source=inplugin&utm_medium=button&utm_campaign=bfcm' ); ?>"><?php esc_html_e( 'Enjoy Pro Features', 'wc-affiliate' ); ?></a>
+			<a class="pro-btn" target="_blank" href="<?php echo esc_url( 'https://wcaffiliate.com/pricing/?utm_source=inplugin&utm_medium=button&utm_campaign=year-end' ); ?>"><?php esc_html_e( 'Enjoy Pro Features', 'wc-affiliate' ); ?></a>
 			<?php } ?>
 		</div>
 		<?php

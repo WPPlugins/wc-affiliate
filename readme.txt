@@ -3,8 +3,8 @@ Contributors: codexpert, mukto90
 Donate link: https://wcaffiliate.com/?utm_campaign=wporg
 Tags: woocommerce affiliate, affiliate management, woocommerce commission, affiliate marketing, affiliate program
 Requires at least: 6.0
-Tested up to: 6.8.3
-Stable tag: 2.15
+Tested up to: 6.9
+Stable tag: 2.16
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -191,11 +191,17 @@ Absolutely not. WC Affiliate- the leading affiliate marketing software offers fr
 
 == Changelog ==
 
+= v2.16 - 2025-12-23 =
+
+- [added] Added a new notice for the Year End sale campaign.
+
 = v2.15 - 2025-12-1 =
+
 - [imp] Add functionality to allow or disallow external affiliate URL generation.
 - [imp] Add functionality to show referred by in the user review screen.
 
 = v2.14 - 2025-10-13 =
+
 - [fix] fix undefined function issue in affiliate login form.
 
 = v2.13 - 2025-11-09 =
