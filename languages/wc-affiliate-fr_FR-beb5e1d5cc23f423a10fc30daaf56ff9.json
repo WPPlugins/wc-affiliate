@@ -1,0 +1,54 @@
+{
+    "translation-revision-date": "2026-07-23 12:00+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/utilities.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Visits": [
+                "Visites"
+            ],
+            "Referrals": [
+                "Parrainages"
+            ],
+            "Earnings": [
+                "Gains"
+            ],
+            "Today": [
+                "Aujourd\u2019hui"
+            ],
+            "This Week": [
+                "Cette semaine"
+            ],
+            "Last 7 Days": [
+                "7 derniers jours"
+            ],
+            "Last 14 Days": [
+                "14 derniers jours"
+            ],
+            "Last 30 Days": [
+                "30 derniers jours"
+            ],
+            "Last 90 Days": [
+                "90 derniers jours"
+            ],
+            "This Month": [
+                "Ce mois-ci"
+            ],
+            "Last Month": [
+                "Le mois dernier"
+            ],
+            "This Year": [
+                "Cette ann\u00e9e"
+            ],
+            "Last Year": [
+                "L\u2019ann\u00e9e derni\u00e8re"
+            ]
+        }
+    }
+}

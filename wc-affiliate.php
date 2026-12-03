@@ -1,287 +1,237 @@
-<?php
+<?php // phpcs:disable PSR2.Classes.PropertyDeclaration.Underscore,WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 /**
- * Plugin Name: WC Affiliate
- * Description: The Most Feature-rich Affiliate Plugin for WooCommerce. Everything You Need To Run A Full-Featured Affiliate Program
- * Plugin URI: https://wcaffiliate.com/?utm_campaign=plugin-uri
- * Author: Codexpert
- * Author URI: https://codexpert.io/?utm_campaign=author-uri
- * Version: 2.16
- * Text Domain: wc-affiliate
- * Domain Path: /languages
- * WC Affiliate is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * any later version.
+ * WC Affiliate
+ * The Most Feature-rich Affiliate Plugin for WooCommerce. Everything You Need To Run A Full-Featured Affiliate Program
  *
- * WC Affiliate is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
+ * @package           WC_Affiliate
+ * @author            Codexpert
+ * @copyright         2024 Codexpert
+ * @license           GPL-2.0-or-later
+ *
+ * @wordpress-plugin
+ * Plugin Name:       WC Affiliate
+ * Plugin URI:        https://wcaffiliate.com/?utm_campaign=plugin-uri
+ * Description:       The Most Feature-rich Affiliate Plugin for WooCommerce. Everything You Need To Run A Full-Featured Affiliate Program
+ * Version:           3.9.9
+ * Requires at least: 6.0
+ * Requires PHP:      7.4
+ * Author:            Codexpert
+ * Author URI:        https://codexpert.io/?utm_campaign=author-uri
+ * Text Domain:       wc-affiliate
+ * Domain Path:       /languages
+ * License:           GPL v2 or later
+ * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  */
 
-namespace Codexpert\WC_Affiliate;
+namespace WC_Affiliate;
 
-use Codexpert\Plugin\Widget;
-use Codexpert\Plugin\Notice;
-use Pluggable\Marketing\Survey;
-use Pluggable\Marketing\Feature;
 use Pluggable\Marketing\Deactivator;
+use Pluggable\Marketing\Survey;
 
-/**
- * if accessed directly, exit.
- */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+defined( 'ABSPATH' ) || exit;
+
+// Load migration handler. This file:
+// - Resolves and persists the user status (existing/fresh) exactly once.
+// - Registers migration hooks conditionally based on Pro plugin version.
+// - Loads the legacy plugin when the migration gate is active.
+// - Exposes wc_affiliate_is_legacy_mode_active() used by the gate below.
+require_once 'wc-affiliate-migrate.php';
+
+add_action( 'init', 'wc_affiliate_legacy_migration_handle_notice_params' );
+add_action( 'admin_enqueue_scripts', 'wc_affiliate_legacy_migration_scripts' );
+add_action( 'admin_notices', 'wc_affiliate_legacy_migration_notice' );
+add_action( 'rest_api_init', 'wc_affiliate_register_migration_routes' );
+
+// Gate: if the legacy migration is active, the new plugin must not load.
+// wc_affiliate_is_legacy_mode_active() is the single source of truth for
+// this check — it reads options and fires the filter exactly once, having
+// already been called during the require_once above. WordPress caches
+// get_option() results in memory, so the repeated call has no database cost.
+if ( ! wc_affiliate_is_compatible_with_pro() || wc_affiliate_is_legacy_mode_active() ) {
+	require_once __DIR__ . '/legacy/wc-affiliate.php';
+
+	return;
 }
 
-/**
- * Main class for the plugin
- *
- * @package Plugin
- * @author codexpert <hello@codexpert.io>
- */
-final class Plugin {
+define( 'WC_AFFILIATE_VERSION', '3.9.9' );
+define( 'WC_AFFILIATE_FILE', __FILE__ );
+define( 'WC_AFFILIATE_BASENAME', plugin_basename( WC_AFFILIATE_FILE ) );
+define( 'WC_AFFILIATE_PLUGIN_DIR', plugin_dir_path( WC_AFFILIATE_FILE ) );
+define( 'WC_AFFILIATE_PLUGIN_URL', plugin_dir_url( WC_AFFILIATE_FILE ) );
 
+require_once 'vendor/autoload.php';
+
+/**
+ * Main WC Affiliate Plugin Class
+ *
+ * This class serves as the main entry point for the WC Affiliate plugin.
+ * It handles plugin initialization, activation, deactivation, and provides
+ * access to core plugin functionality through its singleton instance.
+ *
+ * @since 1.0.0
+ * @package WC_Affiliate
+ */
+final class WC_Affiliate {
+
+	/**
+	 * Singleton instance of the plugin.
+	 *
+	 * @since 1.0.0
+	 * @var WC_Affiliate|null
+	 */
 	public static $_instance;
 
-	public $plugin;
+	/**
+	 * Plugin configuration and metadata.
+	 *
+	 * Contains plugin data including version, file paths, server URLs,
+	 * and other configuration settings used throughout the plugin.
+	 *
+	 * @since 1.0.0
+	 * @var array
+	 */
+	public array $plugin;
 
+	/**
+	 * Constructor - Initialize the WC Affiliate plugin.
+	 *
+	 * Sets up the plugin by defining constants and variables,
+	 * including necessary files, and registering hooks.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
 	public function __construct() {
-		$this->include();
 		$this->define();
+		$this->includes();
 		$this->hook();
 	}
 
 	/**
-	 * Includes files
+	 * Define plugin variables and constants.
+	 *
+	 * Sets up essential plugin configuration including plugin metadata,
+	 * server endpoints, minimum requirements, and hash identifiers
+	 * for marketing integrations.
+	 *
+	 * @since 1.0.0
+	 * @return void
 	 */
-	public function include() {
-		require_once __DIR__ . '/vendor/autoload.php';
-		require_once __DIR__ . '/inc/functions.php';
-	}
-
-	/**
-	 * Define variables and constants
-	 */
-	public function define() {
-		define( 'WCAFFILIATE', __FILE__ );
-		define( 'WCAFFILIATE_DIR', dirname( WCAFFILIATE ) );
-		define( 'WOOLEMENTOR_ASSETS', plugins_url( 'assets', WCAFFILIATE ) );
-		define( 'WCAFFILIATE_DEBUG', apply_filters( 'wc-affiliate_debug', true ) );
-
-		// plugin data.
-		$this->plugin               = array();
-		$this->plugin['basename']   = plugin_basename( WCAFFILIATE );
-		$this->plugin['file']       = WCAFFILIATE;
-		$this->plugin['TextDomain'] = 'wc-affiliate';
-		$this->plugin['Name']       = 'WC Affiliate';
-		$this->plugin['Version']    = '2.12';
-		$this->plugin['server']     = apply_filters( 'wc-affiliate_server', 'https://my.pluggable.io' );
-		$this->plugin['min_php']    = '7.4';
-		$this->plugin['min_wp']     = '5.0';
-		$this->plugin['doc_id']     = 11009;
-
-		$platform = wc_get_platform();
-
-		if ( $platform === 'easycommerce' ) {
-			$this->plugin['depends'] = array( 'easycommerce/easycommerce.php' => 'Easycommerce' );
-		} else {
-			$this->plugin['depends'] = array( 'woocommerce/woocommerce.php' => 'WooCommerce' );
-		}
+	public function define(): void {
+		$this->plugin             = get_plugin_data( WC_AFFILIATE_FILE, true, false );
+		$this->plugin['basename'] = WC_AFFILIATE_BASENAME;
+		$this->plugin['file']     = WC_AFFILIATE_FILE;
+		$this->plugin['server']   = apply_filters( 'wc_affiliate_server', 'https://my.pluggable.io' );
+		$this->plugin['min_php']  = '7.4';
+		$this->plugin['min_wp']   = '5.0';
+		$this->plugin['doc_id']   = 11009;
 
 		$this->plugin['hash_deactivator'] = '2b22ec78-14a5-4920-9a23-eba610850fe6';
 		$this->plugin['hash_survey']      = '6baa92ba-2e82-47af-a5de-36681446267b';
-		$this->plugin['hash_wizard']      = '5ae65e96-4523-4c70-9781-67fc7de918ba';
 	}
 
 	/**
-	 * Hooks
+	 * Include additional plugin files and dependencies.
+	 *
+	 * Loads admin-specific components like survey and deactivator
+	 * functionality when in the WordPress admin area.
+	 *
+	 * @since 1.0.0
+	 * @return void
 	 */
-	public function hook() {
-
-		if ( is_admin() ) :
-
-			/**
-			 * Setup wizard facing hooks
-			 *
-			 * To add an action, use $admin->action()
-			 * To apply a filter, use $admin->filter()
-			 */
-			$wizard = new Wizard( $this->plugin );
-			$wizard->filter( "plugin_action_links_{$this->plugin['basename']}", 'action_links' );
-			$wizard->action( 'init', 'render' );
-			$wizard->action( 'admin_print_styles', 'enqueue_style' );
-
-			/**
-			 * Admin facing hooks
-			 *
-			 * To add an action, use $admin->action()
-			 * To apply a filter, use $admin->filter()
-			 */
-			$admin = new Admin( $this->plugin );
-			$admin->activate( 'install' );
-			$admin->action( 'wc_affiliate_daily', 'daily' );
-			$admin->action( 'wp_dashboard_setup', 'dashboard_widget', 99 );
-			$admin->action( 'admin_enqueue_scripts', 'enqueue_scripts' );
-			$admin->action( 'init', 'i18n' );
-			$admin->filter( "plugin_action_links_{$this->plugin['basename']}", 'action_links' );
-			$admin->filter( 'plugin_row_meta', 'plugin_row_meta', 10, 2 );
-			$admin->action( 'admin_menu', 'add_menu' );
-			$admin->filter( 'wc-affiliate-admin_charts', 'generate_charts_data' );
-			$admin->action( 'edit_user_profile', 'show_commission_fields' );
-			$admin->action( 'edit_user_profile_update', 'save_commission_fields' );
-			$admin->action( 'show_user_profile', 'personal_show_commission_fields' );
-			$admin->action( 'personal_options_update', 'personal_save_commission_fields' );
-			$admin->action( 'woocommerce_product_options_general_product_data', 'show_product_comission_fields' );
-			$admin->action( 'woocommerce_process_product_meta', 'save_product_comission_fields' );
-			$admin->action( 'woocommerce_variation_options_pricing', 'show_variation_comission_fields', 10, 3 );
-			$admin->action( 'woocommerce_save_product_variation', 'save_variation_comission_fields', 10, 2 );
-			$admin->action( 'cx-plugin_tablenav', 'custom_table_data_filter', 10, 2 );
-			$admin->action( 'cx-settings-after-title', 'custom_button' );
-			$admin->action( 'admin_init', 'bulk_actions' );
-			$admin->action( 'woocommerce_order_status_changed', 'update_referral_status', 10, 4 );
-			$admin->action( 'wc-affiliate-after_chart', 'add_overlay', 10, 2 );
-			$admin->action( 'woocommerce_subscription_renewal_payment_complete', 'reorder_subscription', 10, 2 );
-			$admin->filter( 'wp_kses_allowed_html', 'allow_extra_html_tags' );
-			$admin->action( 'init', 'wc_affiliate_sale_notice', 9 );
-			$admin->action( 'admin_init', 'restrict_admin_access_by_affiliates' );
-
-			/**
-			 * Settings related hooks
-			 *
-			 * To add an action, use $settings->action()
-			 * To apply a filter, use $settings->filter()
-			 */
-			$settings = new Settings( $this->plugin );
-			$settings->action( 'init', 'init_menu', -999 );
-			$settings->action( 'admin_bar_menu', 'add_admin_bar', 70 );
-			$settings->action( 'admin_init', 'redirect_get_pro' );
-
-			// // Product related classes
-			$widget      = new Widget( $this->plugin );
-			$survey      = new Survey( $this->plugin );
-			$notice      = new Notice( $this->plugin );
-			// $feature	 = new Feature( $this->plugin, [ 'reserved' => [] ] );
-			$deactivator = new Deactivator( $this->plugin );
-
-		else : // !is_admin() ?
-
-			/**
-			 * Front facing hooks
-			 *
-			 * To add an action, use $front->action()
-			 * To apply a filter, use $front->filter()
-			 */
-			$front = new Front( $this->plugin );
-			$front->action( 'wp_head', 'head' );
-			$front->action( 'wp_enqueue_scripts', 'enqueue_scripts' );
-			$front->action( 'init', 'set_token' );
-			$front->action( 'init', 'verify_email' );
-			$front->action( 'woocommerce_thankyou', 'add_credit' );
-			$front->action( 'easycommerce_after_order', 'add_credit_ec', 10, 3 );
-			$front->action( 'pre_get_posts', 'alter_query_vars' );
-			$front->filter( 'wc-affiliate-front_charts', 'generate_charts_data' );
-			$front->filter( 'get_avatar_url', 'avatar_url', 10, 3 );
-			$front->action( 'woocommerce_cart_totals_before_order_total', 'use_credit_to_pay' );
-			$front->action( 'woocommerce_cart_calculate_fees', 'apply_credit_pay' );
-			// $front->action( 'woocommerce_thankyou', 'pay_with_credit_transaction' );
-			$front->filter( 'wc-affiliate-dashboard_navigation', 'remove_banner_tab' );
-			$front->action( 'wp_footer', 'loader_html' );
-			$front->action( 'init', 'hide_admin_bar_for_affiliates' );
-
-			/**
-			 * Shortcode hooks
-			 *
-			 * To enable a shortcode, use $shortcode->register()
-			 */
-			$shortcode = new Shortcode( $this->plugin );
-			$shortcode->register( 'wc-affiliate-dashboard', 'dashboard' );
-			$shortcode->register( 'wc-affiliate-application-form', 'application_form' );
-
-		endif;
-
-		/**
-		 * Template hooks
-		 *
-		 * To add an action, use $template->action()
-		 * To apply a filter, use $template->filter()
-		 */
-		$template = new Template( $this->plugin );
-		$template->action( 'wc-affiliate-dashboard', 'dashboard' );
-		$template->action( 'wc-affiliate-dashboard-profile', 'profile' );
-		$template->action( 'wc-affiliate-dashboard-navigation', 'navigation' );
-		$template->action( 'wc-affiliate-dashboard-content', 'tab_content' );
-		$template->action( 'wc-affiliate-dashboard-report', 'report' );
-		$template->action( 'wc-affiliate-review-user', 'review_user' );
-		$template->action( 'wc-affiliate-transaction-form', 'transaction_form' );
-		$template->action( 'wc-affiliate-new-affiliate', 'new_affiliate_form' );
-
-		/**
-		 * AJAX facing hooks
-		 *
-		 * To add a hook for logged in users, use $ajax->priv()
-		 * To add a hook for non-logged in users, use $ajax->nopriv()
-		 */
-		$ajax = new AJAX( $this->plugin );
-		if ( ! Helper::has_pro() ) :
-			$ajax->all( 'wf-register-user', 'apply' );
-		endif;
-		$ajax->priv( 'wf-remove-affiliate', 'remove_affiliate' );
-		$ajax->priv( 'wf-update-user', 'update_user' );
-		$ajax->priv( 'wf-request-payout', 'request_payout' );
-		$ajax->priv( 'wf-transaction-form-action', 'transaction_form_action' );
-		$ajax->priv( 'wf-review-action', 'review_action' );
-		$ajax->priv( 'wf-url-generator', 'generate_url' );
-		$ajax->priv( 'wf-export-report', 'export_csv_report' );
-		$ajax->priv( 'wf-payout', 'payout' );
-		$ajax->priv( 'wf-export-table-report', 'export_table_report' );
-		// $ajax->priv( 'wf-pay-with-credit', 'pay_with_credit' );
-		$ajax->priv( 'wca-resend-varify-url', 'resend_varify_url' );
-		$ajax->priv( 'wf-export-all', 'export_all_data' );
-		$ajax->priv( 'wca-import-data', 'import_data' );
-		$ajax->all( 'wc_affiliate_dismiss_notice', 'wc_affiliate_dismiss_callback' );
-		$ajax->all( 'assign_affiliate', 'handle_affiliation_assignment' );
-
-		/**
-		 * Email hooks
-		 *
-		 * To add an action, use $email->action()
-		 * To apply a filter, use $email->filter()
-		 */
-		$email = new Email( $this->plugin );
-		$email->action( 'wc-affiliate-affiliate_applied', 'affiliate_applied_affiliate' );
-		$email->action( 'wc-affiliate-affiliate_applied', 'affiliate_applied_admin' );
-		$email->action( 'wc-affiliate-account_reviewed', 'account_review_affiliate', 10, 3 );
-		$email->action( 'wc-affiliate-request_payout', 'request_payout_affiliate', 10, 2 );
-		$email->action( 'wc-affiliate-request_payout', 'request_payout_admin', 10, 2 );
-		$email->action( 'wc-affiliate-add_credit', 'add_credit_affiliate', 10, 2 );
-		$email->action( 'wc-affiliate-add_credit', 'add_credit_admin', 10, 2 );
-		$email->action( 'wc-affiliate-marked_paid', 'payout_processed' );
-		$email->filter( 'wc-affiliate-resend_varify_email', 'resend_varify_url', 10, 2 );
-
-		/**
-		 * Common hooks
-		 *
-		 * Executes on both the admin area and front area
-		 */
-		$common = new Common( $this->plugin );
-		$common->action( 'ajax_query_attachments_args', 'show_current_user_attachments' );
+	public function includes(): void {
+		if ( is_admin() ) {
+			new Survey( $this->plugin );
+			new Deactivator( $this->plugin );
+		}
 	}
 
 	/**
-	 * Cloning is forbidden.
+	 * Register plugin hooks and activation/deactivation handlers.
+	 *
+	 * Sets up WordPress hooks for plugin activation, deactivation,
+	 * and initialization during the WordPress loading process.
+	 *
+	 * @since 1.0.0
+	 * @return void
 	 */
-	public function __clone() { }
+	public function hook(): void {
+		register_activation_hook( WC_AFFILIATE_FILE, array( $this, 'install' ) );
+		register_deactivation_hook( WC_AFFILIATE_FILE, array( $this, 'uninstall' ) );
+
+		add_action( 'plugins_loaded', array( $this, 'initialize' ) );
+		add_action( 'init', array( Bootstrap\Installer::class, 'maybe_update_database' ), 5 );
+		add_action( 'init', array( $this, 'migrate_legacy_settings' ) );
+	}
 
 	/**
-	 * Unserializing instances of this class is forbidden.
+	 * Install the WC Affiliate plugin.
+	 *
+	 * Handles plugin installation including database setup,
+	 * table creation, and initial configuration.
+	 *
+	 * @since 1.0.0
+	 * @return void
 	 */
-	public function __wakeup() { }
+	public function install(): void {
+		Bootstrap\Installer::install();
+	}
 
 	/**
-	 * Instantiate the plugin
+	 * Migrate legacy settings if they exist.
+	 *
+	 * Checks if legacy settings have already been migrated and triggers
+	 * the migration process if needed. This ensures settings from previous
+	 * plugin versions are properly transferred to the new structure.
+	 *
+	 * @since 1.0.0
+	 * @return void
 	 */
-	public static function instance() {
+	public function migrate_legacy_settings(): void {
+		$installer = new Bootstrap\Installer();
+		$installer->migrate_legacy_settings();
+		$installer->assign_affiliate_role_to_existing_users();
+		$installer->migrate_unpaid_referral_status();
+		$installer->migrate_visit_ip_column();
+	}
+
+	/**
+	 * Initialize the WC Affiliate plugin.
+	 *
+	 * Sets up the complete plugin environment, loads all necessary
+	 * components, controllers, and initializes the affiliate system.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	public function initialize(): void {
+		Bootstrap\Initializer::initialize();
+	}
+
+	/**
+	 * Uninstall the WC Affiliate plugin.
+	 *
+	 * This function is triggered when the plugin is deactivated.
+	 * It cleans up resources, removes database tables, options,
+	 * and unregisters custom roles and capabilities.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	public function uninstall(): void {
+		Bootstrap\Uninstaller::uninstall();
+	}
+
+	/**
+	 * Get singleton instance of the WC Affiliate plugin.
+	 *
+	 * Returns the single instance of the WC_Affiliate class,
+	 * creating it if it doesn't already exist (Singleton pattern).
+	 *
+	 * @since 1.0.0
+	 * @return WC_Affiliate The plugin instance.
+	 */
+	public static function instance(): self {
 		if ( is_null( self::$_instance ) ) {
 			self::$_instance = new self();
 		}
@@ -289,4 +239,4 @@ final class Plugin {
 	}
 }
 
-Plugin::instance();
+WC_Affiliate::instance();

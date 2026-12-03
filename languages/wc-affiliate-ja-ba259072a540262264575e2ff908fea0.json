@@ -1,0 +1,987 @@
+{
+    "translation-revision-date": "2026-07-23 04:00+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/admin-dashboard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "ja",
+                "plural-forms": "nplurals=1; plural=0;"
+            },
+            "First Name": [
+                "\u540d"
+            ],
+            "Last Name": [
+                "\u59d3"
+            ],
+            "Username": [
+                "\u30e6\u30fc\u30b6\u30fc\u540d"
+            ],
+            "Email": [
+                "\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9"
+            ],
+            "Password": [
+                "\u30d1\u30b9\u30ef\u30fc\u30c9"
+            ],
+            "Affiliate marked as paid successfully!": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u652f\u6255\u6e08\u307f\u306b\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "Password must be at least 8 characters long.": [
+                "\u30d1\u30b9\u30ef\u30fc\u30c9\u306f8\u6587\u5b57\u4ee5\u4e0a\u3067\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Documentation": [
+                "\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8"
+            ],
+            "Products": [
+                "\u5546\u54c1"
+            ],
+            "Visits": [
+                "\u8a2a\u554f"
+            ],
+            "Referrals": [
+                "\u7d39\u4ecb"
+            ],
+            "Pending": [
+                "\u4fdd\u7559\u4e2d"
+            ],
+            "Active": [
+                "\u6709\u52b9"
+            ],
+            "Rejected": [
+                "\u5374\u4e0b"
+            ],
+            "Suspended": [
+                "\u505c\u6b62"
+            ],
+            "Affiliate": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8"
+            ],
+            "Order Total": [
+                "\u6ce8\u6587\u5408\u8a08"
+            ],
+            "Commission Type": [
+                "\u5831\u916c\u30bf\u30a4\u30d7"
+            ],
+            "Commission Amount": [
+                "\u5831\u916c\u984d"
+            ],
+            "Cancelled": [
+                "\u30ad\u30e3\u30f3\u30bb\u30eb\u6e08\u307f"
+            ],
+            "Days": [
+                "\u65e5"
+            ],
+            "ID": [
+                "ID"
+            ],
+            "Multilevel Commission": [
+                "\u30de\u30eb\u30c1\u30ec\u30d9\u30eb\u5831\u916c"
+            ],
+            "Learn More": [
+                "\u8a73\u3057\u304f\u898b\u308b"
+            ],
+            "Message": [
+                "\u30e1\u30c3\u30bb\u30fc\u30b8"
+            ],
+            "Paid": [
+                "\u652f\u6255\u6e08\u307f"
+            ],
+            "Welcome to WC Affiliate": [
+                "WC Affiliate \u3078\u3088\u3046\u3053\u305d"
+            ],
+            "Skip": [
+                "\u30b9\u30ad\u30c3\u30d7"
+            ],
+            "Percentage": [
+                "\u30d1\u30fc\u30bb\u30f3\u30c8"
+            ],
+            "Fixed Amount": [
+                "\u56fa\u5b9a\u984d"
+            ],
+            "Upgrade to Pro": [
+                "Pro\u306b\u30a2\u30c3\u30d7\u30b0\u30ec\u30fc\u30c9"
+            ],
+            "Approved": [
+                "\u627f\u8a8d\u6e08\u307f"
+            ],
+            "Converted": [
+                "\u30b3\u30f3\u30d0\u30fc\u30b8\u30e7\u30f3\u6e08\u307f"
+            ],
+            "Affiliate Status": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u30b9\u30c6\u30fc\u30bf\u30b9"
+            ],
+            "Site Default": [
+                "\u30b5\u30a4\u30c8\u306e\u30c7\u30d5\u30a9\u30eb\u30c8"
+            ],
+            "Apply": [
+                "\u7533\u8acb"
+            ],
+            "Something went wrong": [
+                "\u554f\u984c\u304c\u767a\u751f\u3057\u307e\u3057\u305f"
+            ],
+            "An unexpected error occurred. Please try refreshing the page.": [
+                "\u4e88\u671f\u3057\u306a\u3044\u30a8\u30e9\u30fc\u304c\u767a\u751f\u3057\u307e\u3057\u305f\u3002\u30da\u30fc\u30b8\u3092\u518d\u8aad\u307f\u8fbc\u307f\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Reload page": [
+                "\u30da\u30fc\u30b8\u3092\u518d\u8aad\u307f\u8fbc\u307f"
+            ],
+            "No conversion data available for the selected period.": [
+                "\u9078\u629e\u3057\u305f\u671f\u9593\u306e\u30b3\u30f3\u30d0\u30fc\u30b8\u30e7\u30f3\u30c7\u30fc\u30bf\u304c\u3042\u308a\u307e\u305b\u3093\u3002"
+            ],
+            "Conversions": [
+                "\u30b3\u30f3\u30d0\u30fc\u30b8\u30e7\u30f3"
+            ],
+            "Not Converted": [
+                "\u672a\u30b3\u30f3\u30d0\u30fc\u30b8\u30e7\u30f3"
+            ],
+            "No data available for the selected filters": [
+                "\u9078\u629e\u3057\u305f\u30d5\u30a3\u30eb\u30bf\u30fc\u306b\u8a72\u5f53\u3059\u308b\u30c7\u30fc\u30bf\u304c\u3042\u308a\u307e\u305b\u3093"
+            ],
+            "Select Types": [
+                "\u30bf\u30a4\u30d7\u3092\u9078\u629e"
+            ],
+            "No chart types available": [
+                "\u5229\u7528\u53ef\u80fd\u306a\u30c1\u30e3\u30fc\u30c8\u30bf\u30a4\u30d7\u304c\u3042\u308a\u307e\u305b\u3093"
+            ],
+            "Affiliate status updated successfully!": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306e\u30b9\u30c6\u30fc\u30bf\u30b9\u3092\u66f4\u65b0\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "Failed to update affiliate status. Please try again.": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306e\u30b9\u30c6\u30fc\u30bf\u30b9\u306e\u66f4\u65b0\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Select status": [
+                "\u30b9\u30c6\u30fc\u30bf\u30b9\u3092\u9078\u629e"
+            ],
+            "Referral status updated successfully!": [
+                "\u7d39\u4ecb\u306e\u30b9\u30c6\u30fc\u30bf\u30b9\u3092\u66f4\u65b0\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "Failed to update referral status.": [
+                "\u7d39\u4ecb\u306e\u30b9\u30c6\u30fc\u30bf\u30b9\u306e\u66f4\u65b0\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002"
+            ],
+            "Password must contain at least one lowercase letter.": [
+                "\u30d1\u30b9\u30ef\u30fc\u30c9\u306b\u306f\u5c0f\u6587\u5b57\u30921\u6587\u5b57\u4ee5\u4e0a\u542b\u3081\u308b\u5fc5\u8981\u304c\u3042\u308a\u307e\u3059\u3002"
+            ],
+            "Password must contain at least one uppercase letter.": [
+                "\u30d1\u30b9\u30ef\u30fc\u30c9\u306b\u306f\u5927\u6587\u5b57\u30921\u6587\u5b57\u4ee5\u4e0a\u542b\u3081\u308b\u5fc5\u8981\u304c\u3042\u308a\u307e\u3059\u3002"
+            ],
+            "Password must contain at least one number.": [
+                "\u30d1\u30b9\u30ef\u30fc\u30c9\u306b\u306f\u6570\u5b57\u30921\u6587\u5b57\u4ee5\u4e0a\u542b\u3081\u308b\u5fc5\u8981\u304c\u3042\u308a\u307e\u3059\u3002"
+            ],
+            "Failed to load users. Please try again.": [
+                "\u30e6\u30fc\u30b6\u30fc\u306e\u8aad\u307f\u8fbc\u307f\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Please select a user.": [
+                "\u30e6\u30fc\u30b6\u30fc\u3092\u9078\u629e\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Please enter the first name.": [
+                "\u540d\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Please enter the last name.": [
+                "\u59d3\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Please enter the Username.": [
+                "\u30e6\u30fc\u30b6\u30fc\u540d\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Please enter the email address.": [
+                "\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Please enter a valid email address.": [
+                "\u6709\u52b9\u306a\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Please enter the password.": [
+                "\u30d1\u30b9\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Password does not meet requirements.": [
+                "\u30d1\u30b9\u30ef\u30fc\u30c9\u304c\u8981\u4ef6\u3092\u6e80\u305f\u3057\u3066\u3044\u307e\u305b\u3093\u3002"
+            ],
+            "Please select an affiliate status.": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u30b9\u30c6\u30fc\u30bf\u30b9\u3092\u9078\u629e\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Please select a commission type.": [
+                "\u5831\u916c\u30bf\u30a4\u30d7\u3092\u9078\u629e\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Please enter a valid commission amount (0 or greater).": [
+                "\u6709\u52b9\u306a\u5831\u916c\u984d\uff080\u4ee5\u4e0a\uff09\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Failed to create user account.": [
+                "\u30e6\u30fc\u30b6\u30fc\u30a2\u30ab\u30a6\u30f3\u30c8\u306e\u4f5c\u6210\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002"
+            ],
+            "Affiliate created successfully!": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u4f5c\u6210\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "An error occurred while creating the affiliate.": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306e\u4f5c\u6210\u4e2d\u306b\u30a8\u30e9\u30fc\u304c\u767a\u751f\u3057\u307e\u3057\u305f\u3002"
+            ],
+            "Existing User": [
+                "\u65e2\u5b58\u306e\u30e6\u30fc\u30b6\u30fc"
+            ],
+            "New User": [
+                "\u65b0\u898f\u30e6\u30fc\u30b6\u30fc"
+            ],
+            "Select User": [
+                "\u30e6\u30fc\u30b6\u30fc\u3092\u9078\u629e"
+            ],
+            "Loading users\u2026": [
+                "\u30e6\u30fc\u30b6\u30fc\u3092\u8aad\u307f\u8fbc\u307f\u4e2d\u2026"
+            ],
+            "No non-affiliate users available": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3067\u306a\u3044\u30e6\u30fc\u30b6\u30fc\u304c\u3044\u307e\u305b\u3093"
+            ],
+            "Enter First Name": [
+                "\u540d\u3092\u5165\u529b"
+            ],
+            "Enter Last Name": [
+                "\u59d3\u3092\u5165\u529b"
+            ],
+            "Enter Username": [
+                "\u30e6\u30fc\u30b6\u30fc\u540d\u3092\u5165\u529b"
+            ],
+            "Enter Email Address": [
+                "\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9\u3092\u5165\u529b"
+            ],
+            "Enter Password": [
+                "\u30d1\u30b9\u30ef\u30fc\u30c9\u3092\u5165\u529b"
+            ],
+            "Password must be at least 8 characters with uppercase, lowercase, and number.": [
+                "\u30d1\u30b9\u30ef\u30fc\u30c9\u306f\u5927\u6587\u5b57\u3001\u5c0f\u6587\u5b57\u3001\u6570\u5b57\u3092\u542b\u30808\u6587\u5b57\u4ee5\u4e0a\u3067\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Select Affiliate Status": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u30b9\u30c6\u30fc\u30bf\u30b9\u3092\u9078\u629e"
+            ],
+            "Select Commission Type": [
+                "\u5831\u916c\u30bf\u30a4\u30d7\u3092\u9078\u629e"
+            ],
+            "0.00": [
+                "0.00"
+            ],
+            "Cancel": [
+                "\u30ad\u30e3\u30f3\u30bb\u30eb"
+            ],
+            "Creating\u2026": [
+                "\u4f5c\u6210\u4e2d\u2026"
+            ],
+            "Create Affiliate": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u4f5c\u6210"
+            ],
+            "Add New": [
+                "\u65b0\u898f\u8ffd\u52a0"
+            ],
+            "Failed to load user data.": [
+                "\u30e6\u30fc\u30b6\u30fc\u30c7\u30fc\u30bf\u306e\u8aad\u307f\u8fbc\u307f\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002"
+            ],
+            "First name is required.": [
+                "\u540d\u306f\u5fc5\u9808\u3067\u3059\u3002"
+            ],
+            "Last name is required.": [
+                "\u59d3\u306f\u5fc5\u9808\u3067\u3059\u3002"
+            ],
+            "Affiliate updated successfully!": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u66f4\u65b0\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "An error occurred while updating the affiliate.": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306e\u66f4\u65b0\u4e2d\u306b\u30a8\u30e9\u30fc\u304c\u767a\u751f\u3057\u307e\u3057\u305f\u3002"
+            ],
+            "Edit Affiliate": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u7de8\u96c6"
+            ],
+            "Display Name": [
+                "\u8868\u793a\u540d"
+            ],
+            "Select Display Name Format": [
+                "\u8868\u793a\u540d\u306e\u5f62\u5f0f\u3092\u9078\u629e"
+            ],
+            "Updating\u2026": [
+                "\u66f4\u65b0\u4e2d\u2026"
+            ],
+            "Update Affiliate": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u66f4\u65b0"
+            ],
+            "Security token missing. Please refresh the page.": [
+                "\u30bb\u30ad\u30e5\u30ea\u30c6\u30a3\u30c8\u30fc\u30af\u30f3\u304c\u3042\u308a\u307e\u305b\u3093\u3002\u30da\u30fc\u30b8\u3092\u518d\u8aad\u307f\u8fbc\u307f\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Unknown error occurred": [
+                "\u4e0d\u660e\u306a\u30a8\u30e9\u30fc\u304c\u767a\u751f\u3057\u307e\u3057\u305f"
+            ],
+            "Failed to dismiss notice: %s": [
+                "\u304a\u77e5\u3089\u305b\u3092\u9589\u3058\u3089\u308c\u307e\u305b\u3093\u3067\u3057\u305f: %s"
+            ],
+            "Failed to fetch user data: %s": [
+                "\u30e6\u30fc\u30b6\u30fc\u30c7\u30fc\u30bf\u306e\u53d6\u5f97\u306b\u5931\u6557\u3057\u307e\u3057\u305f: %s"
+            ],
+            "Notice icon": [
+                "\u304a\u77e5\u3089\u305b\u30a2\u30a4\u30b3\u30f3"
+            ],
+            "Congratulations, %s!": [
+                "\u304a\u3081\u3067\u3068\u3046\u3054\u3056\u3044\u307e\u3059\u3001%s\uff01"
+            ],
+            "there": [
+                "\u304a\u5ba2\u69d8"
+            ],
+            "Your affiliate program is now live. It's time to start assembling your network. Share the": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u30d7\u30ed\u30b0\u30e9\u30e0\u304c\u516c\u958b\u3055\u308c\u307e\u3057\u305f\u3002\u3044\u3088\u3044\u3088\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u3092\u69cb\u7bc9\u3059\u308b\u3068\u304d\u3067\u3059\u3002"
+            ],
+            "Open affiliate signup form in new tab": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u767b\u9332\u30d5\u30a9\u30fc\u30e0\u3092\u65b0\u3057\u3044\u30bf\u30d6\u3067\u958b\u304f"
+            ],
+            "affiliate signup form link": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u767b\u9332\u30d5\u30a9\u30fc\u30e0\u306e\u30ea\u30f3\u30af"
+            ],
+            "and bring in your first affiliate.": [
+                "\u3092\u5171\u6709\u3057\u3066\u3001\u6700\u521d\u306e\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u8fce\u3048\u5165\u308c\u307e\u3057\u3087\u3046\u3002"
+            ],
+            "Dismiss notice": [
+                "\u304a\u77e5\u3089\u305b\u3092\u9589\u3058\u308b"
+            ],
+            "Name": [
+                "\u540d\u524d"
+            ],
+            "-": [
+                "-"
+            ],
+            "Registered On": [
+                "\u767b\u9332\u65e5"
+            ],
+            "Status": [
+                "\u30b9\u30c6\u30fc\u30bf\u30b9"
+            ],
+            "Applied On": [
+                "\u7533\u8acb\u65e5"
+            ],
+            "Referred By": [
+                "\u7d39\u4ecb\u8005"
+            ],
+            "Actions": [
+                "\u64cd\u4f5c"
+            ],
+            "Review": [
+                "\u5be9\u67fb"
+            ],
+            "Details": [
+                "\u8a73\u7d30"
+            ],
+            "Reports": [
+                "\u30ec\u30dd\u30fc\u30c8"
+            ],
+            "No affiliates found.": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3002"
+            ],
+            "Failed to mark as paid. Please try again.": [
+                "\u652f\u6255\u6e08\u307f\u3078\u306e\u5909\u66f4\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Mark as Paid": [
+                "\u652f\u6255\u6e08\u307f\u306b\u3059\u308b"
+            ],
+            "Affiliate ID": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8ID"
+            ],
+            "Payment Method": [
+                "\u652f\u6255\u65b9\u6cd5"
+            ],
+            "Select Payment Method": [
+                "\u652f\u6255\u65b9\u6cd5\u3092\u9078\u629e"
+            ],
+            "No payment methods available": [
+                "\u5229\u7528\u53ef\u80fd\u306a\u652f\u6255\u65b9\u6cd5\u304c\u3042\u308a\u307e\u305b\u3093"
+            ],
+            "Earnings": [
+                "\u53ce\u76ca"
+            ],
+            "Payable": [
+                "\u652f\u6255\u4e88\u5b9a\u984d"
+            ],
+            "Transaction ID": [
+                "\u53d6\u5f15ID"
+            ],
+            "Enter transaction ID (optional)": [
+                "\u53d6\u5f15ID\u3092\u5165\u529b\uff08\u4efb\u610f\uff09"
+            ],
+            "Add Payout Entry": [
+                "\u652f\u6255\u3044\u30a8\u30f3\u30c8\u30ea\u3092\u8ffd\u52a0"
+            ],
+            "Requested": [
+                "\u30ea\u30af\u30a8\u30b9\u30c8\u6e08\u307f"
+            ],
+            "Unpaid Referrals": [
+                "\u672a\u6255\u3044\u306e\u7d39\u4ecb"
+            ],
+            "Unpaid Amount": [
+                "\u672a\u6255\u3044\u984d"
+            ],
+            "Total Earnings": [
+                "\u7dcf\u53ce\u76ca"
+            ],
+            "Total Sales": [
+                "\u7dcf\u58f2\u4e0a"
+            ],
+            "Last Activity": [
+                "\u6700\u7d42\u30a2\u30af\u30c6\u30a3\u30d3\u30c6\u30a3"
+            ],
+            "Action": [
+                "\u64cd\u4f5c"
+            ],
+            "Pay": [
+                "\u652f\u6255\u3046"
+            ],
+            "Mark Paid": [
+                "\u652f\u6255\u6e08\u307f\u306b\u3059\u308b"
+            ],
+            "No payables found": [
+                "\u652f\u6255\u4e88\u5b9a\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093"
+            ],
+            "Affiliate payout processed successfully!": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3078\u306e\u652f\u6255\u3044\u3092\u51e6\u7406\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "Failed to process payout. Please try again.": [
+                "\u652f\u6255\u3044\u306e\u51e6\u7406\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Process Payout to": [
+                "\u652f\u6255\u3044\u306e\u51e6\u7406\u5148: "
+            ],
+            "Bank Details ": [
+                "\u9280\u884c\u60c5\u5831 "
+            ],
+            "Payment Method Not Configured": [
+                "\u652f\u6255\u65b9\u6cd5\u304c\u8a2d\u5b9a\u3055\u308c\u3066\u3044\u307e\u305b\u3093"
+            ],
+            "This affiliate does not have a payment method configured. Please configure a payment method before processing the payout.": [
+                "\u3053\u306e\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306b\u306f\u652f\u6255\u65b9\u6cd5\u304c\u8a2d\u5b9a\u3055\u308c\u3066\u3044\u307e\u305b\u3093\u3002\u652f\u6255\u3044\u3092\u51e6\u7406\u3059\u308b\u524d\u306b\u652f\u6255\u65b9\u6cd5\u3092\u8a2d\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Confirm Payout": [
+                "\u652f\u6255\u3044\u3092\u78ba\u5b9a"
+            ],
+            "Sale": [
+                "\u8ca9\u58f2"
+            ],
+            "Recurring": [
+                "\u7d99\u7d9a"
+            ],
+            "Signup": [
+                "\u30b5\u30a4\u30f3\u30a2\u30c3\u30d7"
+            ],
+            "Lead": [
+                "\u30ea\u30fc\u30c9"
+            ],
+            "Commission": [
+                "\u5831\u916c"
+            ],
+            "Type": [
+                "\u30bf\u30a4\u30d7"
+            ],
+            "Visit": [
+                "\u8a2a\u554f"
+            ],
+            "Order": [
+                "\u6ce8\u6587"
+            ],
+            "Date & Time": [
+                "\u65e5\u6642"
+            ],
+            "No referrals found": [
+                "\u7d39\u4ecb\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093"
+            ],
+            "Affiliate Name": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u540d"
+            ],
+            "Paid Amount": [
+                "\u652f\u6255\u6e08\u307f\u984d"
+            ],
+            "Requested At": [
+                "\u30ea\u30af\u30a8\u30b9\u30c8\u65e5\u6642"
+            ],
+            "Processed Date & Time": [
+                "\u51e6\u7406\u65e5\u6642"
+            ],
+            "No transactions found": [
+                "\u53d6\u5f15\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093"
+            ],
+            "Transaction #21": [
+                "\u53d6\u5f15 #21"
+            ],
+            "Update affiliate transaction details and payment information": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306e\u53d6\u5f15\u8a73\u7d30\u3068\u652f\u6255\u3044\u60c5\u5831\u3092\u66f4\u65b0\u3057\u307e\u3059"
+            ],
+            "Affiliate name": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u540d"
+            ],
+            "Payment method": [
+                "\u652f\u6255\u65b9\u6cd5"
+            ],
+            "Payment amount": [
+                "\u652f\u6255\u3044\u91d1\u984d"
+            ],
+            "Update Transaction": [
+                "\u53d6\u5f15\u3092\u66f4\u65b0"
+            ],
+            "Are you sure you want to delete this visit?": [
+                "\u3053\u306e\u8a2a\u554f\u3092\u524a\u9664\u3057\u3066\u3082\u3088\u308d\u3057\u3044\u3067\u3059\u304b\uff1f"
+            ],
+            "page URL": [
+                "\u30da\u30fc\u30b8URL"
+            ],
+            "Referrer URL": [
+                "\u53c2\u7167\u5143URL"
+            ],
+            "Campaign": [
+                "\u30ad\u30e3\u30f3\u30da\u30fc\u30f3"
+            ],
+            "IP Address": [
+                "IP\u30a2\u30c9\u30ec\u30b9"
+            ],
+            "No visits found": [
+                "\u8a2a\u554f\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093"
+            ],
+            "Commissions": [
+                "\u5831\u916c"
+            ],
+            "Sales": [
+                "\u58f2\u4e0a"
+            ],
+            "Order ID": [
+                "\u6ce8\u6587ID"
+            ],
+            "Recent Activity": [
+                "\u6700\u8fd1\u306e\u30a2\u30af\u30c6\u30a3\u30d3\u30c6\u30a3"
+            ],
+            "No recent activity found.": [
+                "\u6700\u8fd1\u306e\u30a2\u30af\u30c6\u30a3\u30d3\u30c6\u30a3\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3002"
+            ],
+            "Recent Referrals": [
+                "\u6700\u8fd1\u306e\u7d39\u4ecb"
+            ],
+            "Recent Visits": [
+                "\u6700\u8fd1\u306e\u8a2a\u554f"
+            ],
+            "Loading affiliate details\u2026": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306e\u8a73\u7d30\u3092\u8aad\u307f\u8fbc\u307f\u4e2d\u2026"
+            ],
+            "Referred by": [
+                "\u7d39\u4ecb\u8005"
+            ],
+            "Website": [
+                "\u30a6\u30a7\u30d6\u30b5\u30a4\u30c8"
+            ],
+            "Promotion": [
+                "\u30d7\u30ed\u30e2\u30fc\u30b7\u30e7\u30f3"
+            ],
+            "Write your review message here\u2026": [
+                "\u5be9\u67fb\u30e1\u30c3\u30bb\u30fc\u30b8\u3092\u3053\u3053\u306b\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u2026"
+            ],
+            "Affiliate rejected!": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u5374\u4e0b\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "Reject": [
+                "\u5374\u4e0b"
+            ],
+            "Affiliate approved!": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u627f\u8a8d\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "Failed to update affiliate statuses. Please try again.": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306e\u30b9\u30c6\u30fc\u30bf\u30b9\u306e\u66f4\u65b0\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "All Affiliates": [
+                "\u3059\u3079\u3066\u306e\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8"
+            ],
+            "Set Status": [
+                "\u30b9\u30c6\u30fc\u30bf\u30b9\u3092\u8a2d\u5b9a"
+            ],
+            "Search for Affiliate": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u691c\u7d22"
+            ],
+            "Search": [
+                "\u691c\u7d22"
+            ],
+            "Banner Builder": [
+                "\u30d0\u30ca\u30fc\u30d3\u30eb\u30c0\u30fc"
+            ],
+            "Let your affiliates promote the banners you create on different occasions.": [
+                "\u3055\u307e\u3056\u307e\u306a\u6a5f\u4f1a\u306b\u5408\u308f\u305b\u3066\u4f5c\u6210\u3057\u305f\u30d0\u30ca\u30fc\u3092\u3001\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306b\u30d7\u30ed\u30e2\u30fc\u30b7\u30e7\u30f3\u3067\u6d3b\u7528\u3057\u3066\u3082\u3089\u3044\u307e\u3057\u3087\u3046\u3002"
+            ],
+            "A simple upgrade to pro unlocks features like Multilevel Affiliate Commission, one key step to increased sales.": [
+                "Pro\u3078\u306e\u7c21\u5358\u306a\u30a2\u30c3\u30d7\u30b0\u30ec\u30fc\u30c9\u3067\u3001\u30de\u30eb\u30c1\u30ec\u30d9\u30eb\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u5831\u916c\u306a\u3069\u306e\u6a5f\u80fd\u304c\u89e3\u653e\u3055\u308c\u3001\u58f2\u4e0a\u5897\u52a0\u3078\u306e\u91cd\u8981\u306a\u4e00\u6b69\u3068\u306a\u308a\u307e\u3059\u3002"
+            ],
+            "Referral": [
+                "\u7d39\u4ecb"
+            ],
+            "No recent referrals found.": [
+                "\u6700\u8fd1\u306e\u7d39\u4ecb\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3002"
+            ],
+            "Landing URL": [
+                "\u30e9\u30f3\u30c7\u30a3\u30f3\u30b0URL"
+            ],
+            "Referral\/Visit": [
+                "\u7d39\u4ecb\uff0f\u8a2a\u554f"
+            ],
+            "Active Affiliates": [
+                "\u6709\u52b9\u306a\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8"
+            ],
+            "Total Visits": [
+                "\u7dcf\u8a2a\u554f\u6570"
+            ],
+            "Total Referrals": [
+                "\u7dcf\u7d39\u4ecb\u6570"
+            ],
+            "Total Commissions": [
+                "\u7dcf\u5831\u916c"
+            ],
+            "Paid Commissions": [
+                "\u652f\u6255\u6e08\u307f\u5831\u916c"
+            ],
+            "Unpaid Commissions": [
+                "\u672a\u6255\u3044\u5831\u916c"
+            ],
+            "Top Affiliates": [
+                "\u4e0a\u4f4d\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8"
+            ],
+            "No top affiliates found.": [
+                "\u4e0a\u4f4d\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3002"
+            ],
+            "Top Landing Pages": [
+                "\u4e0a\u4f4d\u30e9\u30f3\u30c7\u30a3\u30f3\u30b0\u30da\u30fc\u30b8"
+            ],
+            "No top landing pages found.": [
+                "\u4e0a\u4f4d\u30e9\u30f3\u30c7\u30a3\u30f3\u30b0\u30da\u30fc\u30b8\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3002"
+            ],
+            "Top Referrer URLs": [
+                "\u4e0a\u4f4d\u306e\u53c2\u7167\u5143URL"
+            ],
+            "No top referrer URLs found.": [
+                "\u4e0a\u4f4d\u306e\u53c2\u7167\u5143URL\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3002"
+            ],
+            "No top selling products found.": [
+                "\u58f2\u308c\u7b4b\u5546\u54c1\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3002"
+            ],
+            "Product Name": [
+                "\u5546\u54c1\u540d"
+            ],
+            "No. of Referral": [
+                "\u7d39\u4ecb\u6570"
+            ],
+            "Affiliate Payables Overview": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u652f\u6255\u4e88\u5b9a\u306e\u6982\u8981"
+            ],
+            "Showing affiliates %1$d-%2$d": [
+                "%1$d\uff5e%2$d \u4ef6\u76ee\u306e\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u8868\u793a"
+            ],
+            "Referral statuses updated successfully!": [
+                "\u7d39\u4ecb\u306e\u30b9\u30c6\u30fc\u30bf\u30b9\u3092\u66f4\u65b0\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "Failed to update referral statuses. Please try again.": [
+                "\u7d39\u4ecb\u306e\u30b9\u30c6\u30fc\u30bf\u30b9\u306e\u66f4\u65b0\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "All Referrals": [
+                "\u3059\u3079\u3066\u306e\u7d39\u4ecb"
+            ],
+            "Search for Referral": [
+                "\u7d39\u4ecb\u3092\u691c\u7d22"
+            ],
+            "Reset Settings": [
+                "\u8a2d\u5b9a\u3092\u30ea\u30bb\u30c3\u30c8"
+            ],
+            "Saving\u2026": [
+                "\u4fdd\u5b58\u4e2d\u2026"
+            ],
+            "Save Settings": [
+                "\u8a2d\u5b9a\u3092\u4fdd\u5b58"
+            ],
+            "Failed to save settings.": [
+                "\u8a2d\u5b9a\u306e\u4fdd\u5b58\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002"
+            ],
+            "Settings reset successfully!": [
+                "\u8a2d\u5b9a\u3092\u30ea\u30bb\u30c3\u30c8\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "Failed to reset settings: %s": [
+                "\u8a2d\u5b9a\u306e\u30ea\u30bb\u30c3\u30c8\u306b\u5931\u6557\u3057\u307e\u3057\u305f: %s"
+            ],
+            "Failed to load export types.": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u30bf\u30a4\u30d7\u306e\u8aad\u307f\u8fbc\u307f\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002"
+            ],
+            "Please select export type.": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u30bf\u30a4\u30d7\u3092\u9078\u629e\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Export response missing ID": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u306e\u30ec\u30b9\u30dd\u30f3\u30b9\u306bID\u304c\u3042\u308a\u307e\u305b\u3093"
+            ],
+            "Export failed to start.": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u3092\u958b\u59cb\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002"
+            ],
+            "Export completed successfully.": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u304c\u5b8c\u4e86\u3057\u307e\u3057\u305f\u3002"
+            ],
+            "Export failed.": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002"
+            ],
+            "Download started.": [
+                "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3092\u958b\u59cb\u3057\u307e\u3057\u305f\u3002"
+            ],
+            "No download URL available.": [
+                "\u5229\u7528\u53ef\u80fd\u306a\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9URL\u304c\u3042\u308a\u307e\u305b\u3093\u3002"
+            ],
+            "Export Type": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u30bf\u30a4\u30d7"
+            ],
+            "Select export type\u2026": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u30bf\u30a4\u30d7\u3092\u9078\u629e\u2026"
+            ],
+            "Format": [
+                "\u5f62\u5f0f"
+            ],
+            "Exporting\u2026": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u4e2d\u2026"
+            ],
+            "Export Now": [
+                "\u4eca\u3059\u3050\u30a8\u30af\u30b9\u30dd\u30fc\u30c8"
+            ],
+            "Download": [
+                "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9"
+            ],
+            "Export Progress": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u306e\u9032\u6357"
+            ],
+            "Progress": [
+                "\u9032\u6357"
+            ],
+            "Records Exported": [
+                "\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u6e08\u307f\u30ec\u30b3\u30fc\u30c9\u6570"
+            ],
+            "File Size": [
+                "\u30d5\u30a1\u30a4\u30eb\u30b5\u30a4\u30ba"
+            ],
+            "Completed at": [
+                "\u5b8c\u4e86\u65e5\u6642"
+            ],
+            "Setting up your experience": [
+                "\u74b0\u5883\u3092\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u3057\u3066\u3044\u307e\u3059"
+            ],
+            "Loading page configuration\u2026": [
+                "\u30da\u30fc\u30b8\u69cb\u6210\u3092\u8aad\u307f\u8fbc\u307f\u4e2d\u2026"
+            ],
+            "Setup wizard completed successfully!": [
+                "\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u30a6\u30a3\u30b6\u30fc\u30c9\u304c\u5b8c\u4e86\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "Failed to save data: %s": [
+                "\u30c7\u30fc\u30bf\u306e\u4fdd\u5b58\u306b\u5931\u6557\u3057\u307e\u3057\u305f: %s"
+            ],
+            "Previous": [
+                "\u524d\u3078"
+            ],
+            "Next": [
+                "\u6b21\u3078"
+            ],
+            "Finish": [
+                "\u5b8c\u4e86"
+            ],
+            "Invalid file type. Only CSV, JSON, and XML files are allowed.": [
+                "\u7121\u52b9\u306a\u30d5\u30a1\u30a4\u30eb\u30bf\u30a4\u30d7\u3067\u3059\u3002CSV\u3001JSON\u3001XML\u30d5\u30a1\u30a4\u30eb\u306e\u307f\u8a31\u53ef\u3055\u308c\u3066\u3044\u307e\u3059\u3002"
+            ],
+            "File size too large. Maximum size is 10MB.": [
+                "\u30d5\u30a1\u30a4\u30eb\u30b5\u30a4\u30ba\u304c\u5927\u304d\u3059\u304e\u307e\u3059\u3002\u6700\u5927\u30b5\u30a4\u30ba\u306f10MB\u3067\u3059\u3002"
+            ],
+            "File upload failed. Please try again.": [
+                "\u30d5\u30a1\u30a4\u30eb\u306e\u30a2\u30c3\u30d7\u30ed\u30fc\u30c9\u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "-- Select --": [
+                "-- \u9078\u629e --"
+            ],
+            "No options available": [
+                "\u5229\u7528\u53ef\u80fd\u306a\u30aa\u30d7\u30b7\u30e7\u30f3\u304c\u3042\u308a\u307e\u305b\u3093"
+            ],
+            "Loading\u2026": [
+                "\u8aad\u307f\u8fbc\u307f\u4e2d\u2026"
+            ],
+            "Something went wrong. Please try again.": [
+                "\u554f\u984c\u304c\u767a\u751f\u3057\u307e\u3057\u305f\u3002\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
+            ],
+            "Plugin is now active \u2014 you're all set!": [
+                "\u30d7\u30e9\u30b0\u30a4\u30f3\u304c\u6709\u52b9\u306b\u306a\u308a\u307e\u3057\u305f \u2014 \u3053\u308c\u3067\u6e96\u5099\u5b8c\u4e86\u3067\u3059\uff01"
+            ],
+            "Activate": [
+                "\u6709\u52b9\u5316"
+            ],
+            "Install": [
+                "\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb"
+            ],
+            "Check the box to activate WooCommerce now.": [
+                "\u30c1\u30a7\u30c3\u30af\u30dc\u30c3\u30af\u30b9\u3092\u30aa\u30f3\u306b\u3057\u3066\u3001\u4eca\u3059\u3050 WooCommerce \u3092\u6709\u52b9\u5316\u3057\u307e\u3059\u3002"
+            ],
+            "Check the box to automatically install & activate WooCommerce.": [
+                "\u30c1\u30a7\u30c3\u30af\u30dc\u30c3\u30af\u30b9\u3092\u30aa\u30f3\u306b\u3057\u3066\u3001WooCommerce \u3092\u81ea\u52d5\u7684\u306b\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u3057\u3066\u6709\u52b9\u5316\u3057\u307e\u3059\u3002"
+            ],
+            "Setup wizard button\u0004Let's get started!": [
+                "\u3055\u3042\u3001\u59cb\u3081\u307e\u3057\u3087\u3046\uff01"
+            ],
+            "Setup wizard logo alt text\u0004WC Affiliate Logo": [
+                "WC Affiliate \u30ed\u30b4"
+            ],
+            "Button accessibility label\u0004Start the setup wizard": [
+                "\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u30a6\u30a3\u30b6\u30fc\u30c9\u3092\u958b\u59cb"
+            ],
+            "User skipped the setup wizard": [
+                "\u30e6\u30fc\u30b6\u30fc\u304c\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u30a6\u30a3\u30b6\u30fc\u30c9\u3092\u30b9\u30ad\u30c3\u30d7\u3057\u307e\u3057\u305f"
+            ],
+            "Transactions Overview": [
+                "\u53d6\u5f15\u306e\u6982\u8981"
+            ],
+            "Showing results %1$d-%2$d": [
+                "%1$d\uff5e%2$d \u4ef6\u76ee\u306e\u7d50\u679c\u3092\u8868\u793a"
+            ],
+            "Search for Transaction": [
+                "\u53d6\u5f15\u3092\u691c\u7d22"
+            ],
+            "Ready to grow your affiliate program?": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u30d7\u30ed\u30b0\u30e9\u30e0\u3092\u6210\u9577\u3055\u305b\u308b\u6e96\u5099\u306f\u3067\u304d\u307e\u3057\u305f\u304b\uff1f"
+            ],
+            "Join store owners who scale their programs without per-affiliate fees.": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3054\u3068\u306e\u624b\u6570\u6599\u306a\u3057\u3067\u30d7\u30ed\u30b0\u30e9\u30e0\u3092\u62e1\u5927\u3057\u3066\u3044\u308b\u30b9\u30c8\u30a2\u30aa\u30fc\u30ca\u30fc\u306e\u4ef2\u9593\u5165\u308a\u3092\u3057\u307e\u3057\u3087\u3046\u3002"
+            ],
+            "Program setup": [
+                "\u30d7\u30ed\u30b0\u30e9\u30e0\u306e\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7"
+            ],
+            "Commissions & payouts": [
+                "\u5831\u916c\u3068\u652f\u6255\u3044"
+            ],
+            "Promotion Tools": [
+                "\u30d7\u30ed\u30e2\u30fc\u30b7\u30e7\u30f3\u30c4\u30fc\u30eb"
+            ],
+            "Multi-level Commission": [
+                "\u30de\u30eb\u30c1\u30ec\u30d9\u30eb\u5831\u916c"
+            ],
+            "Turn your top affiliates into recruiters. Set up multi-tier commissions and let payouts flow automatically.": [
+                "\u512a\u79c0\u306a\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u3092\u30ea\u30af\u30eb\u30fc\u30bf\u30fc\u306b\u5909\u3048\u307e\u3057\u3087\u3046\u3002\u591a\u968e\u5c64\u306e\u5831\u916c\u3092\u8a2d\u5b9a\u3059\u308c\u3070\u3001\u652f\u6255\u3044\u306f\u81ea\u52d5\u7684\u306b\u884c\u308f\u308c\u307e\u3059\u3002"
+            ],
+            "Cross-domain Cookies": [
+                "\u30af\u30ed\u30b9\u30c9\u30e1\u30a4\u30f3Cookie"
+            ],
+            "Running multiple stores or landing pages? Cross-domain cookies make sure every referral gets tracked and credited.": [
+                "\u8907\u6570\u306e\u30b9\u30c8\u30a2\u3084\u30e9\u30f3\u30c7\u30a3\u30f3\u30b0\u30da\u30fc\u30b8\u3092\u904b\u55b6\u3057\u3066\u3044\u307e\u3059\u304b\uff1f\u30af\u30ed\u30b9\u30c9\u30e1\u30a4\u30f3Cookie\u306a\u3089\u3001\u3059\u3079\u3066\u306e\u7d39\u4ecb\u304c\u78ba\u5b9f\u306b\u8ffd\u8de1\u3055\u308c\u3001\u5831\u916c\u304c\u4ed8\u4e0e\u3055\u308c\u307e\u3059\u3002"
+            ],
+            "Auto Payouts": [
+                "\u81ea\u52d5\u652f\u6255\u3044"
+            ],
+            "Pay your affiliates without touching a spreadsheet. Auto Payouts handles all commission payouts automatically.": [
+                "\u30b9\u30d7\u30ec\u30c3\u30c9\u30b7\u30fc\u30c8\u306b\u89e6\u308c\u308b\u3053\u3068\u306a\u304f\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306b\u652f\u6255\u3048\u307e\u3059\u3002\u81ea\u52d5\u652f\u6255\u3044\u304c\u3059\u3079\u3066\u306e\u5831\u916c\u306e\u652f\u6255\u3044\u3092\u81ea\u52d5\u7684\u306b\u51e6\u7406\u3057\u307e\u3059\u3002"
+            ],
+            "Branded Shortlinks": [
+                "\u30d6\u30e9\u30f3\u30c9\u30b7\u30e7\u30fc\u30c8\u30ea\u30f3\u30af"
+            ],
+            "Give your affiliates links they're proud to share. Branded shortlinks replace long, messy URLs with clean custom slugs.": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u304c\u8a87\u308a\u3092\u6301\u3063\u3066\u5171\u6709\u3067\u304d\u308b\u30ea\u30f3\u30af\u3092\u63d0\u4f9b\u3057\u307e\u3057\u3087\u3046\u3002\u30d6\u30e9\u30f3\u30c9\u30b7\u30e7\u30fc\u30c8\u30ea\u30f3\u30af\u306f\u3001\u9577\u304f\u7169\u96d1\u306aURL\u3092\u3059\u3063\u304d\u308a\u3068\u3057\u305f\u30ab\u30b9\u30bf\u30e0\u30b9\u30e9\u30c3\u30b0\u306b\u7f6e\u304d\u63db\u3048\u307e\u3059\u3002"
+            ],
+            "Coupon Tracking": [
+                "\u30af\u30fc\u30dd\u30f3\u8ffd\u8de1"
+            ],
+            "Let influencers promote with coupon codes instead of links. Every redemption gets credited to the right affiliate.": [
+                "\u30a4\u30f3\u30d5\u30eb\u30a8\u30f3\u30b5\u30fc\u304c\u30ea\u30f3\u30af\u306e\u4ee3\u308f\u308a\u306b\u30af\u30fc\u30dd\u30f3\u30b3\u30fc\u30c9\u3067\u30d7\u30ed\u30e2\u30fc\u30b7\u30e7\u30f3\u3067\u304d\u308b\u3088\u3046\u306b\u3057\u307e\u3057\u3087\u3046\u3002\u3059\u3079\u3066\u306e\u5229\u7528\u304c\u9069\u5207\u306a\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306b\u5831\u916c\u3068\u3057\u3066\u4ed8\u4e0e\u3055\u308c\u307e\u3059\u3002"
+            ],
+            "Your affiliates need more than a link. Build professional banners they can use across blogs, social media, and emails.": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u306b\u306f\u30ea\u30f3\u30af\u4ee5\u4e0a\u306e\u3082\u306e\u304c\u5fc5\u8981\u3067\u3059\u3002\u30d6\u30ed\u30b0\u3001SNS\u3001\u30e1\u30fc\u30eb\u3067\u6d3b\u7528\u3067\u304d\u308b\u30d7\u30ed\u30d5\u30a7\u30c3\u30b7\u30e7\u30ca\u30eb\u306a\u30d0\u30ca\u30fc\u3092\u4f5c\u6210\u3057\u307e\u3057\u3087\u3046\u3002"
+            ],
+            "Turn Your Affiliate Campaigns Into a Revenue Machine": [
+                "\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u30ad\u30e3\u30f3\u30da\u30fc\u30f3\u3092\u53ce\u76ca\u30de\u30b7\u30f3\u306b\u5909\u3048\u307e\u3057\u3087\u3046"
+            ],
+            "The free WC Affiliates plugin is a solid starting point. Pro is where your affiliate program truly goes from just functional to fully unstoppable.": [
+                "\u7121\u6599\u306e WC Affiliate \u30d7\u30e9\u30b0\u30a4\u30f3\u306f\u78ba\u304b\u306a\u51fa\u767a\u70b9\u3067\u3059\u3002Pro\u306f\u3001\u30a2\u30d5\u30a3\u30ea\u30a8\u30a4\u30c8\u30d7\u30ed\u30b0\u30e9\u30e0\u3092\u5358\u306b\u6a5f\u80fd\u3059\u308b\u3060\u3051\u306e\u72b6\u614b\u304b\u3089\u3001\u5b8c\u5168\u306b\u624b\u304c\u4ed8\u3051\u3089\u308c\u306a\u3044\u307b\u3069\u5f37\u529b\u306a\u72b6\u614b\u3078\u3068\u5f15\u304d\u4e0a\u3052\u307e\u3059\u3002"
+            ],
+            "Pricing starts from $129\/year": [
+                "\u4fa1\u683c\u306f\u5e74\u9593 $129 \u304b\u3089"
+            ],
+            "Personal": [
+                "\u30d1\u30fc\u30bd\u30ca\u30eb"
+            ],
+            "Professional": [
+                "\u30d7\u30ed\u30d5\u30a7\u30c3\u30b7\u30e7\u30ca\u30eb"
+            ],
+            "Agency": [
+                "\u30a8\u30fc\u30b8\u30a7\u30f3\u30b7\u30fc"
+            ],
+            "Trusted by WooCommerce Sellers Running Real Programs": [
+                "\u5b9f\u969b\u306b\u30d7\u30ed\u30b0\u30e9\u30e0\u3092\u904b\u55b6\u3059\u308b WooCommerce \u8ca9\u58f2\u8005\u306b\u4fe1\u983c\u3055\u308c\u3066\u3044\u307e\u3059"
+            ],
+            "Hrs": [
+                "\u6642\u9593"
+            ],
+            "Min": [
+                "\u5206"
+            ],
+            "Sec": [
+                "\u79d2"
+            ],
+            "Close": [
+                "\u9589\u3058\u308b"
+            ],
+            "Offer expired": [
+                "\u30aa\u30d5\u30a1\u30fc\u306f\u7d42\u4e86\u3057\u307e\u3057\u305f"
+            ],
+            "Offer ends July 19": [
+                "\u30aa\u30d5\u30a1\u30fc\u306f7\u670819\u65e5\u306b\u7d42\u4e86"
+            ],
+            "Get 48% Off \u2014 View Pricing \u2192": [
+                "48%OFF\u3092\u5165\u624b \u2014 \u4fa1\u683c\u3092\u898b\u308b \u2192"
+            ],
+            "No thanks, I don't want a discount": [
+                "\u3044\u3044\u3048\u3001\u5272\u5f15\u306f\u5fc5\u8981\u3042\u308a\u307e\u305b\u3093"
+            ],
+            "Are you sure you want to delete the selected visits?": [
+                "\u9078\u629e\u3057\u305f\u8a2a\u554f\u3092\u524a\u9664\u3057\u3066\u3082\u3088\u308d\u3057\u3044\u3067\u3059\u304b\uff1f"
+            ],
+            "Visits Overview": [
+                "\u8a2a\u554f\u306e\u6982\u8981"
+            ],
+            "Delete": [
+                "\u524a\u9664"
+            ],
+            "Search Visits": [
+                "\u8a2a\u554f\u3092\u691c\u7d22"
+            ],
+            "Bulk Action": [
+                "\u4e00\u62ec\u64cd\u4f5c"
+            ],
+            "Button": [
+                "\u30dc\u30bf\u30f3"
+            ],
+            "Enjoy Pro Features": [
+                "Pro\u6a5f\u80fd\u3092\u304a\u697d\u3057\u307f\u304f\u3060\u3055\u3044"
+            ],
+            "Loading chart\u2026": [
+                "\u30c1\u30e3\u30fc\u30c8\u3092\u8aad\u307f\u8fbc\u307f\u4e2d\u2026"
+            ],
+            "Error Loading Chart": [
+                "\u30c1\u30e3\u30fc\u30c8\u306e\u8aad\u307f\u8fbc\u307f\u30a8\u30e9\u30fc"
+            ],
+            "Copy link": [
+                "\u30ea\u30f3\u30af\u3092\u30b3\u30d4\u30fc"
+            ],
+            "Copied!": [
+                "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f\uff01"
+            ],
+            "%d selected": [
+                "%d\u4ef6\u3092\u9078\u629e\u4e2d"
+            ],
+            "Get Help": [
+                "\u30d8\u30eb\u30d7\u3092\u898b\u308b"
+            ],
+            "Join Community": [
+                "\u30b3\u30df\u30e5\u30cb\u30c6\u30a3\u306b\u53c2\u52a0"
+            ],
+            "Select Media": [
+                "\u30e1\u30c7\u30a3\u30a2\u3092\u9078\u629e"
+            ],
+            "Upload Media": [
+                "\u30e1\u30c7\u30a3\u30a2\u3092\u30a2\u30c3\u30d7\u30ed\u30fc\u30c9"
+            ],
+            "Search\u2026": [
+                "\u691c\u7d22\u2026"
+            ],
+            "Filter": [
+                "\u30d5\u30a3\u30eb\u30bf\u30fc"
+            ],
+            "Reset": [
+                "\u30ea\u30bb\u30c3\u30c8"
+            ],
+            "All": [
+                "\u3059\u3079\u3066"
+            ]
+        }
+    }
+}

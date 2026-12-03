@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Codexpert\\WC_Affiliate\\' => array($baseDir . '/src'),
+    'WC_Affiliate\\' => array($baseDir . '/app'),
 );

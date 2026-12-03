@@ -1,0 +1,987 @@
+{
+    "translation-revision-date": "2026-07-23 11:08+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/admin-dashboard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "pt_BR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "First Name": [
+                "Nome"
+            ],
+            "Last Name": [
+                "Sobrenome"
+            ],
+            "Username": [
+                "Nome de usu\u00e1rio"
+            ],
+            "Email": [
+                "E-mail"
+            ],
+            "Password": [
+                "Senha"
+            ],
+            "Affiliate marked as paid successfully!": [
+                "Afiliado marcado como pago com sucesso!"
+            ],
+            "Password must be at least 8 characters long.": [
+                "A senha deve ter pelo menos 8 caracteres."
+            ],
+            "Documentation": [
+                "Documenta\u00e7\u00e3o"
+            ],
+            "Products": [
+                "Produtos"
+            ],
+            "Visits": [
+                "Visitas"
+            ],
+            "Referrals": [
+                "Indica\u00e7\u00f5es"
+            ],
+            "Pending": [
+                "Pendente"
+            ],
+            "Active": [
+                "Ativo"
+            ],
+            "Rejected": [
+                "Rejeitado"
+            ],
+            "Suspended": [
+                "Suspenso"
+            ],
+            "Affiliate": [
+                "Afiliado"
+            ],
+            "Order Total": [
+                "Total do pedido"
+            ],
+            "Commission Type": [
+                "Tipo de comiss\u00e3o"
+            ],
+            "Commission Amount": [
+                "Valor da comiss\u00e3o"
+            ],
+            "Cancelled": [
+                "Cancelado"
+            ],
+            "Days": [
+                "Dias"
+            ],
+            "ID": [
+                "ID"
+            ],
+            "Multilevel Commission": [
+                "Comiss\u00e3o multin\u00edvel"
+            ],
+            "Learn More": [
+                "Saiba mais"
+            ],
+            "Message": [
+                "Mensagem"
+            ],
+            "Paid": [
+                "Pago"
+            ],
+            "Welcome to WC Affiliate": [
+                "Bem-vindo ao WC Affiliate"
+            ],
+            "Skip": [
+                "Pular"
+            ],
+            "Percentage": [
+                "Percentual"
+            ],
+            "Fixed Amount": [
+                "Valor fixo"
+            ],
+            "Upgrade to Pro": [
+                "Fa\u00e7a upgrade para o Pro"
+            ],
+            "Approved": [
+                "Aprovado"
+            ],
+            "Converted": [
+                "Convertido"
+            ],
+            "Affiliate Status": [
+                "Status do afiliado"
+            ],
+            "Site Default": [
+                "Padr\u00e3o do site"
+            ],
+            "Apply": [
+                "Inscrever-se"
+            ],
+            "Something went wrong": [
+                "Algo deu errado"
+            ],
+            "An unexpected error occurred. Please try refreshing the page.": [
+                "Ocorreu um erro inesperado. Tente atualizar a p\u00e1gina."
+            ],
+            "Reload page": [
+                "Recarregar a p\u00e1gina"
+            ],
+            "No conversion data available for the selected period.": [
+                "Nenhum dado de convers\u00e3o dispon\u00edvel para o per\u00edodo selecionado."
+            ],
+            "Conversions": [
+                "Convers\u00f5es"
+            ],
+            "Not Converted": [
+                "N\u00e3o convertido"
+            ],
+            "No data available for the selected filters": [
+                "Nenhum dado dispon\u00edvel para os filtros selecionados"
+            ],
+            "Select Types": [
+                "Selecionar tipos"
+            ],
+            "No chart types available": [
+                "Nenhum tipo de gr\u00e1fico dispon\u00edvel"
+            ],
+            "Affiliate status updated successfully!": [
+                "Status do afiliado atualizado com sucesso!"
+            ],
+            "Failed to update affiliate status. Please try again.": [
+                "Falha ao atualizar o status do afiliado. Tente novamente."
+            ],
+            "Select status": [
+                "Selecionar status"
+            ],
+            "Referral status updated successfully!": [
+                "Status da indica\u00e7\u00e3o atualizado com sucesso!"
+            ],
+            "Failed to update referral status.": [
+                "Falha ao atualizar o status da indica\u00e7\u00e3o."
+            ],
+            "Password must contain at least one lowercase letter.": [
+                "A senha deve conter pelo menos uma letra min\u00fascula."
+            ],
+            "Password must contain at least one uppercase letter.": [
+                "A senha deve conter pelo menos uma letra mai\u00fascula."
+            ],
+            "Password must contain at least one number.": [
+                "A senha deve conter pelo menos um n\u00famero."
+            ],
+            "Failed to load users. Please try again.": [
+                "Falha ao carregar os usu\u00e1rios. Tente novamente."
+            ],
+            "Please select a user.": [
+                "Selecione um usu\u00e1rio."
+            ],
+            "Please enter the first name.": [
+                "Digite o nome."
+            ],
+            "Please enter the last name.": [
+                "Digite o sobrenome."
+            ],
+            "Please enter the Username.": [
+                "Digite o nome de usu\u00e1rio."
+            ],
+            "Please enter the email address.": [
+                "Digite o endere\u00e7o de e-mail."
+            ],
+            "Please enter a valid email address.": [
+                "Digite um endere\u00e7o de e-mail v\u00e1lido."
+            ],
+            "Please enter the password.": [
+                "Digite a senha."
+            ],
+            "Password does not meet requirements.": [
+                "A senha n\u00e3o atende aos requisitos."
+            ],
+            "Please select an affiliate status.": [
+                "Selecione um status de afiliado."
+            ],
+            "Please select a commission type.": [
+                "Selecione um tipo de comiss\u00e3o."
+            ],
+            "Please enter a valid commission amount (0 or greater).": [
+                "Digite um valor de comiss\u00e3o v\u00e1lido (0 ou maior)."
+            ],
+            "Failed to create user account.": [
+                "Falha ao criar a conta de usu\u00e1rio."
+            ],
+            "Affiliate created successfully!": [
+                "Afiliado criado com sucesso!"
+            ],
+            "An error occurred while creating the affiliate.": [
+                "Ocorreu um erro ao criar o afiliado."
+            ],
+            "Existing User": [
+                "Usu\u00e1rio existente"
+            ],
+            "New User": [
+                "Novo usu\u00e1rio"
+            ],
+            "Select User": [
+                "Selecionar usu\u00e1rio"
+            ],
+            "Loading users\u2026": [
+                "Carregando usu\u00e1rios\u2026"
+            ],
+            "No non-affiliate users available": [
+                "Nenhum usu\u00e1rio n\u00e3o afiliado dispon\u00edvel"
+            ],
+            "Enter First Name": [
+                "Digite o nome"
+            ],
+            "Enter Last Name": [
+                "Digite o sobrenome"
+            ],
+            "Enter Username": [
+                "Digite o nome de usu\u00e1rio"
+            ],
+            "Enter Email Address": [
+                "Digite o endere\u00e7o de e-mail"
+            ],
+            "Enter Password": [
+                "Digite a senha"
+            ],
+            "Password must be at least 8 characters with uppercase, lowercase, and number.": [
+                "A senha deve ter pelo menos 8 caracteres, com letra mai\u00fascula, min\u00fascula e n\u00famero."
+            ],
+            "Select Affiliate Status": [
+                "Selecionar status do afiliado"
+            ],
+            "Select Commission Type": [
+                "Selecionar tipo de comiss\u00e3o"
+            ],
+            "0.00": [
+                "0,00"
+            ],
+            "Cancel": [
+                "Cancelar"
+            ],
+            "Creating\u2026": [
+                "Criando\u2026"
+            ],
+            "Create Affiliate": [
+                "Criar afiliado"
+            ],
+            "Add New": [
+                "Adicionar novo"
+            ],
+            "Failed to load user data.": [
+                "Falha ao carregar os dados do usu\u00e1rio."
+            ],
+            "First name is required.": [
+                "O nome \u00e9 obrigat\u00f3rio."
+            ],
+            "Last name is required.": [
+                "O sobrenome \u00e9 obrigat\u00f3rio."
+            ],
+            "Affiliate updated successfully!": [
+                "Afiliado atualizado com sucesso!"
+            ],
+            "An error occurred while updating the affiliate.": [
+                "Ocorreu um erro ao atualizar o afiliado."
+            ],
+            "Edit Affiliate": [
+                "Editar afiliado"
+            ],
+            "Display Name": [
+                "Nome de exibi\u00e7\u00e3o"
+            ],
+            "Select Display Name Format": [
+                "Selecionar formato do nome de exibi\u00e7\u00e3o"
+            ],
+            "Updating\u2026": [
+                "Atualizando\u2026"
+            ],
+            "Update Affiliate": [
+                "Atualizar afiliado"
+            ],
+            "Security token missing. Please refresh the page.": [
+                "Token de seguran\u00e7a ausente. Atualize a p\u00e1gina."
+            ],
+            "Unknown error occurred": [
+                "Ocorreu um erro desconhecido"
+            ],
+            "Failed to dismiss notice: %s": [
+                "Falha ao dispensar o aviso: %s"
+            ],
+            "Failed to fetch user data: %s": [
+                "Falha ao buscar os dados do usu\u00e1rio: %s"
+            ],
+            "Notice icon": [
+                "\u00cdcone de aviso"
+            ],
+            "Congratulations, %s!": [
+                "Parab\u00e9ns, %s!"
+            ],
+            "there": [
+                "pessoal"
+            ],
+            "Your affiliate program is now live. It's time to start assembling your network. Share the": [
+                "Seu programa de afiliados agora est\u00e1 no ar. \u00c9 hora de come\u00e7ar a formar sua rede. Compartilhe o"
+            ],
+            "Open affiliate signup form in new tab": [
+                "Abrir o formul\u00e1rio de inscri\u00e7\u00e3o de afiliados em uma nova aba"
+            ],
+            "affiliate signup form link": [
+                "link do formul\u00e1rio de inscri\u00e7\u00e3o de afiliados"
+            ],
+            "and bring in your first affiliate.": [
+                "e traga seu primeiro afiliado."
+            ],
+            "Dismiss notice": [
+                "Dispensar aviso"
+            ],
+            "Name": [
+                "Nome"
+            ],
+            "-": [
+                "-"
+            ],
+            "Registered On": [
+                "Cadastrado em"
+            ],
+            "Status": [
+                "Status"
+            ],
+            "Applied On": [
+                "Inscrito em"
+            ],
+            "Referred By": [
+                "Indicado por"
+            ],
+            "Actions": [
+                "A\u00e7\u00f5es"
+            ],
+            "Review": [
+                "Analisar"
+            ],
+            "Details": [
+                "Detalhes"
+            ],
+            "Reports": [
+                "Relat\u00f3rios"
+            ],
+            "No affiliates found.": [
+                "Nenhum afiliado encontrado."
+            ],
+            "Failed to mark as paid. Please try again.": [
+                "Falha ao marcar como pago. Tente novamente."
+            ],
+            "Mark as Paid": [
+                "Marcar como pago"
+            ],
+            "Affiliate ID": [
+                "ID do afiliado"
+            ],
+            "Payment Method": [
+                "M\u00e9todo de pagamento"
+            ],
+            "Select Payment Method": [
+                "Selecionar m\u00e9todo de pagamento"
+            ],
+            "No payment methods available": [
+                "Nenhum m\u00e9todo de pagamento dispon\u00edvel"
+            ],
+            "Earnings": [
+                "Ganhos"
+            ],
+            "Payable": [
+                "A pagar"
+            ],
+            "Transaction ID": [
+                "ID da transa\u00e7\u00e3o"
+            ],
+            "Enter transaction ID (optional)": [
+                "Digite o ID da transa\u00e7\u00e3o (opcional)"
+            ],
+            "Add Payout Entry": [
+                "Adicionar registro de pagamento"
+            ],
+            "Requested": [
+                "Solicitado"
+            ],
+            "Unpaid Referrals": [
+                "Indica\u00e7\u00f5es n\u00e3o pagas"
+            ],
+            "Unpaid Amount": [
+                "Valor n\u00e3o pago"
+            ],
+            "Total Earnings": [
+                "Ganhos totais"
+            ],
+            "Total Sales": [
+                "Vendas totais"
+            ],
+            "Last Activity": [
+                "\u00daltima atividade"
+            ],
+            "Action": [
+                "A\u00e7\u00e3o"
+            ],
+            "Pay": [
+                "Pagar"
+            ],
+            "Mark Paid": [
+                "Marcar como pago"
+            ],
+            "No payables found": [
+                "Nenhum valor a pagar encontrado"
+            ],
+            "Affiliate payout processed successfully!": [
+                "Pagamento ao afiliado processado com sucesso!"
+            ],
+            "Failed to process payout. Please try again.": [
+                "Falha ao processar o pagamento. Tente novamente."
+            ],
+            "Process Payout to": [
+                "Processar pagamento para"
+            ],
+            "Bank Details ": [
+                "Dados banc\u00e1rios "
+            ],
+            "Payment Method Not Configured": [
+                "M\u00e9todo de pagamento n\u00e3o configurado"
+            ],
+            "This affiliate does not have a payment method configured. Please configure a payment method before processing the payout.": [
+                "Este afiliado n\u00e3o tem um m\u00e9todo de pagamento configurado. Configure um m\u00e9todo de pagamento antes de processar o pagamento."
+            ],
+            "Confirm Payout": [
+                "Confirmar pagamento"
+            ],
+            "Sale": [
+                "Venda"
+            ],
+            "Recurring": [
+                "Recorrente"
+            ],
+            "Signup": [
+                "Cadastro"
+            ],
+            "Lead": [
+                "Lead"
+            ],
+            "Commission": [
+                "Comiss\u00e3o"
+            ],
+            "Type": [
+                "Tipo"
+            ],
+            "Visit": [
+                "Visita"
+            ],
+            "Order": [
+                "Pedido"
+            ],
+            "Date & Time": [
+                "Data e hora"
+            ],
+            "No referrals found": [
+                "Nenhuma indica\u00e7\u00e3o encontrada"
+            ],
+            "Affiliate Name": [
+                "Nome do afiliado"
+            ],
+            "Paid Amount": [
+                "Valor pago"
+            ],
+            "Requested At": [
+                "Solicitado em"
+            ],
+            "Processed Date & Time": [
+                "Data e hora do processamento"
+            ],
+            "No transactions found": [
+                "Nenhuma transa\u00e7\u00e3o encontrada"
+            ],
+            "Transaction #21": [
+                "Transa\u00e7\u00e3o n\u00ba 21"
+            ],
+            "Update affiliate transaction details and payment information": [
+                "Atualize os detalhes da transa\u00e7\u00e3o e as informa\u00e7\u00f5es de pagamento do afiliado"
+            ],
+            "Affiliate name": [
+                "Nome do afiliado"
+            ],
+            "Payment method": [
+                "M\u00e9todo de pagamento"
+            ],
+            "Payment amount": [
+                "Valor do pagamento"
+            ],
+            "Update Transaction": [
+                "Atualizar transa\u00e7\u00e3o"
+            ],
+            "Are you sure you want to delete this visit?": [
+                "Tem certeza de que deseja excluir esta visita?"
+            ],
+            "page URL": [
+                "URL da p\u00e1gina"
+            ],
+            "Referrer URL": [
+                "URL do referenciador"
+            ],
+            "Campaign": [
+                "Campanha"
+            ],
+            "IP Address": [
+                "Endere\u00e7o IP"
+            ],
+            "No visits found": [
+                "Nenhuma visita encontrada"
+            ],
+            "Commissions": [
+                "Comiss\u00f5es"
+            ],
+            "Sales": [
+                "Vendas"
+            ],
+            "Order ID": [
+                "ID do pedido"
+            ],
+            "Recent Activity": [
+                "Atividade recente"
+            ],
+            "No recent activity found.": [
+                "Nenhuma atividade recente encontrada."
+            ],
+            "Recent Referrals": [
+                "Indica\u00e7\u00f5es recentes"
+            ],
+            "Recent Visits": [
+                "Visitas recentes"
+            ],
+            "Loading affiliate details\u2026": [
+                "Carregando detalhes do afiliado\u2026"
+            ],
+            "Referred by": [
+                "Indicado por"
+            ],
+            "Website": [
+                "Site"
+            ],
+            "Promotion": [
+                "Divulga\u00e7\u00e3o"
+            ],
+            "Write your review message here\u2026": [
+                "Escreva sua mensagem de an\u00e1lise aqui\u2026"
+            ],
+            "Affiliate rejected!": [
+                "Afiliado rejeitado!"
+            ],
+            "Reject": [
+                "Rejeitar"
+            ],
+            "Affiliate approved!": [
+                "Afiliado aprovado!"
+            ],
+            "Failed to update affiliate statuses. Please try again.": [
+                "Falha ao atualizar os status dos afiliados. Tente novamente."
+            ],
+            "All Affiliates": [
+                "Todos os afiliados"
+            ],
+            "Set Status": [
+                "Definir status"
+            ],
+            "Search for Affiliate": [
+                "Buscar afiliado"
+            ],
+            "Search": [
+                "Buscar"
+            ],
+            "Banner Builder": [
+                "Construtor de banners"
+            ],
+            "Let your affiliates promote the banners you create on different occasions.": [
+                "Deixe seus afiliados divulgarem os banners que voc\u00ea cria para diferentes ocasi\u00f5es."
+            ],
+            "A simple upgrade to pro unlocks features like Multilevel Affiliate Commission, one key step to increased sales.": [
+                "Um simples upgrade para o Pro desbloqueia recursos como a comiss\u00e3o de afiliado multin\u00edvel, um passo essencial para aumentar as vendas."
+            ],
+            "Referral": [
+                "Indica\u00e7\u00e3o"
+            ],
+            "No recent referrals found.": [
+                "Nenhuma indica\u00e7\u00e3o recente encontrada."
+            ],
+            "Landing URL": [
+                "URL de destino"
+            ],
+            "Referral\/Visit": [
+                "Indica\u00e7\u00e3o\/Visita"
+            ],
+            "Active Affiliates": [
+                "Afiliados ativos"
+            ],
+            "Total Visits": [
+                "Total de visitas"
+            ],
+            "Total Referrals": [
+                "Total de indica\u00e7\u00f5es"
+            ],
+            "Total Commissions": [
+                "Total de comiss\u00f5es"
+            ],
+            "Paid Commissions": [
+                "Comiss\u00f5es pagas"
+            ],
+            "Unpaid Commissions": [
+                "Comiss\u00f5es n\u00e3o pagas"
+            ],
+            "Top Affiliates": [
+                "Principais afiliados"
+            ],
+            "No top affiliates found.": [
+                "Nenhum afiliado em destaque encontrado."
+            ],
+            "Top Landing Pages": [
+                "Principais p\u00e1ginas de destino"
+            ],
+            "No top landing pages found.": [
+                "Nenhuma p\u00e1gina de destino em destaque encontrada."
+            ],
+            "Top Referrer URLs": [
+                "Principais URLs de referenciadores"
+            ],
+            "No top referrer URLs found.": [
+                "Nenhuma URL de referenciador em destaque encontrada."
+            ],
+            "No top selling products found.": [
+                "Nenhum produto mais vendido encontrado."
+            ],
+            "Product Name": [
+                "Nome do produto"
+            ],
+            "No. of Referral": [
+                "N\u00ba de indica\u00e7\u00f5es"
+            ],
+            "Affiliate Payables Overview": [
+                "Vis\u00e3o geral dos valores a pagar aos afiliados"
+            ],
+            "Showing affiliates %1$d-%2$d": [
+                "Exibindo afiliados %1$d-%2$d"
+            ],
+            "Referral statuses updated successfully!": [
+                "Status das indica\u00e7\u00f5es atualizados com sucesso!"
+            ],
+            "Failed to update referral statuses. Please try again.": [
+                "Falha ao atualizar os status das indica\u00e7\u00f5es. Tente novamente."
+            ],
+            "All Referrals": [
+                "Todas as indica\u00e7\u00f5es"
+            ],
+            "Search for Referral": [
+                "Buscar indica\u00e7\u00e3o"
+            ],
+            "Reset Settings": [
+                "Redefinir configura\u00e7\u00f5es"
+            ],
+            "Saving\u2026": [
+                "Salvando\u2026"
+            ],
+            "Save Settings": [
+                "Salvar configura\u00e7\u00f5es"
+            ],
+            "Failed to save settings.": [
+                "Falha ao salvar as configura\u00e7\u00f5es."
+            ],
+            "Settings reset successfully!": [
+                "Configura\u00e7\u00f5es redefinidas com sucesso!"
+            ],
+            "Failed to reset settings: %s": [
+                "Falha ao redefinir as configura\u00e7\u00f5es: %s"
+            ],
+            "Failed to load export types.": [
+                "Falha ao carregar os tipos de exporta\u00e7\u00e3o."
+            ],
+            "Please select export type.": [
+                "Selecione o tipo de exporta\u00e7\u00e3o."
+            ],
+            "Export response missing ID": [
+                "Resposta da exporta\u00e7\u00e3o sem ID"
+            ],
+            "Export failed to start.": [
+                "Falha ao iniciar a exporta\u00e7\u00e3o."
+            ],
+            "Export completed successfully.": [
+                "Exporta\u00e7\u00e3o conclu\u00edda com sucesso."
+            ],
+            "Export failed.": [
+                "Falha na exporta\u00e7\u00e3o."
+            ],
+            "Download started.": [
+                "Download iniciado."
+            ],
+            "No download URL available.": [
+                "Nenhuma URL de download dispon\u00edvel."
+            ],
+            "Export Type": [
+                "Tipo de exporta\u00e7\u00e3o"
+            ],
+            "Select export type\u2026": [
+                "Selecionar tipo de exporta\u00e7\u00e3o\u2026"
+            ],
+            "Format": [
+                "Formato"
+            ],
+            "Exporting\u2026": [
+                "Exportando\u2026"
+            ],
+            "Export Now": [
+                "Exportar agora"
+            ],
+            "Download": [
+                "Baixar"
+            ],
+            "Export Progress": [
+                "Progresso da exporta\u00e7\u00e3o"
+            ],
+            "Progress": [
+                "Progresso"
+            ],
+            "Records Exported": [
+                "Registros exportados"
+            ],
+            "File Size": [
+                "Tamanho do arquivo"
+            ],
+            "Completed at": [
+                "Conclu\u00eddo em"
+            ],
+            "Setting up your experience": [
+                "Preparando sua experi\u00eancia"
+            ],
+            "Loading page configuration\u2026": [
+                "Carregando a configura\u00e7\u00e3o da p\u00e1gina\u2026"
+            ],
+            "Setup wizard completed successfully!": [
+                "Assistente de configura\u00e7\u00e3o conclu\u00eddo com sucesso!"
+            ],
+            "Failed to save data: %s": [
+                "Falha ao salvar os dados: %s"
+            ],
+            "Previous": [
+                "Anterior"
+            ],
+            "Next": [
+                "Pr\u00f3ximo"
+            ],
+            "Finish": [
+                "Concluir"
+            ],
+            "Invalid file type. Only CSV, JSON, and XML files are allowed.": [
+                "Tipo de arquivo inv\u00e1lido. Apenas arquivos CSV, JSON e XML s\u00e3o permitidos."
+            ],
+            "File size too large. Maximum size is 10MB.": [
+                "Arquivo muito grande. O tamanho m\u00e1ximo \u00e9 10MB."
+            ],
+            "File upload failed. Please try again.": [
+                "Falha no envio do arquivo. Tente novamente."
+            ],
+            "-- Select --": [
+                "-- Selecione --"
+            ],
+            "No options available": [
+                "Nenhuma op\u00e7\u00e3o dispon\u00edvel"
+            ],
+            "Loading\u2026": [
+                "Carregando\u2026"
+            ],
+            "Something went wrong. Please try again.": [
+                "Algo deu errado. Tente novamente."
+            ],
+            "Plugin is now active \u2014 you're all set!": [
+                "O plugin agora est\u00e1 ativo \u2014 tudo pronto!"
+            ],
+            "Activate": [
+                "Ativar"
+            ],
+            "Install": [
+                "Instalar"
+            ],
+            "Check the box to activate WooCommerce now.": [
+                "Marque a caixa para ativar o WooCommerce agora."
+            ],
+            "Check the box to automatically install & activate WooCommerce.": [
+                "Marque a caixa para instalar e ativar o WooCommerce automaticamente."
+            ],
+            "Setup wizard button\u0004Let's get started!": [
+                "Vamos come\u00e7ar!"
+            ],
+            "Setup wizard logo alt text\u0004WC Affiliate Logo": [
+                "Logotipo do WC Affiliate"
+            ],
+            "Button accessibility label\u0004Start the setup wizard": [
+                "Iniciar o assistente de configura\u00e7\u00e3o"
+            ],
+            "User skipped the setup wizard": [
+                "O usu\u00e1rio ignorou o assistente de configura\u00e7\u00e3o"
+            ],
+            "Transactions Overview": [
+                "Vis\u00e3o geral das transa\u00e7\u00f5es"
+            ],
+            "Showing results %1$d-%2$d": [
+                "Exibindo resultados %1$d-%2$d"
+            ],
+            "Search for Transaction": [
+                "Buscar transa\u00e7\u00e3o"
+            ],
+            "Ready to grow your affiliate program?": [
+                "Pronto para fazer seu programa de afiliados crescer?"
+            ],
+            "Join store owners who scale their programs without per-affiliate fees.": [
+                "Junte-se aos lojistas que expandem seus programas sem taxas por afiliado."
+            ],
+            "Program setup": [
+                "Configura\u00e7\u00e3o do programa"
+            ],
+            "Commissions & payouts": [
+                "Comiss\u00f5es e pagamentos"
+            ],
+            "Promotion Tools": [
+                "Ferramentas de divulga\u00e7\u00e3o"
+            ],
+            "Multi-level Commission": [
+                "Comiss\u00e3o multin\u00edvel"
+            ],
+            "Turn your top affiliates into recruiters. Set up multi-tier commissions and let payouts flow automatically.": [
+                "Transforme seus melhores afiliados em recrutadores. Configure comiss\u00f5es em v\u00e1rios n\u00edveis e deixe os pagamentos flu\u00edrem automaticamente."
+            ],
+            "Cross-domain Cookies": [
+                "Cookies entre dom\u00ednios"
+            ],
+            "Running multiple stores or landing pages? Cross-domain cookies make sure every referral gets tracked and credited.": [
+                "Tem v\u00e1rias lojas ou p\u00e1ginas de destino? Os cookies entre dom\u00ednios garantem que cada indica\u00e7\u00e3o seja rastreada e creditada."
+            ],
+            "Auto Payouts": [
+                "Pagamentos autom\u00e1ticos"
+            ],
+            "Pay your affiliates without touching a spreadsheet. Auto Payouts handles all commission payouts automatically.": [
+                "Pague seus afiliados sem mexer em planilhas. Os pagamentos autom\u00e1ticos cuidam de todos os pagamentos de comiss\u00e3o automaticamente."
+            ],
+            "Branded Shortlinks": [
+                "Links curtos personalizados"
+            ],
+            "Give your affiliates links they're proud to share. Branded shortlinks replace long, messy URLs with clean custom slugs.": [
+                "Ofere\u00e7a aos seus afiliados links que eles ter\u00e3o orgulho de compartilhar. Os links curtos personalizados substituem URLs longas e confusas por slugs personalizados e limpos."
+            ],
+            "Coupon Tracking": [
+                "Rastreamento de cupons"
+            ],
+            "Let influencers promote with coupon codes instead of links. Every redemption gets credited to the right affiliate.": [
+                "Deixe os influenciadores divulgarem com c\u00f3digos de cupom em vez de links. Cada resgate \u00e9 creditado ao afiliado correto."
+            ],
+            "Your affiliates need more than a link. Build professional banners they can use across blogs, social media, and emails.": [
+                "Seus afiliados precisam de mais do que um link. Crie banners profissionais que eles podem usar em blogs, redes sociais e e-mails."
+            ],
+            "Turn Your Affiliate Campaigns Into a Revenue Machine": [
+                "Transforme suas campanhas de afiliados em uma m\u00e1quina de receita"
+            ],
+            "The free WC Affiliates plugin is a solid starting point. Pro is where your affiliate program truly goes from just functional to fully unstoppable.": [
+                "O plugin gratuito WC Affiliate \u00e9 um \u00f3timo ponto de partida. \u00c9 no Pro que seu programa de afiliados realmente deixa de ser apenas funcional para se tornar impar\u00e1vel."
+            ],
+            "Pricing starts from $129\/year": [
+                "Os pre\u00e7os come\u00e7am em US$ 129\/ano"
+            ],
+            "Personal": [
+                "Pessoal"
+            ],
+            "Professional": [
+                "Profissional"
+            ],
+            "Agency": [
+                "Ag\u00eancia"
+            ],
+            "Trusted by WooCommerce Sellers Running Real Programs": [
+                "Escolhido por vendedores WooCommerce que administram programas reais"
+            ],
+            "Hrs": [
+                "Horas"
+            ],
+            "Min": [
+                "Min"
+            ],
+            "Sec": [
+                "Seg"
+            ],
+            "Close": [
+                "Fechar"
+            ],
+            "Offer expired": [
+                "Oferta expirada"
+            ],
+            "Offer ends July 19": [
+                "A oferta termina em 19 de julho"
+            ],
+            "Get 48% Off \u2014 View Pricing \u2192": [
+                "Garanta 48% de desconto \u2014 Ver pre\u00e7os \u2192"
+            ],
+            "No thanks, I don't want a discount": [
+                "N\u00e3o, obrigado, n\u00e3o quero desconto"
+            ],
+            "Are you sure you want to delete the selected visits?": [
+                "Tem certeza de que deseja excluir as visitas selecionadas?"
+            ],
+            "Visits Overview": [
+                "Vis\u00e3o geral das visitas"
+            ],
+            "Delete": [
+                "Excluir"
+            ],
+            "Search Visits": [
+                "Buscar visitas"
+            ],
+            "Bulk Action": [
+                "A\u00e7\u00e3o em massa"
+            ],
+            "Button": [
+                "Bot\u00e3o"
+            ],
+            "Enjoy Pro Features": [
+                "Aproveite os recursos Pro"
+            ],
+            "Loading chart\u2026": [
+                "Carregando o gr\u00e1fico\u2026"
+            ],
+            "Error Loading Chart": [
+                "Erro ao carregar o gr\u00e1fico"
+            ],
+            "Copy link": [
+                "Copiar link"
+            ],
+            "Copied!": [
+                "Copiado!"
+            ],
+            "%d selected": [
+                "%d selecionado(s)"
+            ],
+            "Get Help": [
+                "Obter ajuda"
+            ],
+            "Join Community": [
+                "Entrar na comunidade"
+            ],
+            "Select Media": [
+                "Selecionar m\u00eddia"
+            ],
+            "Upload Media": [
+                "Enviar m\u00eddia"
+            ],
+            "Search\u2026": [
+                "Buscar\u2026"
+            ],
+            "Filter": [
+                "Filtrar"
+            ],
+            "Reset": [
+                "Redefinir"
+            ],
+            "All": [
+                "Todos"
+            ]
+        }
+    }
+}

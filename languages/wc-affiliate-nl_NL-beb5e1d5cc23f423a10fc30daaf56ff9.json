@@ -1,0 +1,54 @@
+{
+    "translation-revision-date": "2026-07-23 12:00+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/utilities.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "nl_NL",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Visits": [
+                "Bezoeken"
+            ],
+            "Referrals": [
+                "Verwijzingen"
+            ],
+            "Earnings": [
+                "Verdiensten"
+            ],
+            "Today": [
+                "Vandaag"
+            ],
+            "This Week": [
+                "Deze week"
+            ],
+            "Last 7 Days": [
+                "Laatste 7 dagen"
+            ],
+            "Last 14 Days": [
+                "Laatste 14 dagen"
+            ],
+            "Last 30 Days": [
+                "Laatste 30 dagen"
+            ],
+            "Last 90 Days": [
+                "Laatste 90 dagen"
+            ],
+            "This Month": [
+                "Deze maand"
+            ],
+            "Last Month": [
+                "Vorige maand"
+            ],
+            "This Year": [
+                "Dit jaar"
+            ],
+            "Last Year": [
+                "Vorig jaar"
+            ]
+        }
+    }
+}

@@ -1,0 +1,462 @@
+{
+    "translation-revision-date": "2026-07-23 12:00+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/affiliate-dashboard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "nl_NL",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "First Name": [
+                "Voornaam"
+            ],
+            "Last Name": [
+                "Achternaam"
+            ],
+            "Email": [
+                "E-mail"
+            ],
+            "Password must be at least 8 characters long.": [
+                "Wachtwoord moet minstens 8 tekens lang zijn."
+            ],
+            "Settings": [
+                "Instellingen"
+            ],
+            "Products": [
+                "Producten"
+            ],
+            "Visits": [
+                "Bezoeken"
+            ],
+            "Referrals": [
+                "Verwijzingen"
+            ],
+            "Transactions": [
+                "Transacties"
+            ],
+            "Order Total": [
+                "Besteltotaal"
+            ],
+            "Commission Type": [
+                "Commissietype"
+            ],
+            "Commission Amount": [
+                "Commissiebedrag"
+            ],
+            "Payout Request": [
+                "Uitbetalingsverzoek"
+            ],
+            "Paid": [
+                "Betaald"
+            ],
+            "Converted": [
+                "Geconverteerd"
+            ],
+            "Amount": [
+                "Bedrag"
+            ],
+            "Something went wrong": [
+                "Er is iets misgegaan"
+            ],
+            "Reload page": [
+                "Pagina opnieuw laden"
+            ],
+            "No conversion data available for the selected period.": [
+                "Geen conversiegegevens beschikbaar voor de geselecteerde periode."
+            ],
+            "Conversions": [
+                "Conversies"
+            ],
+            "Not Converted": [
+                "Niet geconverteerd"
+            ],
+            "No data available for the selected filters": [
+                "Geen gegevens beschikbaar voor de geselecteerde filters"
+            ],
+            "Select Types": [
+                "Selecteer types"
+            ],
+            "No chart types available": [
+                "Geen grafiektypes beschikbaar"
+            ],
+            "Updating\u2026": [
+                "Bijwerken\u2026"
+            ],
+            "Name": [
+                "Naam"
+            ],
+            "Status": [
+                "Status"
+            ],
+            "Affiliate ID": [
+                "Affiliate-ID"
+            ],
+            "Payment Method": [
+                "Betaalmethode"
+            ],
+            "No payment methods available": [
+                "Geen betaalmethoden beschikbaar"
+            ],
+            "Transaction ID": [
+                "Transactie-ID"
+            ],
+            "Total Earnings": [
+                "Totale verdiensten"
+            ],
+            "Sale": [
+                "Verkoop"
+            ],
+            "Recurring": [
+                "Terugkerend"
+            ],
+            "Signup": [
+                "Aanmelding"
+            ],
+            "Lead": [
+                "Lead"
+            ],
+            "Commission": [
+                "Commissie"
+            ],
+            "Type": [
+                "Type"
+            ],
+            "Visit": [
+                "Bezoek"
+            ],
+            "Date & Time": [
+                "Datum en tijd"
+            ],
+            "Affiliate name": [
+                "Affiliatenaam"
+            ],
+            "page URL": [
+                "pagina-URL"
+            ],
+            "Campaign": [
+                "Campagne"
+            ],
+            "IP Address": [
+                "IP-adres"
+            ],
+            "Order ID": [
+                "Bestellings-ID"
+            ],
+            "Recent Referrals": [
+                "Recente verwijzingen"
+            ],
+            "Search": [
+                "Zoeken"
+            ],
+            "Referral": [
+                "Verwijzing"
+            ],
+            "Landing URL": [
+                "Landingspagina-URL"
+            ],
+            "Referral\/Visit": [
+                "Verwijzing\/bezoek"
+            ],
+            "Total Visits": [
+                "Totaal aantal bezoeken"
+            ],
+            "Total Referrals": [
+                "Totaal aantal verwijzingen"
+            ],
+            "Total Commissions": [
+                "Totale commissies"
+            ],
+            "Paid Commissions": [
+                "Betaalde commissies"
+            ],
+            "Top Landing Pages": [
+                "Top-landingspagina\u2019s"
+            ],
+            "No top landing pages found.": [
+                "Geen top-landingspagina\u2019s gevonden."
+            ],
+            "Top Referrer URLs": [
+                "Top-verwijzer-URL\u2019s"
+            ],
+            "No top referrer URLs found.": [
+                "Geen top-verwijzer-URL\u2019s gevonden."
+            ],
+            "Search for Referral": [
+                "Zoek naar verwijzing"
+            ],
+            "No options available": [
+                "Geen opties beschikbaar"
+            ],
+            "Loading\u2026": [
+                "Laden\u2026"
+            ],
+            "Transactions Overview": [
+                "Transactieoverzicht"
+            ],
+            "Search for Transaction": [
+                "Zoek naar transactie"
+            ],
+            "Visits Overview": [
+                "Bezoekenoverzicht"
+            ],
+            "Button": [
+                "Knop"
+            ],
+            "Loading chart\u2026": [
+                "Grafiek laden\u2026"
+            ],
+            "Error Loading Chart": [
+                "Fout bij het laden van grafiek"
+            ],
+            "Copy link": [
+                "Link kopi\u00ebren"
+            ],
+            "Copied!": [
+                "Gekopieerd!"
+            ],
+            "%d selected": [
+                "%d geselecteerd"
+            ],
+            "Select Media": [
+                "Media selecteren"
+            ],
+            "Upload Media": [
+                "Media uploaden"
+            ],
+            "Search\u2026": [
+                "Zoeken\u2026"
+            ],
+            "Filter": [
+                "Filteren"
+            ],
+            "Reset": [
+                "Resetten"
+            ],
+            "Select Range": [
+                "Selecteer bereik"
+            ],
+            "No ranges available": [
+                "Geen bereiken beschikbaar"
+            ],
+            "An error occurred while loading this page": [
+                "Er is een fout opgetreden bij het laden van deze pagina"
+            ],
+            "Today": [
+                "Vandaag"
+            ],
+            "This Week": [
+                "Deze week"
+            ],
+            "Last 7 Days": [
+                "Laatste 7 dagen"
+            ],
+            "Last 14 Days": [
+                "Laatste 14 dagen"
+            ],
+            "Last 30 Days": [
+                "Laatste 30 dagen"
+            ],
+            "Last 90 Days": [
+                "Laatste 90 dagen"
+            ],
+            "This Month": [
+                "Deze maand"
+            ],
+            "Last Month": [
+                "Vorige maand"
+            ],
+            "This Year": [
+                "Dit jaar"
+            ],
+            "Last Year": [
+                "Vorig jaar"
+            ],
+            "Available Balance": [
+                "Beschikbaar saldo"
+            ],
+            "Payout": [
+                "Uitbetaling"
+            ],
+            "Your payout method isn\u2019t fully set up at the moment. Please contact the store admin or complete the required payment details to request a payout.": [
+                "Je uitbetalingsmethode is op dit moment niet volledig ingesteld. Neem contact op met de winkelbeheerder of vul de vereiste betalingsgegevens in om een uitbetaling aan te vragen."
+            ],
+            "You currently have no balance. Start earning commissions by sharing your affiliate link! Encourage your audience to purchase products, sign up, or take action through your unique affiliate link to grow your earnings.": [
+                "Je hebt momenteel geen saldo. Begin met het verdienen van commissies door je affiliatelink te delen! Moedig je publiek aan om producten te kopen, zich aan te melden of actie te ondernemen via je unieke affiliatelink om je verdiensten te laten groeien."
+            ],
+            "You can request a payout once your balance reaches the minimum threshold (%s).": [
+                "Je kunt een uitbetaling aanvragen zodra je saldo de minimumdrempel (%s) bereikt."
+            ],
+            "Auto payout is enabled. You can Payout now.": [
+                "Automatische uitbetaling is ingeschakeld. Je kunt nu uitbetalen."
+            ],
+            "You have not requested a payout yet. You can request a payout now. All requests are reviewed and processed by the store admin. Processing time may vary depending on the payout method and approval schedule.": [
+                "Je hebt nog geen uitbetaling aangevraagd. Je kunt nu een uitbetaling aanvragen. Alle verzoeken worden beoordeeld en verwerkt door de winkelbeheerder. De verwerkingstijd kan vari\u00ebren afhankelijk van de uitbetalingsmethode en het goedkeuringsschema."
+            ],
+            "Payout successful.": [
+                "Uitbetaling geslaagd."
+            ],
+            "The store admin will review and process it shortly. You\u2019ll be notified once the payout is completed.": [
+                "De winkelbeheerder beoordeelt en verwerkt het binnenkort. Je krijgt bericht zodra de uitbetaling is voltooid."
+            ],
+            "Go to Settings": [
+                "Ga naar instellingen"
+            ],
+            "Payout requested successfully.": [
+                "Uitbetaling succesvol aangevraagd."
+            ],
+            "Failed to request payout.": [
+                "Aanvragen van uitbetaling mislukt."
+            ],
+            "Payment Status": [
+                "Betalingsstatus"
+            ],
+            "Referrals Overview": [
+                "Verwijzingenoverzicht"
+            ],
+            "No referrals found.": [
+                "Geen verwijzingen gevonden."
+            ],
+            "Registration Date": [
+                "Registratiedatum"
+            ],
+            "Referred Affiliates": [
+                "Verwezen affiliates"
+            ],
+            "No referred affiliates found": [
+                "Geen verwezen affiliates gevonden"
+            ],
+            "Select Payout Method": [
+                "Selecteer uitbetalingsmethode"
+            ],
+            "Edit Profile": [
+                "Profiel bewerken"
+            ],
+            "Upload Image": [
+                "Afbeelding uploaden"
+            ],
+            "Select Profile Image": [
+                "Profielafbeelding selecteren"
+            ],
+            "Write your first name": [
+                "Schrijf je voornaam"
+            ],
+            "Write your last name": [
+                "Schrijf je achternaam"
+            ],
+            "Write your email": [
+                "Schrijf je e-mail"
+            ],
+            "New Password": [
+                "Nieuw wachtwoord"
+            ],
+            "Minimum 8 characters required.": [
+                "Minimaal 8 tekens vereist."
+            ],
+            "Retype Password": [
+                "Wachtwoord opnieuw invoeren"
+            ],
+            "Write retype password": [
+                "Voer je wachtwoord opnieuw in"
+            ],
+            "Country": [
+                "Land"
+            ],
+            "Select Country": [
+                "Selecteer land"
+            ],
+            "No countries available": [
+                "Geen landen beschikbaar"
+            ],
+            "Payout Method": [
+                "Uitbetalingsmethode"
+            ],
+            "Manual Account Information": [
+                "Handmatige accountgegevens"
+            ],
+            "Enter your bank account details (account number, routing number, bank name, etc.)": [
+                "Voer je bankrekeninggegevens in (rekeningnummer, routingnummer, banknaam, enz.)"
+            ],
+            "Update Profile": [
+                "Profiel bijwerken"
+            ],
+            "Profile updated successfully!": [
+                "Profiel succesvol bijgewerkt!"
+            ],
+            "Failed to update profile.": [
+                "Bijwerken van profiel mislukt."
+            ],
+            "Request Time": [
+                "Tijd van aanvraag"
+            ],
+            "Process Time": [
+                "Verwerkingstijd"
+            ],
+            "No transactions found.": [
+                "Geen transacties gevonden."
+            ],
+            "URL Generator": [
+                "URL-generator"
+            ],
+            "Quickly generate campaign-ready URLs in seconds.": [
+                "Genereer in enkele seconden campagneklare URL\u2019s."
+            ],
+            "URL": [
+                "URL"
+            ],
+            "https:\/\/example.com\/page": [
+                "https:\/\/example.com\/page"
+            ],
+            "Campaign (Optional)": [
+                "Campagne (optioneel)"
+            ],
+            "summer-sale": [
+                "summer-sale"
+            ],
+            "Generating\u2026": [
+                "Genereren\u2026"
+            ],
+            "Generate URL": [
+                "URL genereren"
+            ],
+            "Generated URLs": [
+                "Gegenereerde URL\u2019s"
+            ],
+            "No URLs generated yet. Fill in the form above and click 'Generate URL'.": [
+                "Er zijn nog geen URL\u2019s gegenereerd. Vul het bovenstaande formulier in en klik op 'URL genereren'."
+            ],
+            "Affiliate Link:": [
+                "Affiliatelink:"
+            ],
+            "URL deleted successfully!": [
+                "URL succesvol verwijderd!"
+            ],
+            "Delete link": [
+                "Link verwijderen"
+            ],
+            "Landing page": [
+                "Landingspagina"
+            ],
+            "Referrer": [
+                "Verwijzer"
+            ],
+            "Search for Visit": [
+                "Zoek naar bezoek"
+            ],
+            "Dashboard": [
+                "Dashboard"
+            ],
+            "Earning": [
+                "Verdiensten"
+            ],
+            "Auth": [
+                "Authenticatie"
+            ],
+            "Logout": [
+                "Uitloggen"
+            ]
+        }
+    }
+}

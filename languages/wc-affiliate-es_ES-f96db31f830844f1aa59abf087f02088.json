@@ -1,0 +1,27 @@
+{
+    "translation-revision-date": "2026-07-23 12:00+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/general-frontend.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es_ES",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Upload Image": [
+                "Subir imagen"
+            ],
+            "An error occurred while submitting your application.": [
+                "Se ha producido un error al enviar tu solicitud."
+            ],
+            "You can request a new link in %ds": [
+                "Puedes solicitar un nuevo enlace en %ds"
+            ],
+            "An error occurred. Please try again.": [
+                "Se ha producido un error. Int\u00e9ntalo de nuevo."
+            ]
+        }
+    }
+}

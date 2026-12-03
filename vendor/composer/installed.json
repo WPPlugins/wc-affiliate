@@ -1,57 +1,6 @@
 {
     "packages": [
         {
-            "name": "codexpert/plugin",
-            "version": "dev-master",
-            "version_normalized": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/codexpertio/plugin.git",
-                "reference": "c9d2cfd3fd438f39cbe2472a98e189fe251b0c86"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/codexpertio/plugin/zipball/c9d2cfd3fd438f39cbe2472a98e189fe251b0c86",
-                "reference": "c9d2cfd3fd438f39cbe2472a98e189fe251b0c86",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=5.3.0"
-            },
-            "time": "2025-04-29T08:44:48+00:00",
-            "default-branch": true,
-            "type": "library",
-            "installation-source": "dist",
-            "autoload": {
-                "classmap": [
-                    "src/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-3.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Codexpert",
-                    "email": "hello@codexpert.io",
-                    "homepage": "https://codexpert.io",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Plugin tools for Codexpert",
-            "homepage": "https://bitbucket.org/codexpertio/codexpert-plugin",
-            "keywords": [
-                "codexpert",
-                "plugin"
-            ],
-            "support": {
-                "issues": "https://github.com/codexpertio/plugin/issues",
-                "source": "https://github.com/codexpertio/plugin/tree/master"
-            },
-            "install-path": "../codexpert/plugin"
-        },
-        {
             "name": "mukto90/ncrypt",
             "version": "dev-master",
             "version_normalized": "dev-master",
@@ -111,18 +60,18 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/pluggableio/marketing.git",
-                "reference": "f07968516a9e47cb830ffc315e4c8c6be078dfef"
+                "reference": "660bcf5e59a0deeb355139999d60a8bf9a3720fd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pluggableio/marketing/zipball/f07968516a9e47cb830ffc315e4c8c6be078dfef",
-                "reference": "f07968516a9e47cb830ffc315e4c8c6be078dfef",
+                "url": "https://api.github.com/repos/pluggableio/marketing/zipball/660bcf5e59a0deeb355139999d60a8bf9a3720fd",
+                "reference": "660bcf5e59a0deeb355139999d60a8bf9a3720fd",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.2.0"
             },
-            "time": "2025-04-20T05:20:32+00:00",
+            "time": "2026-10-27T08:26:03+00:00",
             "default-branch": true,
             "type": "library",
             "installation-source": "dist",
@@ -154,57 +103,6 @@
                 "source": "https://github.com/pluggableio/marketing/tree/master"
             },
             "install-path": "../pluggable/marketing"
-        },
-        {
-            "name": "pluggable/plugin",
-            "version": "dev-master",
-            "version_normalized": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/pluggableio/plugin.git",
-                "reference": "1ce640c37aa4ff32dc1b7107ad140d6255047bc3"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/pluggableio/plugin/zipball/1ce640c37aa4ff32dc1b7107ad140d6255047bc3",
-                "reference": "1ce640c37aa4ff32dc1b7107ad140d6255047bc3",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.2.0"
-            },
-            "time": "2024-12-15T04:29:35+00:00",
-            "default-branch": true,
-            "type": "library",
-            "installation-source": "dist",
-            "autoload": {
-                "classmap": [
-                    "src/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-3.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Pluggable",
-                    "email": "hi@pluggable.io",
-                    "homepage": "https://pluggable.io",
-                    "role": "Developer"
-                }
-            ],
-            "description": "License management toolkit for Pluggable plugins",
-            "homepage": "https://bitbucket.org/pluggableio/plugin/",
-            "keywords": [
-                "pluggable",
-                "plugin"
-            ],
-            "support": {
-                "issues": "https://github.com/pluggableio/plugin/issues",
-                "source": "https://github.com/pluggableio/plugin/tree/master"
-            },
-            "install-path": "../pluggable/plugin"
         }
     ],
     "dev": false,

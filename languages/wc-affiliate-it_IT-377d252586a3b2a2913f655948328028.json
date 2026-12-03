@@ -1,0 +1,462 @@
+{
+    "translation-revision-date": "2026-07-23 04:00+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/affiliate-dashboard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "it_IT",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "First Name": [
+                "Nome"
+            ],
+            "Last Name": [
+                "Cognome"
+            ],
+            "Email": [
+                "Email"
+            ],
+            "Password must be at least 8 characters long.": [
+                "La password deve contenere almeno 8 caratteri."
+            ],
+            "Settings": [
+                "Impostazioni"
+            ],
+            "Products": [
+                "Prodotti"
+            ],
+            "Visits": [
+                "Visite"
+            ],
+            "Referrals": [
+                "Referral"
+            ],
+            "Transactions": [
+                "Transazioni"
+            ],
+            "Order Total": [
+                "Totale dell'ordine"
+            ],
+            "Commission Type": [
+                "Tipo di commissione"
+            ],
+            "Commission Amount": [
+                "Importo della commissione"
+            ],
+            "Payout Request": [
+                "Richiesta di pagamento"
+            ],
+            "Paid": [
+                "Pagato"
+            ],
+            "Converted": [
+                "Convertito"
+            ],
+            "Amount": [
+                "Importo"
+            ],
+            "Something went wrong": [
+                "Si \u00e8 verificato un errore"
+            ],
+            "Reload page": [
+                "Ricarica la pagina"
+            ],
+            "No conversion data available for the selected period.": [
+                "Nessun dato di conversione disponibile per il periodo selezionato."
+            ],
+            "Conversions": [
+                "Conversioni"
+            ],
+            "Not Converted": [
+                "Non convertito"
+            ],
+            "No data available for the selected filters": [
+                "Nessun dato disponibile per i filtri selezionati"
+            ],
+            "Select Types": [
+                "Seleziona i tipi"
+            ],
+            "No chart types available": [
+                "Nessun tipo di grafico disponibile"
+            ],
+            "Updating\u2026": [
+                "Aggiornamento\u2026"
+            ],
+            "Name": [
+                "Nome"
+            ],
+            "Status": [
+                "Stato"
+            ],
+            "Affiliate ID": [
+                "ID affiliato"
+            ],
+            "Payment Method": [
+                "Metodo di pagamento"
+            ],
+            "No payment methods available": [
+                "Nessun metodo di pagamento disponibile"
+            ],
+            "Transaction ID": [
+                "ID transazione"
+            ],
+            "Total Earnings": [
+                "Guadagni totali"
+            ],
+            "Sale": [
+                "Vendita"
+            ],
+            "Recurring": [
+                "Ricorrente"
+            ],
+            "Signup": [
+                "Iscrizione"
+            ],
+            "Lead": [
+                "Lead"
+            ],
+            "Commission": [
+                "Commissione"
+            ],
+            "Type": [
+                "Tipo"
+            ],
+            "Visit": [
+                "Visita"
+            ],
+            "Date & Time": [
+                "Data e ora"
+            ],
+            "Affiliate name": [
+                "Nome dell'affiliato"
+            ],
+            "page URL": [
+                "URL della pagina"
+            ],
+            "Campaign": [
+                "Campagna"
+            ],
+            "IP Address": [
+                "Indirizzo IP"
+            ],
+            "Order ID": [
+                "ID ordine"
+            ],
+            "Recent Referrals": [
+                "Referral recenti"
+            ],
+            "Search": [
+                "Cerca"
+            ],
+            "Referral": [
+                "Referral"
+            ],
+            "Landing URL": [
+                "URL di destinazione"
+            ],
+            "Referral\/Visit": [
+                "Referral\/Visita"
+            ],
+            "Total Visits": [
+                "Visite totali"
+            ],
+            "Total Referrals": [
+                "Referral totali"
+            ],
+            "Total Commissions": [
+                "Commissioni totali"
+            ],
+            "Paid Commissions": [
+                "Commissioni pagate"
+            ],
+            "Top Landing Pages": [
+                "Pagine di destinazione principali"
+            ],
+            "No top landing pages found.": [
+                "Nessuna pagina di destinazione principale trovata."
+            ],
+            "Top Referrer URLs": [
+                "URL dei referrer principali"
+            ],
+            "No top referrer URLs found.": [
+                "Nessun URL di referrer principale trovato."
+            ],
+            "Search for Referral": [
+                "Cerca un referral"
+            ],
+            "No options available": [
+                "Nessuna opzione disponibile"
+            ],
+            "Loading\u2026": [
+                "Caricamento\u2026"
+            ],
+            "Transactions Overview": [
+                "Panoramica delle transazioni"
+            ],
+            "Search for Transaction": [
+                "Cerca una transazione"
+            ],
+            "Visits Overview": [
+                "Panoramica delle visite"
+            ],
+            "Button": [
+                "Pulsante"
+            ],
+            "Loading chart\u2026": [
+                "Caricamento del grafico\u2026"
+            ],
+            "Error Loading Chart": [
+                "Errore durante il caricamento del grafico"
+            ],
+            "Copy link": [
+                "Copia il link"
+            ],
+            "Copied!": [
+                "Copiato!"
+            ],
+            "%d selected": [
+                "%d selezionati"
+            ],
+            "Select Media": [
+                "Seleziona media"
+            ],
+            "Upload Media": [
+                "Carica media"
+            ],
+            "Search\u2026": [
+                "Cerca\u2026"
+            ],
+            "Filter": [
+                "Filtra"
+            ],
+            "Reset": [
+                "Reimposta"
+            ],
+            "Select Range": [
+                "Seleziona intervallo"
+            ],
+            "No ranges available": [
+                "Nessun intervallo disponibile"
+            ],
+            "An error occurred while loading this page": [
+                "Si \u00e8 verificato un errore durante il caricamento di questa pagina"
+            ],
+            "Today": [
+                "Oggi"
+            ],
+            "This Week": [
+                "Questa settimana"
+            ],
+            "Last 7 Days": [
+                "Ultimi 7 giorni"
+            ],
+            "Last 14 Days": [
+                "Ultimi 14 giorni"
+            ],
+            "Last 30 Days": [
+                "Ultimi 30 giorni"
+            ],
+            "Last 90 Days": [
+                "Ultimi 90 giorni"
+            ],
+            "This Month": [
+                "Questo mese"
+            ],
+            "Last Month": [
+                "Mese scorso"
+            ],
+            "This Year": [
+                "Quest'anno"
+            ],
+            "Last Year": [
+                "Anno scorso"
+            ],
+            "Available Balance": [
+                "Saldo disponibile"
+            ],
+            "Payout": [
+                "Pagamento"
+            ],
+            "Your payout method isn\u2019t fully set up at the moment. Please contact the store admin or complete the required payment details to request a payout.": [
+                "Il tuo metodo di pagamento non \u00e8 completamente configurato al momento. Contatta l'amministratore del negozio o completa i dettagli di pagamento richiesti per richiedere un pagamento."
+            ],
+            "You currently have no balance. Start earning commissions by sharing your affiliate link! Encourage your audience to purchase products, sign up, or take action through your unique affiliate link to grow your earnings.": [
+                "Al momento non hai alcun saldo. Inizia a guadagnare commissioni condividendo il tuo link di affiliazione! Incoraggia il tuo pubblico ad acquistare prodotti, iscriversi o compiere un'azione attraverso il tuo link di affiliazione univoco per aumentare i tuoi guadagni."
+            ],
+            "You can request a payout once your balance reaches the minimum threshold (%s).": [
+                "Puoi richiedere un pagamento una volta che il tuo saldo raggiunge la soglia minima (%s)."
+            ],
+            "Auto payout is enabled. You can Payout now.": [
+                "Il pagamento automatico \u00e8 abilitato. Puoi effettuare il pagamento ora."
+            ],
+            "You have not requested a payout yet. You can request a payout now. All requests are reviewed and processed by the store admin. Processing time may vary depending on the payout method and approval schedule.": [
+                "Non hai ancora richiesto un pagamento. Puoi richiedere un pagamento ora. Tutte le richieste vengono esaminate ed elaborate dall'amministratore del negozio. I tempi di elaborazione possono variare a seconda del metodo di pagamento e del calendario di approvazione."
+            ],
+            "Payout successful.": [
+                "Pagamento riuscito."
+            ],
+            "The store admin will review and process it shortly. You\u2019ll be notified once the payout is completed.": [
+                "L'amministratore del negozio lo esaminer\u00e0 ed elaborer\u00e0 a breve. Riceverai una notifica una volta completato il pagamento."
+            ],
+            "Go to Settings": [
+                "Vai alle impostazioni"
+            ],
+            "Payout requested successfully.": [
+                "Pagamento richiesto con successo."
+            ],
+            "Failed to request payout.": [
+                "Impossibile richiedere il pagamento."
+            ],
+            "Payment Status": [
+                "Stato del pagamento"
+            ],
+            "Referrals Overview": [
+                "Panoramica dei referral"
+            ],
+            "No referrals found.": [
+                "Nessun referral trovato."
+            ],
+            "Registration Date": [
+                "Data di registrazione"
+            ],
+            "Referred Affiliates": [
+                "Affiliati riferiti"
+            ],
+            "No referred affiliates found": [
+                "Nessun affiliato riferito trovato"
+            ],
+            "Select Payout Method": [
+                "Seleziona il metodo di pagamento"
+            ],
+            "Edit Profile": [
+                "Modifica profilo"
+            ],
+            "Upload Image": [
+                "Carica immagine"
+            ],
+            "Select Profile Image": [
+                "Seleziona l'immagine del profilo"
+            ],
+            "Write your first name": [
+                "Scrivi il tuo nome"
+            ],
+            "Write your last name": [
+                "Scrivi il tuo cognome"
+            ],
+            "Write your email": [
+                "Scrivi la tua email"
+            ],
+            "New Password": [
+                "Nuova password"
+            ],
+            "Minimum 8 characters required.": [
+                "Sono richiesti almeno 8 caratteri."
+            ],
+            "Retype Password": [
+                "Ridigita la password"
+            ],
+            "Write retype password": [
+                "Ridigita la password"
+            ],
+            "Country": [
+                "Paese"
+            ],
+            "Select Country": [
+                "Seleziona il paese"
+            ],
+            "No countries available": [
+                "Nessun paese disponibile"
+            ],
+            "Payout Method": [
+                "Metodo di pagamento"
+            ],
+            "Manual Account Information": [
+                "Informazioni sull'account manuale"
+            ],
+            "Enter your bank account details (account number, routing number, bank name, etc.)": [
+                "Inserisci i dettagli del tuo conto bancario (numero di conto, codice di instradamento, nome della banca, ecc.)"
+            ],
+            "Update Profile": [
+                "Aggiorna profilo"
+            ],
+            "Profile updated successfully!": [
+                "Profilo aggiornato con successo!"
+            ],
+            "Failed to update profile.": [
+                "Impossibile aggiornare il profilo."
+            ],
+            "Request Time": [
+                "Ora della richiesta"
+            ],
+            "Process Time": [
+                "Ora di elaborazione"
+            ],
+            "No transactions found.": [
+                "Nessuna transazione trovata."
+            ],
+            "URL Generator": [
+                "Generatore di URL"
+            ],
+            "Quickly generate campaign-ready URLs in seconds.": [
+                "Genera rapidamente URL pronti per le campagne in pochi secondi."
+            ],
+            "URL": [
+                "URL"
+            ],
+            "https:\/\/example.com\/page": [
+                "https:\/\/example.com\/page"
+            ],
+            "Campaign (Optional)": [
+                "Campagna (facoltativo)"
+            ],
+            "summer-sale": [
+                "summer-sale"
+            ],
+            "Generating\u2026": [
+                "Generazione\u2026"
+            ],
+            "Generate URL": [
+                "Genera URL"
+            ],
+            "Generated URLs": [
+                "URL generati"
+            ],
+            "No URLs generated yet. Fill in the form above and click 'Generate URL'.": [
+                "Nessun URL ancora generato. Compila il modulo qui sopra e clicca su \"Genera URL\"."
+            ],
+            "Affiliate Link:": [
+                "Link di affiliazione:"
+            ],
+            "URL deleted successfully!": [
+                "URL eliminato con successo!"
+            ],
+            "Delete link": [
+                "Elimina il link"
+            ],
+            "Landing page": [
+                "Pagina di destinazione"
+            ],
+            "Referrer": [
+                "Referrer"
+            ],
+            "Search for Visit": [
+                "Cerca una visita"
+            ],
+            "Dashboard": [
+                "Bacheca"
+            ],
+            "Earning": [
+                "Guadagno"
+            ],
+            "Auth": [
+                "Autenticazione"
+            ],
+            "Logout": [
+                "Esci"
+            ]
+        }
+    }
+}

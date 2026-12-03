@@ -1,0 +1,987 @@
+{
+    "translation-revision-date": "2026-07-23 12:00+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/admin-dashboard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "nl_NL",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "First Name": [
+                "Voornaam"
+            ],
+            "Last Name": [
+                "Achternaam"
+            ],
+            "Username": [
+                "Gebruikersnaam"
+            ],
+            "Email": [
+                "E-mail"
+            ],
+            "Password": [
+                "Wachtwoord"
+            ],
+            "Affiliate marked as paid successfully!": [
+                "Affiliate succesvol gemarkeerd als betaald!"
+            ],
+            "Password must be at least 8 characters long.": [
+                "Wachtwoord moet minstens 8 tekens lang zijn."
+            ],
+            "Documentation": [
+                "Documentatie"
+            ],
+            "Products": [
+                "Producten"
+            ],
+            "Visits": [
+                "Bezoeken"
+            ],
+            "Referrals": [
+                "Verwijzingen"
+            ],
+            "Pending": [
+                "In behandeling"
+            ],
+            "Active": [
+                "Actief"
+            ],
+            "Rejected": [
+                "Afgewezen"
+            ],
+            "Suspended": [
+                "Opgeschort"
+            ],
+            "Affiliate": [
+                "Affiliate"
+            ],
+            "Order Total": [
+                "Besteltotaal"
+            ],
+            "Commission Type": [
+                "Commissietype"
+            ],
+            "Commission Amount": [
+                "Commissiebedrag"
+            ],
+            "Cancelled": [
+                "Geannuleerd"
+            ],
+            "Days": [
+                "Dagen"
+            ],
+            "ID": [
+                "ID"
+            ],
+            "Multilevel Commission": [
+                "Meerlaagse commissie"
+            ],
+            "Learn More": [
+                "Meer informatie"
+            ],
+            "Message": [
+                "Bericht"
+            ],
+            "Paid": [
+                "Betaald"
+            ],
+            "Welcome to WC Affiliate": [
+                "Welkom bij WC Affiliate"
+            ],
+            "Skip": [
+                "Overslaan"
+            ],
+            "Percentage": [
+                "Percentage"
+            ],
+            "Fixed Amount": [
+                "Vast bedrag"
+            ],
+            "Upgrade to Pro": [
+                "Upgraden naar Pro"
+            ],
+            "Approved": [
+                "Goedgekeurd"
+            ],
+            "Converted": [
+                "Geconverteerd"
+            ],
+            "Affiliate Status": [
+                "Affiliatestatus"
+            ],
+            "Site Default": [
+                "Sitestandaard"
+            ],
+            "Apply": [
+                "Aanvragen"
+            ],
+            "Something went wrong": [
+                "Er is iets misgegaan"
+            ],
+            "An unexpected error occurred. Please try refreshing the page.": [
+                "Er is een onverwachte fout opgetreden. Probeer de pagina te vernieuwen."
+            ],
+            "Reload page": [
+                "Pagina opnieuw laden"
+            ],
+            "No conversion data available for the selected period.": [
+                "Geen conversiegegevens beschikbaar voor de geselecteerde periode."
+            ],
+            "Conversions": [
+                "Conversies"
+            ],
+            "Not Converted": [
+                "Niet geconverteerd"
+            ],
+            "No data available for the selected filters": [
+                "Geen gegevens beschikbaar voor de geselecteerde filters"
+            ],
+            "Select Types": [
+                "Selecteer types"
+            ],
+            "No chart types available": [
+                "Geen grafiektypes beschikbaar"
+            ],
+            "Affiliate status updated successfully!": [
+                "Affiliatestatus succesvol bijgewerkt!"
+            ],
+            "Failed to update affiliate status. Please try again.": [
+                "Bijwerken van affiliatestatus mislukt. Probeer het opnieuw."
+            ],
+            "Select status": [
+                "Selecteer status"
+            ],
+            "Referral status updated successfully!": [
+                "Verwijzingsstatus succesvol bijgewerkt!"
+            ],
+            "Failed to update referral status.": [
+                "Bijwerken van verwijzingsstatus mislukt."
+            ],
+            "Password must contain at least one lowercase letter.": [
+                "Wachtwoord moet minstens \u00e9\u00e9n kleine letter bevatten."
+            ],
+            "Password must contain at least one uppercase letter.": [
+                "Wachtwoord moet minstens \u00e9\u00e9n hoofdletter bevatten."
+            ],
+            "Password must contain at least one number.": [
+                "Wachtwoord moet minstens \u00e9\u00e9n cijfer bevatten."
+            ],
+            "Failed to load users. Please try again.": [
+                "Laden van gebruikers mislukt. Probeer het opnieuw."
+            ],
+            "Please select a user.": [
+                "Selecteer een gebruiker."
+            ],
+            "Please enter the first name.": [
+                "Voer de voornaam in."
+            ],
+            "Please enter the last name.": [
+                "Voer de achternaam in."
+            ],
+            "Please enter the Username.": [
+                "Voer de gebruikersnaam in."
+            ],
+            "Please enter the email address.": [
+                "Voer het e-mailadres in."
+            ],
+            "Please enter a valid email address.": [
+                "Voer een geldig e-mailadres in."
+            ],
+            "Please enter the password.": [
+                "Voer het wachtwoord in."
+            ],
+            "Password does not meet requirements.": [
+                "Wachtwoord voldoet niet aan de vereisten."
+            ],
+            "Please select an affiliate status.": [
+                "Selecteer een affiliatestatus."
+            ],
+            "Please select a commission type.": [
+                "Selecteer een commissietype."
+            ],
+            "Please enter a valid commission amount (0 or greater).": [
+                "Voer een geldig commissiebedrag in (0 of hoger)."
+            ],
+            "Failed to create user account.": [
+                "Aanmaken van gebruikersaccount mislukt."
+            ],
+            "Affiliate created successfully!": [
+                "Affiliate succesvol aangemaakt!"
+            ],
+            "An error occurred while creating the affiliate.": [
+                "Er is een fout opgetreden bij het aanmaken van de affiliate."
+            ],
+            "Existing User": [
+                "Bestaande gebruiker"
+            ],
+            "New User": [
+                "Nieuwe gebruiker"
+            ],
+            "Select User": [
+                "Selecteer gebruiker"
+            ],
+            "Loading users\u2026": [
+                "Gebruikers laden\u2026"
+            ],
+            "No non-affiliate users available": [
+                "Geen niet-affiliate-gebruikers beschikbaar"
+            ],
+            "Enter First Name": [
+                "Voer voornaam in"
+            ],
+            "Enter Last Name": [
+                "Voer achternaam in"
+            ],
+            "Enter Username": [
+                "Voer gebruikersnaam in"
+            ],
+            "Enter Email Address": [
+                "Voer e-mailadres in"
+            ],
+            "Enter Password": [
+                "Voer wachtwoord in"
+            ],
+            "Password must be at least 8 characters with uppercase, lowercase, and number.": [
+                "Wachtwoord moet minstens 8 tekens bevatten met een hoofdletter, een kleine letter en een cijfer."
+            ],
+            "Select Affiliate Status": [
+                "Selecteer affiliatestatus"
+            ],
+            "Select Commission Type": [
+                "Selecteer commissietype"
+            ],
+            "0.00": [
+                "0.00"
+            ],
+            "Cancel": [
+                "Annuleren"
+            ],
+            "Creating\u2026": [
+                "Aanmaken\u2026"
+            ],
+            "Create Affiliate": [
+                "Affiliate aanmaken"
+            ],
+            "Add New": [
+                "Nieuwe toevoegen"
+            ],
+            "Failed to load user data.": [
+                "Laden van gebruikersgegevens mislukt."
+            ],
+            "First name is required.": [
+                "Voornaam is vereist."
+            ],
+            "Last name is required.": [
+                "Achternaam is vereist."
+            ],
+            "Affiliate updated successfully!": [
+                "Affiliate succesvol bijgewerkt!"
+            ],
+            "An error occurred while updating the affiliate.": [
+                "Er is een fout opgetreden bij het bijwerken van de affiliate."
+            ],
+            "Edit Affiliate": [
+                "Affiliate bewerken"
+            ],
+            "Display Name": [
+                "Weergavenaam"
+            ],
+            "Select Display Name Format": [
+                "Selecteer weergavenaamnotatie"
+            ],
+            "Updating\u2026": [
+                "Bijwerken\u2026"
+            ],
+            "Update Affiliate": [
+                "Affiliate bijwerken"
+            ],
+            "Security token missing. Please refresh the page.": [
+                "Beveiligingstoken ontbreekt. Vernieuw de pagina."
+            ],
+            "Unknown error occurred": [
+                "Er is een onbekende fout opgetreden"
+            ],
+            "Failed to dismiss notice: %s": [
+                "Sluiten van melding mislukt: %s"
+            ],
+            "Failed to fetch user data: %s": [
+                "Ophalen van gebruikersgegevens mislukt: %s"
+            ],
+            "Notice icon": [
+                "Meldingspictogram"
+            ],
+            "Congratulations, %s!": [
+                "Gefeliciteerd, %s!"
+            ],
+            "there": [
+                "daar"
+            ],
+            "Your affiliate program is now live. It's time to start assembling your network. Share the": [
+                "Je affiliateprogramma is nu live. Het is tijd om je netwerk op te bouwen. Deel het"
+            ],
+            "Open affiliate signup form in new tab": [
+                "Open het affiliate-aanmeldformulier in een nieuw tabblad"
+            ],
+            "affiliate signup form link": [
+                "link naar het affiliate-aanmeldformulier"
+            ],
+            "and bring in your first affiliate.": [
+                "en werf je eerste affiliate."
+            ],
+            "Dismiss notice": [
+                "Melding sluiten"
+            ],
+            "Name": [
+                "Naam"
+            ],
+            "-": [
+                "-"
+            ],
+            "Registered On": [
+                "Geregistreerd op"
+            ],
+            "Status": [
+                "Status"
+            ],
+            "Applied On": [
+                "Aangevraagd op"
+            ],
+            "Referred By": [
+                "Verwezen door"
+            ],
+            "Actions": [
+                "Acties"
+            ],
+            "Review": [
+                "Beoordelen"
+            ],
+            "Details": [
+                "Details"
+            ],
+            "Reports": [
+                "Rapporten"
+            ],
+            "No affiliates found.": [
+                "Geen affiliates gevonden."
+            ],
+            "Failed to mark as paid. Please try again.": [
+                "Markeren als betaald mislukt. Probeer het opnieuw."
+            ],
+            "Mark as Paid": [
+                "Markeren als betaald"
+            ],
+            "Affiliate ID": [
+                "Affiliate-ID"
+            ],
+            "Payment Method": [
+                "Betaalmethode"
+            ],
+            "Select Payment Method": [
+                "Selecteer betaalmethode"
+            ],
+            "No payment methods available": [
+                "Geen betaalmethoden beschikbaar"
+            ],
+            "Earnings": [
+                "Verdiensten"
+            ],
+            "Payable": [
+                "Te betalen"
+            ],
+            "Transaction ID": [
+                "Transactie-ID"
+            ],
+            "Enter transaction ID (optional)": [
+                "Voer transactie-ID in (optioneel)"
+            ],
+            "Add Payout Entry": [
+                "Uitbetalingsvermelding toevoegen"
+            ],
+            "Requested": [
+                "Aangevraagd"
+            ],
+            "Unpaid Referrals": [
+                "Onbetaalde verwijzingen"
+            ],
+            "Unpaid Amount": [
+                "Onbetaald bedrag"
+            ],
+            "Total Earnings": [
+                "Totale verdiensten"
+            ],
+            "Total Sales": [
+                "Totale verkoop"
+            ],
+            "Last Activity": [
+                "Laatste activiteit"
+            ],
+            "Action": [
+                "Actie"
+            ],
+            "Pay": [
+                "Betalen"
+            ],
+            "Mark Paid": [
+                "Als betaald markeren"
+            ],
+            "No payables found": [
+                "Geen te betalen bedragen gevonden"
+            ],
+            "Affiliate payout processed successfully!": [
+                "Affiliate-uitbetaling succesvol verwerkt!"
+            ],
+            "Failed to process payout. Please try again.": [
+                "Verwerken van uitbetaling mislukt. Probeer het opnieuw."
+            ],
+            "Process Payout to": [
+                "Uitbetaling verwerken naar"
+            ],
+            "Bank Details ": [
+                "Bankgegevens "
+            ],
+            "Payment Method Not Configured": [
+                "Betaalmethode niet geconfigureerd"
+            ],
+            "This affiliate does not have a payment method configured. Please configure a payment method before processing the payout.": [
+                "Deze affiliate heeft geen betaalmethode geconfigureerd. Configureer een betaalmethode voordat je de uitbetaling verwerkt."
+            ],
+            "Confirm Payout": [
+                "Uitbetaling bevestigen"
+            ],
+            "Sale": [
+                "Verkoop"
+            ],
+            "Recurring": [
+                "Terugkerend"
+            ],
+            "Signup": [
+                "Aanmelding"
+            ],
+            "Lead": [
+                "Lead"
+            ],
+            "Commission": [
+                "Commissie"
+            ],
+            "Type": [
+                "Type"
+            ],
+            "Visit": [
+                "Bezoek"
+            ],
+            "Order": [
+                "Bestelling"
+            ],
+            "Date & Time": [
+                "Datum en tijd"
+            ],
+            "No referrals found": [
+                "Geen verwijzingen gevonden"
+            ],
+            "Affiliate Name": [
+                "Affiliatenaam"
+            ],
+            "Paid Amount": [
+                "Betaald bedrag"
+            ],
+            "Requested At": [
+                "Aangevraagd op"
+            ],
+            "Processed Date & Time": [
+                "Verwerkingsdatum en -tijd"
+            ],
+            "No transactions found": [
+                "Geen transacties gevonden"
+            ],
+            "Transaction #21": [
+                "Transactie #21"
+            ],
+            "Update affiliate transaction details and payment information": [
+                "Werk transactiegegevens en betalingsinformatie van de affiliate bij"
+            ],
+            "Affiliate name": [
+                "Affiliatenaam"
+            ],
+            "Payment method": [
+                "Betaalmethode"
+            ],
+            "Payment amount": [
+                "Betalingsbedrag"
+            ],
+            "Update Transaction": [
+                "Transactie bijwerken"
+            ],
+            "Are you sure you want to delete this visit?": [
+                "Weet je zeker dat je dit bezoek wilt verwijderen?"
+            ],
+            "page URL": [
+                "pagina-URL"
+            ],
+            "Referrer URL": [
+                "Verwijzer-URL"
+            ],
+            "Campaign": [
+                "Campagne"
+            ],
+            "IP Address": [
+                "IP-adres"
+            ],
+            "No visits found": [
+                "Geen bezoeken gevonden"
+            ],
+            "Commissions": [
+                "Commissies"
+            ],
+            "Sales": [
+                "Verkoop"
+            ],
+            "Order ID": [
+                "Bestellings-ID"
+            ],
+            "Recent Activity": [
+                "Recente activiteit"
+            ],
+            "No recent activity found.": [
+                "Geen recente activiteit gevonden."
+            ],
+            "Recent Referrals": [
+                "Recente verwijzingen"
+            ],
+            "Recent Visits": [
+                "Recente bezoeken"
+            ],
+            "Loading affiliate details\u2026": [
+                "Affiliategegevens laden\u2026"
+            ],
+            "Referred by": [
+                "Verwezen door"
+            ],
+            "Website": [
+                "Website"
+            ],
+            "Promotion": [
+                "Promotie"
+            ],
+            "Write your review message here\u2026": [
+                "Schrijf hier je beoordelingsbericht\u2026"
+            ],
+            "Affiliate rejected!": [
+                "Affiliate afgewezen!"
+            ],
+            "Reject": [
+                "Afwijzen"
+            ],
+            "Affiliate approved!": [
+                "Affiliate goedgekeurd!"
+            ],
+            "Failed to update affiliate statuses. Please try again.": [
+                "Bijwerken van affiliatestatussen mislukt. Probeer het opnieuw."
+            ],
+            "All Affiliates": [
+                "Alle affiliates"
+            ],
+            "Set Status": [
+                "Status instellen"
+            ],
+            "Search for Affiliate": [
+                "Zoek naar affiliate"
+            ],
+            "Search": [
+                "Zoeken"
+            ],
+            "Banner Builder": [
+                "Bannerbouwer"
+            ],
+            "Let your affiliates promote the banners you create on different occasions.": [
+                "Laat je affiliates de banners promoten die je voor verschillende gelegenheden maakt."
+            ],
+            "A simple upgrade to pro unlocks features like Multilevel Affiliate Commission, one key step to increased sales.": [
+                "Een eenvoudige upgrade naar Pro ontgrendelt functies zoals meerlaagse affiliatecommissie, een belangrijke stap naar meer verkoop."
+            ],
+            "Referral": [
+                "Verwijzing"
+            ],
+            "No recent referrals found.": [
+                "Geen recente verwijzingen gevonden."
+            ],
+            "Landing URL": [
+                "Landingspagina-URL"
+            ],
+            "Referral\/Visit": [
+                "Verwijzing\/bezoek"
+            ],
+            "Active Affiliates": [
+                "Actieve affiliates"
+            ],
+            "Total Visits": [
+                "Totaal aantal bezoeken"
+            ],
+            "Total Referrals": [
+                "Totaal aantal verwijzingen"
+            ],
+            "Total Commissions": [
+                "Totale commissies"
+            ],
+            "Paid Commissions": [
+                "Betaalde commissies"
+            ],
+            "Unpaid Commissions": [
+                "Onbetaalde commissies"
+            ],
+            "Top Affiliates": [
+                "Topaffiliates"
+            ],
+            "No top affiliates found.": [
+                "Geen topaffiliates gevonden."
+            ],
+            "Top Landing Pages": [
+                "Top-landingspagina\u2019s"
+            ],
+            "No top landing pages found.": [
+                "Geen top-landingspagina\u2019s gevonden."
+            ],
+            "Top Referrer URLs": [
+                "Top-verwijzer-URL\u2019s"
+            ],
+            "No top referrer URLs found.": [
+                "Geen top-verwijzer-URL\u2019s gevonden."
+            ],
+            "No top selling products found.": [
+                "Geen best verkopende producten gevonden."
+            ],
+            "Product Name": [
+                "Productnaam"
+            ],
+            "No. of Referral": [
+                "Aantal verwijzingen"
+            ],
+            "Affiliate Payables Overview": [
+                "Overzicht te betalen affiliatebedragen"
+            ],
+            "Showing affiliates %1$d-%2$d": [
+                "Affiliates %1$d-%2$d worden getoond"
+            ],
+            "Referral statuses updated successfully!": [
+                "Verwijzingsstatussen succesvol bijgewerkt!"
+            ],
+            "Failed to update referral statuses. Please try again.": [
+                "Bijwerken van verwijzingsstatussen mislukt. Probeer het opnieuw."
+            ],
+            "All Referrals": [
+                "Alle verwijzingen"
+            ],
+            "Search for Referral": [
+                "Zoek naar verwijzing"
+            ],
+            "Reset Settings": [
+                "Instellingen resetten"
+            ],
+            "Saving\u2026": [
+                "Opslaan\u2026"
+            ],
+            "Save Settings": [
+                "Instellingen opslaan"
+            ],
+            "Failed to save settings.": [
+                "Opslaan van instellingen mislukt."
+            ],
+            "Settings reset successfully!": [
+                "Instellingen succesvol gereset!"
+            ],
+            "Failed to reset settings: %s": [
+                "Resetten van instellingen mislukt: %s"
+            ],
+            "Failed to load export types.": [
+                "Laden van exporttypes mislukt."
+            ],
+            "Please select export type.": [
+                "Selecteer een exporttype."
+            ],
+            "Export response missing ID": [
+                "Export-respons mist ID"
+            ],
+            "Export failed to start.": [
+                "Export kon niet worden gestart."
+            ],
+            "Export completed successfully.": [
+                "Export succesvol voltooid."
+            ],
+            "Export failed.": [
+                "Export mislukt."
+            ],
+            "Download started.": [
+                "Download gestart."
+            ],
+            "No download URL available.": [
+                "Geen download-URL beschikbaar."
+            ],
+            "Export Type": [
+                "Exporttype"
+            ],
+            "Select export type\u2026": [
+                "Selecteer exporttype\u2026"
+            ],
+            "Format": [
+                "Formaat"
+            ],
+            "Exporting\u2026": [
+                "Exporteren\u2026"
+            ],
+            "Export Now": [
+                "Nu exporteren"
+            ],
+            "Download": [
+                "Downloaden"
+            ],
+            "Export Progress": [
+                "Exportvoortgang"
+            ],
+            "Progress": [
+                "Voortgang"
+            ],
+            "Records Exported": [
+                "Ge\u00ebxporteerde records"
+            ],
+            "File Size": [
+                "Bestandsgrootte"
+            ],
+            "Completed at": [
+                "Voltooid op"
+            ],
+            "Setting up your experience": [
+                "Je ervaring wordt ingesteld"
+            ],
+            "Loading page configuration\u2026": [
+                "Paginaconfiguratie laden\u2026"
+            ],
+            "Setup wizard completed successfully!": [
+                "Setupwizard succesvol voltooid!"
+            ],
+            "Failed to save data: %s": [
+                "Opslaan van gegevens mislukt: %s"
+            ],
+            "Previous": [
+                "Vorige"
+            ],
+            "Next": [
+                "Volgende"
+            ],
+            "Finish": [
+                "Voltooien"
+            ],
+            "Invalid file type. Only CSV, JSON, and XML files are allowed.": [
+                "Ongeldig bestandstype. Alleen CSV-, JSON- en XML-bestanden zijn toegestaan."
+            ],
+            "File size too large. Maximum size is 10MB.": [
+                "Bestand te groot. Maximale grootte is 10 MB."
+            ],
+            "File upload failed. Please try again.": [
+                "Bestandsupload mislukt. Probeer het opnieuw."
+            ],
+            "-- Select --": [
+                "-- Selecteren --"
+            ],
+            "No options available": [
+                "Geen opties beschikbaar"
+            ],
+            "Loading\u2026": [
+                "Laden\u2026"
+            ],
+            "Something went wrong. Please try again.": [
+                "Er is iets misgegaan. Probeer het opnieuw."
+            ],
+            "Plugin is now active \u2014 you're all set!": [
+                "Plugin is nu actief \u2014 je bent helemaal klaar!"
+            ],
+            "Activate": [
+                "Activeren"
+            ],
+            "Install": [
+                "Installeren"
+            ],
+            "Check the box to activate WooCommerce now.": [
+                "Vink het vakje aan om WooCommerce nu te activeren."
+            ],
+            "Check the box to automatically install & activate WooCommerce.": [
+                "Vink het vakje aan om WooCommerce automatisch te installeren en te activeren."
+            ],
+            "Setup wizard button\u0004Let's get started!": [
+                "Aan de slag!"
+            ],
+            "Setup wizard logo alt text\u0004WC Affiliate Logo": [
+                "WC Affiliate-logo"
+            ],
+            "Button accessibility label\u0004Start the setup wizard": [
+                "Start de setupwizard"
+            ],
+            "User skipped the setup wizard": [
+                "Gebruiker heeft de setupwizard overgeslagen"
+            ],
+            "Transactions Overview": [
+                "Transactieoverzicht"
+            ],
+            "Showing results %1$d-%2$d": [
+                "Resultaten %1$d-%2$d worden getoond"
+            ],
+            "Search for Transaction": [
+                "Zoek naar transactie"
+            ],
+            "Ready to grow your affiliate program?": [
+                "Klaar om je affiliateprogramma te laten groeien?"
+            ],
+            "Join store owners who scale their programs without per-affiliate fees.": [
+                "Sluit je aan bij winkeliers die hun programma\u2019s opschalen zonder kosten per affiliate."
+            ],
+            "Program setup": [
+                "Programma-instelling"
+            ],
+            "Commissions & payouts": [
+                "Commissies en uitbetalingen"
+            ],
+            "Promotion Tools": [
+                "Promotietools"
+            ],
+            "Multi-level Commission": [
+                "Meerlaagse commissie"
+            ],
+            "Turn your top affiliates into recruiters. Set up multi-tier commissions and let payouts flow automatically.": [
+                "Maak van je topaffiliates recruiters. Stel meerlaagse commissies in en laat uitbetalingen automatisch verlopen."
+            ],
+            "Cross-domain Cookies": [
+                "Cross-domain cookies"
+            ],
+            "Running multiple stores or landing pages? Cross-domain cookies make sure every referral gets tracked and credited.": [
+                "Beheer je meerdere winkels of landingspagina\u2019s? Cross-domain cookies zorgen ervoor dat elke verwijzing wordt gevolgd en toegekend."
+            ],
+            "Auto Payouts": [
+                "Automatische uitbetalingen"
+            ],
+            "Pay your affiliates without touching a spreadsheet. Auto Payouts handles all commission payouts automatically.": [
+                "Betaal je affiliates zonder een spreadsheet aan te raken. Automatische uitbetalingen verwerkt alle commissiebetalingen automatisch."
+            ],
+            "Branded Shortlinks": [
+                "Gebrande shortlinks"
+            ],
+            "Give your affiliates links they're proud to share. Branded shortlinks replace long, messy URLs with clean custom slugs.": [
+                "Geef je affiliates links waar ze trots op zijn om te delen. Gebrande shortlinks vervangen lange, rommelige URL\u2019s door schone, aangepaste slugs."
+            ],
+            "Coupon Tracking": [
+                "Kortingsbonregistratie"
+            ],
+            "Let influencers promote with coupon codes instead of links. Every redemption gets credited to the right affiliate.": [
+                "Laat influencers promoten met kortingscodes in plaats van links. Elke inwisseling wordt toegekend aan de juiste affiliate."
+            ],
+            "Your affiliates need more than a link. Build professional banners they can use across blogs, social media, and emails.": [
+                "Je affiliates hebben meer nodig dan een link. Bouw professionele banners die ze kunnen gebruiken op blogs, sociale media en in e-mails."
+            ],
+            "Turn Your Affiliate Campaigns Into a Revenue Machine": [
+                "Maak van je affiliatecampagnes een omzetmachine"
+            ],
+            "The free WC Affiliates plugin is a solid starting point. Pro is where your affiliate program truly goes from just functional to fully unstoppable.": [
+                "De gratis WC Affiliates-plugin is een solide startpunt. Met Pro gaat je affiliateprogramma pas echt van louter functioneel naar volledig onstuitbaar."
+            ],
+            "Pricing starts from $129\/year": [
+                "Prijzen vanaf $129\/jaar"
+            ],
+            "Personal": [
+                "Persoonlijk"
+            ],
+            "Professional": [
+                "Professioneel"
+            ],
+            "Agency": [
+                "Bureau"
+            ],
+            "Trusted by WooCommerce Sellers Running Real Programs": [
+                "Vertrouwd door WooCommerce-verkopers met echte programma\u2019s"
+            ],
+            "Hrs": [
+                "Uur"
+            ],
+            "Min": [
+                "Min"
+            ],
+            "Sec": [
+                "Sec"
+            ],
+            "Close": [
+                "Sluiten"
+            ],
+            "Offer expired": [
+                "Aanbieding verlopen"
+            ],
+            "Offer ends July 19": [
+                "Aanbieding eindigt op 19 juli"
+            ],
+            "Get 48% Off \u2014 View Pricing \u2192": [
+                "Krijg 48% korting \u2014 Bekijk prijzen \u2192"
+            ],
+            "No thanks, I don't want a discount": [
+                "Nee bedankt, ik wil geen korting"
+            ],
+            "Are you sure you want to delete the selected visits?": [
+                "Weet je zeker dat je de geselecteerde bezoeken wilt verwijderen?"
+            ],
+            "Visits Overview": [
+                "Bezoekenoverzicht"
+            ],
+            "Delete": [
+                "Verwijderen"
+            ],
+            "Search Visits": [
+                "Bezoeken zoeken"
+            ],
+            "Bulk Action": [
+                "Bulkactie"
+            ],
+            "Button": [
+                "Knop"
+            ],
+            "Enjoy Pro Features": [
+                "Geniet van Pro-functies"
+            ],
+            "Loading chart\u2026": [
+                "Grafiek laden\u2026"
+            ],
+            "Error Loading Chart": [
+                "Fout bij het laden van grafiek"
+            ],
+            "Copy link": [
+                "Link kopi\u00ebren"
+            ],
+            "Copied!": [
+                "Gekopieerd!"
+            ],
+            "%d selected": [
+                "%d geselecteerd"
+            ],
+            "Get Help": [
+                "Hulp krijgen"
+            ],
+            "Join Community": [
+                "Word lid van de community"
+            ],
+            "Select Media": [
+                "Media selecteren"
+            ],
+            "Upload Media": [
+                "Media uploaden"
+            ],
+            "Search\u2026": [
+                "Zoeken\u2026"
+            ],
+            "Filter": [
+                "Filteren"
+            ],
+            "Reset": [
+                "Resetten"
+            ],
+            "All": [
+                "Alle"
+            ]
+        }
+    }
+}

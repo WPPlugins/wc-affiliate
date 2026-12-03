@@ -4,57 +4,94 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit97e8b889c1ecb566498b1cf8682f3ada
+class ComposerStaticInitd95fbf4801d13ba8cba9234ebaf67964
 {
+    public static $files = array (
+        'ac0fb0cf5d3d64a2e55f89aeaa54b606' => __DIR__ . '/../..' . '/app/Helpers/functions.php',
+        '6300471139652ece6376c94c018659cd' => __DIR__ . '/../..' . '/app/Config/autoload.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
-        'C' =>
+        'W' =>
         array (
-            'Codexpert\\WC_Affiliate\\' => 23,
+            'WC_Affiliate\\' => 13,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Codexpert\\WC_Affiliate\\' =>
+        'WC_Affiliate\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/src',
+            0 => __DIR__ . '/../..' . '/app',
         ),
     );
 
     public static $classMap = array (
-        'Codexpert\\Plugin\\Base' => __DIR__ . '/..' . '/codexpert/plugin/src/Base.php',
-        'Codexpert\\Plugin\\Fields' => __DIR__ . '/..' . '/codexpert/plugin/src/Fields.php',
-        'Codexpert\\Plugin\\Metabox' => __DIR__ . '/..' . '/codexpert/plugin/src/Metabox.php',
-        'Codexpert\\Plugin\\Notice' => __DIR__ . '/..' . '/codexpert/plugin/src/Notice.php',
-        'Codexpert\\Plugin\\Settings' => __DIR__ . '/..' . '/codexpert/plugin/src/Settings.php',
-        'Codexpert\\Plugin\\Setup' => __DIR__ . '/..' . '/codexpert/plugin/src/Setup.php',
-        'Codexpert\\Plugin\\Table' => __DIR__ . '/..' . '/codexpert/plugin/src/Table.php',
-        'Codexpert\\Plugin\\Widget' => __DIR__ . '/..' . '/codexpert/plugin/src/Widget.php',
-        'Codexpert\\WC_Affiliate\\AJAX' => __DIR__ . '/../..' . '/src/AJAX.php',
-        'Codexpert\\WC_Affiliate\\Admin' => __DIR__ . '/../..' . '/src/Admin.php',
-        'Codexpert\\WC_Affiliate\\Common' => __DIR__ . '/../..' . '/src/Common.php',
-        'Codexpert\\WC_Affiliate\\Email' => __DIR__ . '/../..' . '/src/Email.php',
-        'Codexpert\\WC_Affiliate\\Front' => __DIR__ . '/../..' . '/src/Front.php',
-        'Codexpert\\WC_Affiliate\\Helper' => __DIR__ . '/../..' . '/src/Helper.php',
-        'Codexpert\\WC_Affiliate\\Notice' => __DIR__ . '/../..' . '/src/Notice.php',
-        'Codexpert\\WC_Affiliate\\Settings' => __DIR__ . '/../..' . '/src/Settings.php',
-        'Codexpert\\WC_Affiliate\\Shortcode' => __DIR__ . '/../..' . '/src/Shortcode.php',
-        'Codexpert\\WC_Affiliate\\Template' => __DIR__ . '/../..' . '/src/Template.php',
-        'Codexpert\\WC_Affiliate\\Wizard' => __DIR__ . '/../..' . '/src/Wizard.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'Pluggable\\Marketing\\Deactivator' => __DIR__ . '/..' . '/pluggable/marketing/src/Deactivator.php',
         'Pluggable\\Marketing\\Feature' => __DIR__ . '/..' . '/pluggable/marketing/src/Feature.php',
         'Pluggable\\Marketing\\Survey' => __DIR__ . '/..' . '/pluggable/marketing/src/Survey.php',
-        'Pluggable\\Plugin\\License' => __DIR__ . '/..' . '/pluggable/plugin/src/License.php',
-        'Pluggable\\Plugin\\Update' => __DIR__ . '/..' . '/pluggable/plugin/src/Update.php',
+        'WC_Affiliate\\API\\Affiliate' => __DIR__ . '/../..' . '/app/API/Affiliate.php',
+        'WC_Affiliate\\API\\Dashboard' => __DIR__ . '/../..' . '/app/API/Dashboard.php',
+        'WC_Affiliate\\API\\Export' => __DIR__ . '/../..' . '/app/API/Export.php',
+        'WC_Affiliate\\API\\Import' => __DIR__ . '/../..' . '/app/API/Import.php',
+        'WC_Affiliate\\API\\Notices' => __DIR__ . '/../..' . '/app/API/Notices.php',
+        'WC_Affiliate\\API\\Promo' => __DIR__ . '/../..' . '/app/API/Promo.php',
+        'WC_Affiliate\\API\\Referral' => __DIR__ . '/../..' . '/app/API/Referral.php',
+        'WC_Affiliate\\API\\Settings' => __DIR__ . '/../..' . '/app/API/Settings.php',
+        'WC_Affiliate\\API\\SetupWizard' => __DIR__ . '/../..' . '/app/API/SetupWizard.php',
+        'WC_Affiliate\\API\\Transaction' => __DIR__ . '/../..' . '/app/API/Transaction.php',
+        'WC_Affiliate\\API\\User' => __DIR__ . '/../..' . '/app/API/User.php',
+        'WC_Affiliate\\API\\Visit' => __DIR__ . '/../..' . '/app/API/Visit.php',
+        'WC_Affiliate\\Abstracts\\Controller' => __DIR__ . '/../..' . '/app/Abstracts/Controller.php',
+        'WC_Affiliate\\Abstracts\\Meta' => __DIR__ . '/../..' . '/app/Abstracts/Meta.php',
+        'WC_Affiliate\\Abstracts\\Model' => __DIR__ . '/../..' . '/app/Abstracts/Model.php',
+        'WC_Affiliate\\Bootstrap\\Initializer' => __DIR__ . '/../..' . '/app/Bootstrap/Initializer.php',
+        'WC_Affiliate\\Bootstrap\\Installer' => __DIR__ . '/../..' . '/app/Bootstrap/Installer.php',
+        'WC_Affiliate\\Bootstrap\\Uninstaller' => __DIR__ . '/../..' . '/app/Bootstrap/Uninstaller.php',
+        'WC_Affiliate\\Controllers\\Admin\\Init' => __DIR__ . '/../..' . '/app/Controllers/Admin/Init.php',
+        'WC_Affiliate\\Controllers\\Admin\\Menu' => __DIR__ . '/../..' . '/app/Controllers/Admin/Menu.php',
+        'WC_Affiliate\\Controllers\\Common\\API' => __DIR__ . '/../..' . '/app/Controllers/Common/API.php',
+        'WC_Affiliate\\Controllers\\Common\\Asset' => __DIR__ . '/../..' . '/app/Controllers/Common/Asset.php',
+        'WC_Affiliate\\Controllers\\Common\\Email' => __DIR__ . '/../..' . '/app/Controllers/Common/Email.php',
+        'WC_Affiliate\\Controllers\\Common\\Init' => __DIR__ . '/../..' . '/app/Controllers/Common/Init.php',
+        'WC_Affiliate\\Controllers\\Common\\Process' => __DIR__ . '/../..' . '/app/Controllers/Common/Process.php',
+        'WC_Affiliate\\Controllers\\Common\\Subscription' => __DIR__ . '/../..' . '/app/Controllers/Common/Subscription.php',
+        'WC_Affiliate\\Controllers\\Front\\Init' => __DIR__ . '/../..' . '/app/Controllers/Front/Init.php',
+        'WC_Affiliate\\Controllers\\Front\\PayWithCreditsBlock' => __DIR__ . '/../..' . '/app/Controllers/Front/PayWithCreditsBlock.php',
+        'WC_Affiliate\\Controllers\\Front\\Shortcode' => __DIR__ . '/../..' . '/app/Controllers/Front/Shortcode.php',
+        'WC_Affiliate\\Helpers\\Email\\Mailer' => __DIR__ . '/../..' . '/app/Helpers/Email/Mailer.php',
+        'WC_Affiliate\\Helpers\\Email\\Messages' => __DIR__ . '/../..' . '/app/Helpers/Email/Messages.php',
+        'WC_Affiliate\\Models\\Affiliate' => __DIR__ . '/../..' . '/app/Models/Affiliate.php',
+        'WC_Affiliate\\Models\\AffiliateLink' => __DIR__ . '/../..' . '/app/Models/AffiliateLink.php',
+        'WC_Affiliate\\Models\\Commission' => __DIR__ . '/../..' . '/app/Models/Commission.php',
+        'WC_Affiliate\\Models\\DataExporter' => __DIR__ . '/../..' . '/app/Models/DataExporter.php',
+        'WC_Affiliate\\Models\\DataImporter' => __DIR__ . '/../..' . '/app/Models/DataImporter.php',
+        'WC_Affiliate\\Models\\Database' => __DIR__ . '/../..' . '/app/Models/Database.php',
+        'WC_Affiliate\\Models\\ExportJob' => __DIR__ . '/../..' . '/app/Models/ExportJob.php',
+        'WC_Affiliate\\Models\\ImportJob' => __DIR__ . '/../..' . '/app/Models/ImportJob.php',
+        'WC_Affiliate\\Models\\Referral' => __DIR__ . '/../..' . '/app/Models/Referral.php',
+        'WC_Affiliate\\Models\\Settings' => __DIR__ . '/../..' . '/app/Models/Settings.php',
+        'WC_Affiliate\\Models\\Transaction' => __DIR__ . '/../..' . '/app/Models/Transaction.php',
+        'WC_Affiliate\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',
+        'WC_Affiliate\\Models\\Visit' => __DIR__ . '/../..' . '/app/Models/Visit.php',
+        'WC_Affiliate\\Services\\OrderCredit' => __DIR__ . '/../..' . '/app/Services/OrderCredit.php',
+        'WC_Affiliate\\Traits\\Asset' => __DIR__ . '/../..' . '/app/Traits/Asset.php',
+        'WC_Affiliate\\Traits\\Auth' => __DIR__ . '/../..' . '/app/Traits/Auth.php',
+        'WC_Affiliate\\Traits\\Date' => __DIR__ . '/../..' . '/app/Traits/Date.php',
+        'WC_Affiliate\\Traits\\Hook' => __DIR__ . '/../..' . '/app/Traits/Hook.php',
+        'WC_Affiliate\\Traits\\Limiter' => __DIR__ . '/../..' . '/app/Traits/Limiter.php',
+        'WC_Affiliate\\Traits\\Menu' => __DIR__ . '/../..' . '/app/Traits/Menu.php',
+        'WC_Affiliate\\Traits\\Rest' => __DIR__ . '/../..' . '/app/Traits/Rest.php',
+        'WC_Affiliate\\Traits\\Validation' => __DIR__ . '/../..' . '/app/Traits/Validation.php',
         'mukto90\\Ncrypt' => __DIR__ . '/..' . '/mukto90/ncrypt/src/class.ncrypt.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit97e8b889c1ecb566498b1cf8682f3ada::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit97e8b889c1ecb566498b1cf8682f3ada::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit97e8b889c1ecb566498b1cf8682f3ada::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitd95fbf4801d13ba8cba9234ebaf67964::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitd95fbf4801d13ba8cba9234ebaf67964::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitd95fbf4801d13ba8cba9234ebaf67964::$classMap;
 
         }, null, ClassLoader::class);
     }

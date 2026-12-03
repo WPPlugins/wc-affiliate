@@ -1,0 +1,462 @@
+{
+    "translation-revision-date": "2026-07-23 04:00+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/affiliate-dashboard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "bn_BD",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "First Name": [
+                "\u09a8\u09be\u09ae\u09c7\u09b0 \u09aa\u09cd\u09b0\u09a5\u09ae\u09be\u0982\u09b6"
+            ],
+            "Last Name": [
+                "\u09a8\u09be\u09ae\u09c7\u09b0 \u09b6\u09c7\u09b7\u09be\u0982\u09b6"
+            ],
+            "Email": [
+                "\u0987\u09ae\u09c7\u0987\u09b2"
+            ],
+            "Password must be at least 8 characters long.": [
+                "\u09aa\u09be\u09b8\u0993\u09af\u09bc\u09be\u09b0\u09cd\u09a1 \u0985\u09ac\u09b6\u09cd\u09af\u0987 \u0995\u09ae\u09aa\u0995\u09cd\u09b7\u09c7 \u09ee \u0985\u0995\u09cd\u09b7\u09b0\u09c7\u09b0 \u09b9\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964"
+            ],
+            "Settings": [
+                "\u09b8\u09c7\u099f\u09bf\u0982\u09b8"
+            ],
+            "Products": [
+                "\u09aa\u09a3\u09cd\u09af"
+            ],
+            "Visits": [
+                "\u09ad\u09bf\u099c\u09bf\u099f"
+            ],
+            "Referrals": [
+                "\u09b0\u09c7\u09ab\u09be\u09b0\u09c7\u09b2"
+            ],
+            "Transactions": [
+                "\u09b2\u09c7\u09a8\u09a6\u09c7\u09a8"
+            ],
+            "Order Total": [
+                "\u0985\u09b0\u09cd\u09a1\u09be\u09b0 \u09ae\u09cb\u099f"
+            ],
+            "Commission Type": [
+                "\u0995\u09ae\u09bf\u09b6\u09a8 \u099f\u09be\u0987\u09aa"
+            ],
+            "Commission Amount": [
+                "\u0995\u09ae\u09bf\u09b6\u09a8\u09c7\u09b0 \u09aa\u09b0\u09bf\u09ae\u09be\u09a3"
+            ],
+            "Payout Request": [
+                "\u09aa\u09c7\u0986\u0989\u099f \u0985\u09a8\u09c1\u09b0\u09cb\u09a7"
+            ],
+            "Paid": [
+                "\u09aa\u09b0\u09bf\u09b6\u09cb\u09a7\u09bf\u09a4"
+            ],
+            "Converted": [
+                "\u09b0\u09c2\u09aa\u09be\u09a8\u09cd\u09a4\u09b0\u09bf\u09a4"
+            ],
+            "Amount": [
+                "\u09aa\u09b0\u09bf\u09ae\u09be\u09a3"
+            ],
+            "Something went wrong": [
+                "\u0995\u09bf\u099b\u09c1 \u098f\u0995\u099f\u09be \u09ad\u09c1\u09b2 \u09b9\u09af\u09bc\u09c7\u099b\u09c7"
+            ],
+            "Reload page": [
+                "\u09aa\u09c7\u099c \u09b0\u09bf\u09b2\u09cb\u09a1 \u0995\u09b0\u09c1\u09a8"
+            ],
+            "No conversion data available for the selected period.": [
+                "\u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09bf\u09a4 \u09b8\u09ae\u09af\u09bc\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0995\u09a8\u09ad\u09be\u09b0\u09cd\u09b8\u09a8 \u09a1\u09c7\u099f\u09be \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09c7\u0987\u0964"
+            ],
+            "Conversions": [
+                "\u0995\u09a8\u09ad\u09be\u09b0\u09cd\u09b8\u09a8"
+            ],
+            "Not Converted": [
+                "\u09b0\u09c2\u09aa\u09be\u09a8\u09cd\u09a4\u09b0\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf"
+            ],
+            "No data available for the selected filters": [
+                "\u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09bf\u09a4 \u09ab\u09bf\u09b2\u09cd\u099f\u09be\u09b0\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u09a1\u09c7\u099f\u09be \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09c7\u0987"
+            ],
+            "Select Types": [
+                "\u099f\u09be\u0987\u09aa \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a8"
+            ],
+            "No chart types available": [
+                "\u0995\u09cb\u09a8\u09cb \u099a\u09be\u09b0\u09cd\u099f \u099f\u09be\u0987\u09aa \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09c7\u0987"
+            ],
+            "Updating\u2026": [
+                "\u0986\u09aa\u09a1\u09c7\u099f \u09b9\u099a\u09cd\u099b\u09c7\u2026"
+            ],
+            "Name": [
+                "\u09a8\u09be\u09ae"
+            ],
+            "Status": [
+                "\u09b8\u09cd\u099f\u09cd\u09af\u09be\u099f\u09be\u09b8"
+            ],
+            "Affiliate ID": [
+                "\u0985\u09cd\u09af\u09be\u09ab\u09bf\u09b2\u09bf\u09af\u09bc\u09c7\u099f \u0986\u0987\u09a1\u09bf"
+            ],
+            "Payment Method": [
+                "\u09aa\u09c7\u09ae\u09c7\u09a8\u09cd\u099f \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf"
+            ],
+            "No payment methods available": [
+                "\u0995\u09cb\u09a8\u09cb \u09aa\u09c7\u09ae\u09c7\u09a8\u09cd\u099f \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09c7\u0987"
+            ],
+            "Transaction ID": [
+                "\u09b2\u09c7\u09a8\u09a6\u09c7\u09a8 \u0986\u0987\u09a1\u09bf"
+            ],
+            "Total Earnings": [
+                "\u09ae\u09cb\u099f \u0986\u09af\u09bc"
+            ],
+            "Sale": [
+                "\u09ac\u09bf\u0995\u09cd\u09b0\u09af\u09bc"
+            ],
+            "Recurring": [
+                "\u09aa\u09c1\u09a8\u09b0\u09be\u09ac\u09c3\u09a4\u09cd\u09a4"
+            ],
+            "Signup": [
+                "\u09b8\u09be\u0987\u09a8\u0986\u09aa"
+            ],
+            "Lead": [
+                "\u09b2\u09bf\u09a1"
+            ],
+            "Commission": [
+                "\u0995\u09ae\u09bf\u09b6\u09a8"
+            ],
+            "Type": [
+                "\u099f\u09be\u0987\u09aa"
+            ],
+            "Visit": [
+                "\u09ad\u09bf\u099c\u09bf\u099f"
+            ],
+            "Date & Time": [
+                "\u09a4\u09be\u09b0\u09bf\u0996 \u0993 \u09b8\u09ae\u09af\u09bc"
+            ],
+            "Affiliate name": [
+                "\u0985\u09cd\u09af\u09be\u09ab\u09bf\u09b2\u09bf\u09af\u09bc\u09c7\u099f\u09c7\u09b0 \u09a8\u09be\u09ae"
+            ],
+            "page URL": [
+                "\u09aa\u09c7\u099c URL"
+            ],
+            "Campaign": [
+                "\u0995\u09cd\u09af\u09be\u09ae\u09cd\u09aa\u09c7\u0987\u09a8"
+            ],
+            "IP Address": [
+                "IP \u09a0\u09bf\u0995\u09be\u09a8\u09be"
+            ],
+            "Order ID": [
+                "\u0985\u09b0\u09cd\u09a1\u09be\u09b0 \u0986\u0987\u09a1\u09bf"
+            ],
+            "Recent Referrals": [
+                "\u09b8\u09be\u09ae\u09cd\u09aa\u09cd\u09b0\u09a4\u09bf\u0995 \u09b0\u09c7\u09ab\u09be\u09b0\u09c7\u09b2"
+            ],
+            "Search": [
+                "\u0996\u09c1\u0981\u099c\u09c1\u09a8"
+            ],
+            "Referral": [
+                "\u09b0\u09c7\u09ab\u09be\u09b0\u09c7\u09b2"
+            ],
+            "Landing URL": [
+                "\u09b2\u09cd\u09af\u09be\u09a8\u09cd\u09a1\u09bf\u0982 URL"
+            ],
+            "Referral\/Visit": [
+                "\u09b0\u09c7\u09ab\u09be\u09b0\u09c7\u09b2\/\u09ad\u09bf\u099c\u09bf\u099f"
+            ],
+            "Total Visits": [
+                "\u09ae\u09cb\u099f \u09ad\u09bf\u099c\u09bf\u099f"
+            ],
+            "Total Referrals": [
+                "\u09ae\u09cb\u099f \u09b0\u09c7\u09ab\u09be\u09b0\u09c7\u09b2"
+            ],
+            "Total Commissions": [
+                "\u09ae\u09cb\u099f \u0995\u09ae\u09bf\u09b6\u09a8"
+            ],
+            "Paid Commissions": [
+                "\u09aa\u09b0\u09bf\u09b6\u09cb\u09a7\u09bf\u09a4 \u0995\u09ae\u09bf\u09b6\u09a8"
+            ],
+            "Top Landing Pages": [
+                "\u09b6\u09c0\u09b0\u09cd\u09b7 \u09b2\u09cd\u09af\u09be\u09a8\u09cd\u09a1\u09bf\u0982 \u09aa\u09c7\u099c"
+            ],
+            "No top landing pages found.": [
+                "\u0995\u09cb\u09a8\u09cb \u09b6\u09c0\u09b0\u09cd\u09b7 \u09b2\u09cd\u09af\u09be\u09a8\u09cd\u09a1\u09bf\u0982 \u09aa\u09c7\u099c \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf\u0964"
+            ],
+            "Top Referrer URLs": [
+                "\u09b6\u09c0\u09b0\u09cd\u09b7 \u09b0\u09c7\u09ab\u09be\u09b0\u09be\u09b0 URL"
+            ],
+            "No top referrer URLs found.": [
+                "\u0995\u09cb\u09a8\u09cb \u09b6\u09c0\u09b0\u09cd\u09b7 \u09b0\u09c7\u09ab\u09be\u09b0\u09be\u09b0 URL \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf\u0964"
+            ],
+            "Search for Referral": [
+                "\u09b0\u09c7\u09ab\u09be\u09b0\u09c7\u09b2 \u0996\u09c1\u0981\u099c\u09c1\u09a8"
+            ],
+            "No options available": [
+                "\u0995\u09cb\u09a8\u09cb \u0985\u09aa\u09b6\u09a8 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09c7\u0987"
+            ],
+            "Loading\u2026": [
+                "\u09b2\u09cb\u09a1 \u09b9\u099a\u09cd\u099b\u09c7\u2026"
+            ],
+            "Transactions Overview": [
+                "\u09b2\u09c7\u09a8\u09a6\u09c7\u09a8\u09c7\u09b0 \u09b8\u0982\u0995\u09cd\u09b7\u09bf\u09aa\u09cd\u09a4 \u09ac\u09bf\u09ac\u09b0\u09a3"
+            ],
+            "Search for Transaction": [
+                "\u09b2\u09c7\u09a8\u09a6\u09c7\u09a8 \u0996\u09c1\u0981\u099c\u09c1\u09a8"
+            ],
+            "Visits Overview": [
+                "\u09ad\u09bf\u099c\u09bf\u099f\u09c7\u09b0 \u09b8\u0982\u0995\u09cd\u09b7\u09bf\u09aa\u09cd\u09a4 \u09ac\u09bf\u09ac\u09b0\u09a3"
+            ],
+            "Button": [
+                "\u09ac\u09be\u099f\u09a8"
+            ],
+            "Loading chart\u2026": [
+                "\u099a\u09be\u09b0\u09cd\u099f \u09b2\u09cb\u09a1 \u09b9\u099a\u09cd\u099b\u09c7\u2026"
+            ],
+            "Error Loading Chart": [
+                "\u099a\u09be\u09b0\u09cd\u099f \u09b2\u09cb\u09a1 \u0995\u09b0\u09a4\u09c7 \u09a4\u09cd\u09b0\u09c1\u099f\u09bf"
+            ],
+            "Copy link": [
+                "\u09b2\u09bf\u0999\u09cd\u0995 \u0995\u09aa\u09bf \u0995\u09b0\u09c1\u09a8"
+            ],
+            "Copied!": [
+                "\u0995\u09aa\u09bf \u09b9\u09af\u09bc\u09c7\u099b\u09c7!"
+            ],
+            "%d selected": [
+                "%d \u099f\u09bf \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09bf\u09a4"
+            ],
+            "Select Media": [
+                "\u09ae\u09bf\u09a1\u09bf\u09af\u09bc\u09be \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a8"
+            ],
+            "Upload Media": [
+                "\u09ae\u09bf\u09a1\u09bf\u09af\u09bc\u09be \u0986\u09aa\u09b2\u09cb\u09a1 \u0995\u09b0\u09c1\u09a8"
+            ],
+            "Search\u2026": [
+                "\u0996\u09c1\u0981\u099c\u09c1\u09a8\u2026"
+            ],
+            "Filter": [
+                "\u09ab\u09bf\u09b2\u09cd\u099f\u09be\u09b0"
+            ],
+            "Reset": [
+                "\u09b0\u09bf\u09b8\u09c7\u099f \u0995\u09b0\u09c1\u09a8"
+            ],
+            "Select Range": [
+                "\u09b0\u09c7\u099e\u09cd\u099c \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a8"
+            ],
+            "No ranges available": [
+                "\u0995\u09cb\u09a8\u09cb \u09b0\u09c7\u099e\u09cd\u099c \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09c7\u0987"
+            ],
+            "An error occurred while loading this page": [
+                "\u098f\u0987 \u09aa\u09c7\u099c\u099f\u09bf \u09b2\u09cb\u09a1 \u0995\u09b0\u09be\u09b0 \u09b8\u09ae\u09af\u09bc \u098f\u0995\u099f\u09bf \u09a4\u09cd\u09b0\u09c1\u099f\u09bf \u0998\u099f\u09c7\u099b\u09c7"
+            ],
+            "Today": [
+                "\u0986\u099c"
+            ],
+            "This Week": [
+                "\u098f\u0987 \u09b8\u09aa\u09cd\u09a4\u09be\u09b9"
+            ],
+            "Last 7 Days": [
+                "\u0997\u09a4 \u09ed \u09a6\u09bf\u09a8"
+            ],
+            "Last 14 Days": [
+                "\u0997\u09a4 \u09e7\u09ea \u09a6\u09bf\u09a8"
+            ],
+            "Last 30 Days": [
+                "\u0997\u09a4 \u09e9\u09e6 \u09a6\u09bf\u09a8"
+            ],
+            "Last 90 Days": [
+                "\u0997\u09a4 \u09ef\u09e6 \u09a6\u09bf\u09a8"
+            ],
+            "This Month": [
+                "\u098f\u0987 \u09ae\u09be\u09b8"
+            ],
+            "Last Month": [
+                "\u0997\u09a4 \u09ae\u09be\u09b8"
+            ],
+            "This Year": [
+                "\u098f\u0987 \u09ac\u099b\u09b0"
+            ],
+            "Last Year": [
+                "\u0997\u09a4 \u09ac\u099b\u09b0"
+            ],
+            "Available Balance": [
+                "\u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09ac\u09cd\u09af\u09be\u09b2\u09c7\u09a8\u09cd\u09b8"
+            ],
+            "Payout": [
+                "\u09aa\u09c7\u0986\u0989\u099f"
+            ],
+            "Your payout method isn\u2019t fully set up at the moment. Please contact the store admin or complete the required payment details to request a payout.": [
+                "\u0986\u09aa\u09a8\u09be\u09b0 \u09aa\u09c7\u0986\u0989\u099f \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf \u098f\u0987 \u09ae\u09c1\u09b9\u09c2\u09b0\u09cd\u09a4\u09c7 \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3\u09b0\u09c2\u09aa\u09c7 \u09b8\u09c7\u099f \u0986\u09aa \u0995\u09b0\u09be \u09a8\u09c7\u0987\u0964 \u09aa\u09c7\u0986\u0989\u099f\u09c7\u09b0 \u0985\u09a8\u09c1\u09b0\u09cb\u09a7 \u0995\u09b0\u09a4\u09c7 \u0985\u09a8\u09c1\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c7 \u09b8\u09cd\u099f\u09cb\u09b0 \u0985\u09cd\u09af\u09be\u09a1\u09ae\u09bf\u09a8\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8 \u0985\u09a5\u09ac\u09be \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u09c0\u09af\u09bc \u09aa\u09c7\u09ae\u09c7\u09a8\u09cd\u099f \u09ac\u09bf\u09ac\u09b0\u09a3 \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u0995\u09b0\u09c1\u09a8\u0964"
+            ],
+            "You currently have no balance. Start earning commissions by sharing your affiliate link! Encourage your audience to purchase products, sign up, or take action through your unique affiliate link to grow your earnings.": [
+                "\u0986\u09aa\u09a8\u09be\u09b0 \u09ac\u09b0\u09cd\u09a4\u09ae\u09be\u09a8\u09c7 \u0995\u09cb\u09a8\u09cb \u09ac\u09cd\u09af\u09be\u09b2\u09c7\u09a8\u09cd\u09b8 \u09a8\u09c7\u0987\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u0985\u09cd\u09af\u09be\u09ab\u09bf\u09b2\u09bf\u09af\u09bc\u09c7\u099f \u09b2\u09bf\u0999\u09cd\u0995 \u09b6\u09c7\u09af\u09bc\u09be\u09b0 \u0995\u09b0\u09c7 \u0995\u09ae\u09bf\u09b6\u09a8 \u0985\u09b0\u09cd\u099c\u09a8 \u09b6\u09c1\u09b0\u09c1 \u0995\u09b0\u09c1\u09a8! \u0986\u09aa\u09a8\u09be\u09b0 \u0986\u09af\u09bc \u09ac\u09be\u09a1\u09bc\u09be\u09a4\u09c7 \u0986\u09aa\u09a8\u09be\u09b0 \u0985\u09a8\u09a8\u09cd\u09af \u0985\u09cd\u09af\u09be\u09ab\u09bf\u09b2\u09bf\u09af\u09bc\u09c7\u099f \u09b2\u09bf\u0999\u09cd\u0995\u09c7\u09b0 \u09ae\u09be\u09a7\u09cd\u09af\u09ae\u09c7 \u09aa\u09a3\u09cd\u09af \u0995\u09bf\u09a8\u09a4\u09c7, \u09b8\u09be\u0987\u09a8 \u0986\u09aa \u0995\u09b0\u09a4\u09c7 \u09ac\u09be \u09aa\u09a6\u0995\u09cd\u09b7\u09c7\u09aa \u09a8\u09bf\u09a4\u09c7 \u0986\u09aa\u09a8\u09be\u09b0 \u09a6\u09b0\u09cd\u09b6\u0995\u09a6\u09c7\u09b0 \u0989\u09ce\u09b8\u09be\u09b9\u09bf\u09a4 \u0995\u09b0\u09c1\u09a8\u0964"
+            ],
+            "You can request a payout once your balance reaches the minimum threshold (%s).": [
+                "\u0986\u09aa\u09a8\u09be\u09b0 \u09ac\u09cd\u09af\u09be\u09b2\u09c7\u09a8\u09cd\u09b8 \u09a8\u09cd\u09af\u09c2\u09a8\u09a4\u09ae \u09b8\u09c0\u09ae\u09be\u09af\u09bc (%s) \u09aa\u09cc\u0981\u099b\u09be\u09b2\u09c7 \u0986\u09aa\u09a8\u09bf \u09aa\u09c7\u0986\u0989\u099f\u09c7\u09b0 \u0985\u09a8\u09c1\u09b0\u09cb\u09a7 \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09ac\u09c7\u09a8\u0964"
+            ],
+            "Auto payout is enabled. You can Payout now.": [
+                "\u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u09aa\u09c7\u0986\u0989\u099f \u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u0995\u09b0\u09be \u0986\u099b\u09c7\u0964 \u0986\u09aa\u09a8\u09bf \u098f\u0996\u09a8\u0987 \u09aa\u09c7\u0986\u0989\u099f \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09c7\u09a8\u0964"
+            ],
+            "You have not requested a payout yet. You can request a payout now. All requests are reviewed and processed by the store admin. Processing time may vary depending on the payout method and approval schedule.": [
+                "\u0986\u09aa\u09a8\u09bf \u098f\u0996\u09a8\u09cb \u0995\u09cb\u09a8\u09cb \u09aa\u09c7\u0986\u0989\u099f\u09c7\u09b0 \u0985\u09a8\u09c1\u09b0\u09cb\u09a7 \u0995\u09b0\u09c7\u09a8\u09a8\u09bf\u0964 \u0986\u09aa\u09a8\u09bf \u098f\u0996\u09a8 \u09aa\u09c7\u0986\u0989\u099f\u09c7\u09b0 \u0985\u09a8\u09c1\u09b0\u09cb\u09a7 \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09c7\u09a8\u0964 \u09b8\u09ae\u09b8\u09cd\u09a4 \u0985\u09a8\u09c1\u09b0\u09cb\u09a7 \u09b8\u09cd\u099f\u09cb\u09b0 \u0985\u09cd\u09af\u09be\u09a1\u09ae\u09bf\u09a8 \u09a6\u09cd\u09ac\u09be\u09b0\u09be \u09aa\u09b0\u09cd\u09af\u09be\u09b2\u09cb\u099a\u09a8\u09be \u0993 \u09aa\u09cd\u09b0\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09be \u0995\u09b0\u09be \u09b9\u09af\u09bc\u0964 \u09aa\u09c7\u0986\u0989\u099f \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf \u0993 \u0985\u09a8\u09c1\u09ae\u09cb\u09a6\u09a8\u09c7\u09b0 \u09b8\u09c2\u099a\u09bf\u09b0 \u0989\u09aa\u09b0 \u09a8\u09bf\u09b0\u09cd\u09ad\u09b0 \u0995\u09b0\u09c7 \u09aa\u09cd\u09b0\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09be\u0995\u09b0\u09a3\u09c7\u09b0 \u09b8\u09ae\u09af\u09bc \u09ad\u09bf\u09a8\u09cd\u09a8 \u09b9\u09a4\u09c7 \u09aa\u09be\u09b0\u09c7\u0964"
+            ],
+            "Payout successful.": [
+                "\u09aa\u09c7\u0986\u0989\u099f \u09b8\u09ab\u09b2 \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964"
+            ],
+            "The store admin will review and process it shortly. You\u2019ll be notified once the payout is completed.": [
+                "\u09b8\u09cd\u099f\u09cb\u09b0 \u0985\u09cd\u09af\u09be\u09a1\u09ae\u09bf\u09a8 \u09b6\u09c0\u0998\u09cd\u09b0\u0987 \u098f\u099f\u09bf \u09aa\u09b0\u09cd\u09af\u09be\u09b2\u09cb\u099a\u09a8\u09be \u0993 \u09aa\u09cd\u09b0\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09be \u0995\u09b0\u09ac\u09c7\u09a8\u0964 \u09aa\u09c7\u0986\u0989\u099f \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u09b9\u09b2\u09c7 \u0986\u09aa\u09a8\u09be\u0995\u09c7 \u0985\u09ac\u09b9\u09bf\u09a4 \u0995\u09b0\u09be \u09b9\u09ac\u09c7\u0964"
+            ],
+            "Go to Settings": [
+                "\u09b8\u09c7\u099f\u09bf\u0982\u09b8\u09c7 \u09af\u09be\u09a8"
+            ],
+            "Payout requested successfully.": [
+                "\u09aa\u09c7\u0986\u0989\u099f \u09b8\u09ab\u09b2\u09ad\u09be\u09ac\u09c7 \u0985\u09a8\u09c1\u09b0\u09cb\u09a7 \u0995\u09b0\u09be \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964"
+            ],
+            "Failed to request payout.": [
+                "\u09aa\u09c7\u0986\u0989\u099f\u09c7\u09b0 \u0985\u09a8\u09c1\u09b0\u09cb\u09a7 \u0995\u09b0\u09a4\u09c7 \u09ac\u09cd\u09af\u09b0\u09cd\u09a5 \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964"
+            ],
+            "Payment Status": [
+                "\u09aa\u09c7\u09ae\u09c7\u09a8\u09cd\u099f \u09b8\u09cd\u099f\u09cd\u09af\u09be\u099f\u09be\u09b8"
+            ],
+            "Referrals Overview": [
+                "\u09b0\u09c7\u09ab\u09be\u09b0\u09c7\u09b2\u09c7\u09b0 \u09b8\u0982\u0995\u09cd\u09b7\u09bf\u09aa\u09cd\u09a4 \u09ac\u09bf\u09ac\u09b0\u09a3"
+            ],
+            "No referrals found.": [
+                "\u0995\u09cb\u09a8\u09cb \u09b0\u09c7\u09ab\u09be\u09b0\u09c7\u09b2 \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf\u0964"
+            ],
+            "Registration Date": [
+                "\u09a8\u09bf\u09ac\u09a8\u09cd\u09a7\u09a8\u09c7\u09b0 \u09a4\u09be\u09b0\u09bf\u0996"
+            ],
+            "Referred Affiliates": [
+                "\u09b0\u09c7\u09ab\u09be\u09b0 \u0995\u09b0\u09be \u0985\u09cd\u09af\u09be\u09ab\u09bf\u09b2\u09bf\u09af\u09bc\u09c7\u099f"
+            ],
+            "No referred affiliates found": [
+                "\u0995\u09cb\u09a8\u09cb \u09b0\u09c7\u09ab\u09be\u09b0 \u0995\u09b0\u09be \u0985\u09cd\u09af\u09be\u09ab\u09bf\u09b2\u09bf\u09af\u09bc\u09c7\u099f \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf"
+            ],
+            "Select Payout Method": [
+                "\u09aa\u09c7\u0986\u0989\u099f \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a8"
+            ],
+            "Edit Profile": [
+                "\u09aa\u09cd\u09b0\u09cb\u09ab\u09be\u0987\u09b2 \u09b8\u09ae\u09cd\u09aa\u09be\u09a6\u09a8\u09be \u0995\u09b0\u09c1\u09a8"
+            ],
+            "Upload Image": [
+                "\u099b\u09ac\u09bf \u0986\u09aa\u09b2\u09cb\u09a1 \u0995\u09b0\u09c1\u09a8"
+            ],
+            "Select Profile Image": [
+                "\u09aa\u09cd\u09b0\u09cb\u09ab\u09be\u0987\u09b2 \u099b\u09ac\u09bf \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a8"
+            ],
+            "Write your first name": [
+                "\u0986\u09aa\u09a8\u09be\u09b0 \u09a8\u09be\u09ae\u09c7\u09b0 \u09aa\u09cd\u09b0\u09a5\u09ae\u09be\u0982\u09b6 \u09b2\u09bf\u0996\u09c1\u09a8"
+            ],
+            "Write your last name": [
+                "\u0986\u09aa\u09a8\u09be\u09b0 \u09a8\u09be\u09ae\u09c7\u09b0 \u09b6\u09c7\u09b7\u09be\u0982\u09b6 \u09b2\u09bf\u0996\u09c1\u09a8"
+            ],
+            "Write your email": [
+                "\u0986\u09aa\u09a8\u09be\u09b0 \u0987\u09ae\u09c7\u0987\u09b2 \u09b2\u09bf\u0996\u09c1\u09a8"
+            ],
+            "New Password": [
+                "\u09a8\u09a4\u09c1\u09a8 \u09aa\u09be\u09b8\u0993\u09af\u09bc\u09be\u09b0\u09cd\u09a1"
+            ],
+            "Minimum 8 characters required.": [
+                "\u09a8\u09cd\u09af\u09c2\u09a8\u09a4\u09ae \u09ee \u0985\u0995\u09cd\u09b7\u09b0 \u0986\u09ac\u09b6\u09cd\u09af\u0995\u0964"
+            ],
+            "Retype Password": [
+                "\u09aa\u09be\u09b8\u0993\u09af\u09bc\u09be\u09b0\u09cd\u09a1 \u09aa\u09c1\u09a8\u09b0\u09be\u09af\u09bc \u09b2\u09bf\u0996\u09c1\u09a8"
+            ],
+            "Write retype password": [
+                "\u09aa\u09c1\u09a8\u09b0\u09be\u09af\u09bc \u099f\u09be\u0987\u09aa \u0995\u09b0\u09be \u09aa\u09be\u09b8\u0993\u09af\u09bc\u09be\u09b0\u09cd\u09a1 \u09b2\u09bf\u0996\u09c1\u09a8"
+            ],
+            "Country": [
+                "\u09a6\u09c7\u09b6"
+            ],
+            "Select Country": [
+                "\u09a6\u09c7\u09b6 \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a8"
+            ],
+            "No countries available": [
+                "\u0995\u09cb\u09a8\u09cb \u09a6\u09c7\u09b6 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09c7\u0987"
+            ],
+            "Payout Method": [
+                "\u09aa\u09c7\u0986\u0989\u099f \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf"
+            ],
+            "Manual Account Information": [
+                "\u09ae\u09cd\u09af\u09be\u09a8\u09c1\u09af\u09bc\u09be\u09b2 \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09a4\u09a5\u09cd\u09af"
+            ],
+            "Enter your bank account details (account number, routing number, bank name, etc.)": [
+                "\u0986\u09aa\u09a8\u09be\u09b0 \u09ac\u09cd\u09af\u09be\u0982\u0995 \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f\u09c7\u09b0 \u09ac\u09bf\u09ac\u09b0\u09a3 \u09b2\u09bf\u0996\u09c1\u09a8 (\u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09a8\u09ae\u09cd\u09ac\u09b0, \u09b0\u09be\u0989\u099f\u09bf\u0982 \u09a8\u09ae\u09cd\u09ac\u09b0, \u09ac\u09cd\u09af\u09be\u0982\u0995\u09c7\u09b0 \u09a8\u09be\u09ae, \u0987\u09a4\u09cd\u09af\u09be\u09a6\u09bf)"
+            ],
+            "Update Profile": [
+                "\u09aa\u09cd\u09b0\u09cb\u09ab\u09be\u0987\u09b2 \u0986\u09aa\u09a1\u09c7\u099f \u0995\u09b0\u09c1\u09a8"
+            ],
+            "Profile updated successfully!": [
+                "\u09aa\u09cd\u09b0\u09cb\u09ab\u09be\u0987\u09b2 \u09b8\u09ab\u09b2\u09ad\u09be\u09ac\u09c7 \u0986\u09aa\u09a1\u09c7\u099f \u09b9\u09af\u09bc\u09c7\u099b\u09c7!"
+            ],
+            "Failed to update profile.": [
+                "\u09aa\u09cd\u09b0\u09cb\u09ab\u09be\u0987\u09b2 \u0986\u09aa\u09a1\u09c7\u099f \u0995\u09b0\u09a4\u09c7 \u09ac\u09cd\u09af\u09b0\u09cd\u09a5 \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964"
+            ],
+            "Request Time": [
+                "\u0985\u09a8\u09c1\u09b0\u09cb\u09a7\u09c7\u09b0 \u09b8\u09ae\u09af\u09bc"
+            ],
+            "Process Time": [
+                "\u09aa\u09cd\u09b0\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09be\u0995\u09b0\u09a3\u09c7\u09b0 \u09b8\u09ae\u09af\u09bc"
+            ],
+            "No transactions found.": [
+                "\u0995\u09cb\u09a8\u09cb \u09b2\u09c7\u09a8\u09a6\u09c7\u09a8 \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf\u0964"
+            ],
+            "URL Generator": [
+                "URL \u099c\u09c7\u09a8\u09be\u09b0\u09c7\u099f\u09b0"
+            ],
+            "Quickly generate campaign-ready URLs in seconds.": [
+                "\u0995\u09af\u09bc\u09c7\u0995 \u09b8\u09c7\u0995\u09c7\u09a8\u09cd\u09a1\u09c7 \u09a6\u09cd\u09b0\u09c1\u09a4 \u0995\u09cd\u09af\u09be\u09ae\u09cd\u09aa\u09c7\u0987\u09a8-\u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09c1\u09a4 URL \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09c1\u09a8\u0964"
+            ],
+            "URL": [
+                "URL"
+            ],
+            "https:\/\/example.com\/page": [
+                "https:\/\/example.com\/page"
+            ],
+            "Campaign (Optional)": [
+                "\u0995\u09cd\u09af\u09be\u09ae\u09cd\u09aa\u09c7\u0987\u09a8 (\u0990\u099a\u09cd\u099b\u09bf\u0995)"
+            ],
+            "summer-sale": [
+                "summer-sale"
+            ],
+            "Generating\u2026": [
+                "\u09a4\u09c8\u09b0\u09bf \u09b9\u099a\u09cd\u099b\u09c7\u2026"
+            ],
+            "Generate URL": [
+                "URL \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09c1\u09a8"
+            ],
+            "Generated URLs": [
+                "\u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be URL"
+            ],
+            "No URLs generated yet. Fill in the form above and click 'Generate URL'.": [
+                "\u098f\u0996\u09a8\u09cb \u0995\u09cb\u09a8\u09cb URL \u09a4\u09c8\u09b0\u09bf \u09b9\u09af\u09bc\u09a8\u09bf\u0964 \u0989\u09aa\u09b0\u09c7\u09b0 \u09ab\u09b0\u09cd\u09ae\u099f\u09bf \u09aa\u09c2\u09b0\u09a3 \u0995\u09b0\u09c1\u09a8 \u098f\u09ac\u0982 'URL \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09c1\u09a8' \u098f \u0995\u09cd\u09b2\u09bf\u0995 \u0995\u09b0\u09c1\u09a8\u0964"
+            ],
+            "Affiliate Link:": [
+                "\u0985\u09cd\u09af\u09be\u09ab\u09bf\u09b2\u09bf\u09af\u09bc\u09c7\u099f \u09b2\u09bf\u0999\u09cd\u0995:"
+            ],
+            "URL deleted successfully!": [
+                "URL \u09b8\u09ab\u09b2\u09ad\u09be\u09ac\u09c7 \u09ae\u09c1\u099b\u09c7 \u09ab\u09c7\u09b2\u09be \u09b9\u09af\u09bc\u09c7\u099b\u09c7!"
+            ],
+            "Delete link": [
+                "\u09b2\u09bf\u0999\u09cd\u0995 \u09ae\u09c1\u099b\u09c1\u09a8"
+            ],
+            "Landing page": [
+                "\u09b2\u09cd\u09af\u09be\u09a8\u09cd\u09a1\u09bf\u0982 \u09aa\u09c7\u099c"
+            ],
+            "Referrer": [
+                "\u09b0\u09c7\u09ab\u09be\u09b0\u09be\u09b0"
+            ],
+            "Search for Visit": [
+                "\u09ad\u09bf\u099c\u09bf\u099f \u0996\u09c1\u0981\u099c\u09c1\u09a8"
+            ],
+            "Dashboard": [
+                "\u09a1\u09cd\u09af\u09be\u09b6\u09ac\u09cb\u09b0\u09cd\u09a1"
+            ],
+            "Earning": [
+                "\u0986\u09af\u09bc"
+            ],
+            "Auth": [
+                "\u09aa\u09cd\u09b0\u09ae\u09be\u09a3\u09c0\u0995\u09b0\u09a3"
+            ],
+            "Logout": [
+                "\u09b2\u0997\u0986\u0989\u099f"
+            ]
+        }
+    }
+}

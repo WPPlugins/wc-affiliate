@@ -1,0 +1,18 @@
+{
+    "translation-revision-date": "2026-07-23 12:00+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/pay-with-credits-block.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "You have %1$s in credits. Pay %2$s with credits.": [
+                "Vous disposez de %1$s de cr\u00e9dits. Payez %2$s avec des cr\u00e9dits."
+            ]
+        }
+    }
+}

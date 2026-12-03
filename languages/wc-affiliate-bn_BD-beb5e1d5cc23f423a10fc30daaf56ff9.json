@@ -1,0 +1,54 @@
+{
+    "translation-revision-date": "2026-07-23 04:00+0000",
+    "generator": "WP-CLI\/2.13.0-alpha-3eb2dd7",
+    "source": "build\/utilities.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "bn_BD",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Visits": [
+                "\u09ad\u09bf\u099c\u09bf\u099f"
+            ],
+            "Referrals": [
+                "\u09b0\u09c7\u09ab\u09be\u09b0\u09c7\u09b2"
+            ],
+            "Earnings": [
+                "\u0986\u09af\u09bc"
+            ],
+            "Today": [
+                "\u0986\u099c"
+            ],
+            "This Week": [
+                "\u098f\u0987 \u09b8\u09aa\u09cd\u09a4\u09be\u09b9"
+            ],
+            "Last 7 Days": [
+                "\u0997\u09a4 \u09ed \u09a6\u09bf\u09a8"
+            ],
+            "Last 14 Days": [
+                "\u0997\u09a4 \u09e7\u09ea \u09a6\u09bf\u09a8"
+            ],
+            "Last 30 Days": [
+                "\u0997\u09a4 \u09e9\u09e6 \u09a6\u09bf\u09a8"
+            ],
+            "Last 90 Days": [
+                "\u0997\u09a4 \u09ef\u09e6 \u09a6\u09bf\u09a8"
+            ],
+            "This Month": [
+                "\u098f\u0987 \u09ae\u09be\u09b8"
+            ],
+            "Last Month": [
+                "\u0997\u09a4 \u09ae\u09be\u09b8"
+            ],
+            "This Year": [
+                "\u098f\u0987 \u09ac\u099b\u09b0"
+            ],
+            "Last Year": [
+                "\u0997\u09a4 \u09ac\u099b\u09b0"
+            ]
+        }
+    }
+}
